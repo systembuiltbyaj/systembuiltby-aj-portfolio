@@ -3,18 +3,18 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
-import { GlobeBackdrop, SECTIONS, SiteRail, type SectionId } from "@/app/v2/v2-shell";
+import { SECTIONS, SiteRail, type SectionId } from "@/app/v2/v2-shell";
 import { legacyHashUrl } from "@/app/v2/v2-content";
 import {
   AUTOMATION_GROUPS, BUILDS_INTRO, FUNNEL_TABS, TESTIMONIALS_INTRO, FAINT, MUTED,
-  AboutIntro, AboutPhotos, BuildOptionCard, ContactBlock, Eyebrow, HomeSection, IntroVideoCard,
+  AboutIntro, AboutPhotos, BuildOptionCard, ContactBlock, Eyebrow, IntroVideoCard,
   LiveLinkCard, TestimonialCard, TestimonialLightbox, Title, WalkthroughCard,
   buildOptions, visibleTestimonials, type LiveCard, type VideoTestimonial,
 } from "@/app/v2/v2-sections";
 import { clientProjects, mvpApps, n8nProjects, type SystemBuild } from "@/app/system-builds/system-builds-content";
 import { useSiteTheme } from "@/lib/use-site-theme";
-import { HOME_ANCHORS, HomeNav, anchorClick, scrollToAnchor, type HomeAnchor } from "./home-nav";
+import { Hero } from "./hero";
+import { HOME_ANCHORS, HomeNav, scrollToAnchor, type HomeAnchor } from "./home-nav";
 import { ThinkSection } from "./think-section";
 
 /* ------------------------------------------------------------------ */
@@ -132,7 +132,6 @@ const FOOTER_LINKS = [
  * only jumps within this page.
  */
 export function HomeScroll() {
-  const reduce = useReducedMotion();
   const router = useRouter();
   const { dark, toggleTheme } = useSiteTheme();
   const [active, setActive] = useState<HomeAnchor | null>(null);
@@ -182,19 +181,7 @@ export function HomeScroll() {
       <HomeNav active={active} />
 
       {/* ------------------------------------------------ hero */}
-      <section className="relative min-h-[100dvh] overflow-hidden lg:h-[100dvh] lg:min-h-[760px]">
-        <GlobeBackdrop still={Boolean(reduce)} dark={dark} />
-        {/* No bottom padding on desktop, so the portrait stands on the hero's lower edge. */}
-        <div className="relative h-full px-5 pb-12 pt-24 sm:px-8 lg:px-9 lg:pb-0 lg:pt-[88px]">
-          <HomeSection
-            seeWork={{ href: "#work", onClick: anchorClick("work") }}
-            credentials={{ href: "/credentials" }}
-          />
-        </div>
-        {/* Fades the backdrop and the portrait's foot into the page so the next band starts clean.
-            Above the portrait, below the hero copy (which sits at z-10). */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-28 bg-gradient-to-t from-[#f2f2f0] to-transparent dark:from-[#08060e]" />
-      </section>
+      <Hero />
 
       {/* ------------------------------------------------ how I think */}
       <ThinkSection />

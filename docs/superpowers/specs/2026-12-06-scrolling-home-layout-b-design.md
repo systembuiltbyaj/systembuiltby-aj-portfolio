@@ -342,6 +342,19 @@ current one gets a bar (violet dark, gold light); an outlined counter runs 01–
 sentence fades in last. Phones and reduced motion: static, every line lit. `<body>` moved from
 `overflow-x: hidden` to `clip` so sticky positioning works.
 
+Section pass 2 (2026-12-06): hero restaged from AJ's mockup image and a recording of the
+reference hero (`app/v3/hero.tsx`). Two-tone name ("AJ" white, "BACTAD" violet gradient), role
+line in an outlined box, portrait on a glowing disc, stats as violet numbers with dividers,
+outlined Certificates button, round social icons, arcs of light at the edges, and two ribbons
+crossing the foot that scroll in opposite directions. Calls made: (1) it is a separate
+component from the rail home's `HomeSection`, sharing copy through `HERO`, so the `v2` rollback
+still renders today's home exactly (checked: 62/62); (2) dark mode has no gold in the hero,
+following the mockup; light mode is the gold version, and now shows the portrait too; (3) the
+globe video is not used on this hero; (4) the portrait shows from 1280px up, since at 1024 it
+sat on the copy; (5) the ribbon keywords are AJ's, from the mockup.
+AJ's status at the end of the session: "Don't merge. Let's continue next time. I will improve
+this." Nothing is merged; `layout-b` holds everything.
+
 Known small issues, left for the section-by-section pass:
 
 - `FEATURED` renders fewer than six cards without warning if a pick disappears from the data

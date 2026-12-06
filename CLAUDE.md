@@ -58,6 +58,11 @@ Setting it to `v2` and redeploying is the rollback; no code change needed.
 `app/v3/home-scroll.tsx` + `app/v3/home-nav.tsx`. One scrolling page: Hero → I think about
 (`#think`) → Projects (`#work`) → About me (`#about`) → Testimonials (`#testimonials`) →
 Book a call (`#book`). The hero name is the only `h1`; section titles are `h2`.
+- The hero is `app/v3/hero.tsx`, the home's own staging of the hero: two-tone name, the
+  portrait on a glowing disc (from `xl` up), the proof column on the right, and two keyword
+  ribbons crossing the foot. Its words come from `HERO`, `heroStats` and `heroSocials` in
+  `app/v2/v2-sections.tsx`, which the rail home's `HomeSection` also reads, so the two heroes
+  cannot say different things. Dark mode is violet with no gold; light mode is the gold version.
 - "I think about" (`app/v3/think-section.tsx`) pins to the screen on desktop while its six
   lines light up one by one. It is the one section with copy of its own (the `LINES` and
   `OUTRO` constants). On phones and under reduced motion it is a plain block, all lines lit.
@@ -67,7 +72,7 @@ Book a call (`#book`). The hero name is the only `h1`; section titles are `h2`.
   the rail pages use, with Home lit: it moves between pages. The slim top bar (`HomeNav`)
   only jumps between this page's sections and holds the Book a call button. Below `md` the
   section links are hidden and the menu button opens the rail.
-- Apart from "I think about", it has no copy of its own. Every other section renders pieces exported from
+- Apart from "I think about" and the hero's ribbon keywords, it has no copy of its own. Every other section renders pieces exported from
   `app/v2/v2-sections.tsx` (`HomeSection`, `BuildOptionCard`, `AboutIntro`, `TestimonialCard`,
   `ContactBlock`, …), so editing copy there updates the home and the rail page together.
 - The six featured builds are the `FEATURED` array at the top of `home-scroll.tsx`.

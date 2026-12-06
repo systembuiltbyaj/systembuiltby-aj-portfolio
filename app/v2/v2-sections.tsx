@@ -18,6 +18,8 @@ import { screens } from "@/components/sections/workflow-screens";
 
 // Script face is used for the single "Hello, I'm" line only, matching v1.
 const script = Dancing_Script({ subsets: ["latin"], weight: ["600", "700"] });
+/** Class for the one approved script line. next/font instances must be created in one module, so it is shared from here. */
+export const SCRIPT_CLASS = script.className;
 
 /* ------------------------------------------------------------------ */
 /*  Shared                                                             */
@@ -140,10 +142,10 @@ const tools = [
  * loop is seamless, it pauses on hover, and prefers-reduced-motion stops it
  * outright rather than slowing it down.
  */
-function ToolsMarquee() {
+export function ToolsMarquee({ className = "mt-9 lg:mt-14" }: { className?: string }) {
   const doubled = [...tools, ...tools];
   return (
-    <div className="mt-9 max-w-[560px] overflow-hidden rounded-2xl lg:mt-14 border border-black/[0.07] bg-black/[0.02] py-4 backdrop-blur-sm dark:border-white/[0.07] dark:bg-white/[0.03]">
+    <div className={`${className} max-w-[560px] overflow-hidden rounded-2xl border border-black/[0.07] bg-black/[0.02] py-4 backdrop-blur-sm dark:border-white/[0.07] dark:bg-white/[0.03]`}>
       <p className={`mb-3 px-4 text-[11px] font-bold uppercase tracking-[0.16em] ${FAINT}`}>
         Tools I build with
       </p>
@@ -167,18 +169,32 @@ function ToolsMarquee() {
   );
 }
 
-const heroStats = [
+export const heroStats = [
   { n: "5+", l: "Years experience" },
   { n: "10+", l: "Projects completed" },
   { n: "5+", l: "Happy clients" },
 ];
 
-const heroSocials = [
+export const heroSocials = [
   { name: "Facebook", href: "https://www.facebook.com/Ajbactad29/", icon: <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" /> },
   { name: "LinkedIn", href: "https://www.linkedin.com/in/ajbactad29/", icon: <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /> },
   { name: "WhatsApp", href: "https://wa.me/639100809837", icon: <path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.743-.981z" /> },
   { name: "GitHub", href: "https://github.com/systembuiltbyaj", icon: <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /> },
 ];
+
+/** The hero's words. The rail home and the scrolling home lay them out differently but must say the same thing. */
+export const HERO = {
+  availability: "Available for projects",
+  hello: "Hello, I'm",
+  firstName: "AJ",
+  lastName: "BACTAD",
+  role: "AI Automation & Business Systems Engineer",
+  pitch:
+    "I build the systems behind the business. GoHighLevel, n8n, AI, APIs and custom tools, connected so leads get followed up, work gets routed, and your team stops doing it by hand.",
+  book: "Book a Free Consultation →",
+  seeWork: "See What I've Built",
+  credentials: "Certificates & Badges",
+};
 
 /** Where a hero button leads. The rail home swaps a panel in `onClick`; the scrolling home just links. */
 export type HeroLink = { href: string; onClick?: React.MouseEventHandler<HTMLAnchorElement> };
@@ -216,24 +232,22 @@ export function HomeSection({ seeWork, credentials }: { seeWork: HeroLink; crede
         <div className="relative z-10 flex min-w-0 flex-col lg:h-full lg:justify-center lg:py-4">
           <span className="inline-flex w-fit shrink-0 items-center gap-2 self-start rounded-full border border-black/10 bg-black/[0.04] px-3.5 py-1.5 text-[12.5px] font-semibold text-black/70 backdrop-blur-sm dark:border-white/12 dark:bg-white/[0.06] dark:text-white/80">
             <span className="h-1.5 w-1.5 rounded-full bg-yellow" />
-            Available for projects
+            {HERO.availability}
           </span>
 
           <p className={`${script.className} mt-5 text-[clamp(1.8rem,4vw,3.4rem)] leading-none text-black/70 dark:text-white/80`}>
-            Hello, I&apos;m
+            {HERO.hello}
           </p>
           <h1 className="mt-1.5 text-[clamp(2.7rem,8vw,6.8rem)] font-black leading-[0.9] tracking-[-0.05em] text-[#14101f] dark:text-white">
-            AJ BACTAD
+            {HERO.firstName} {HERO.lastName}
           </h1>
           <p className="mt-3.5 text-[clamp(0.9rem,1.75vw,1.35rem)] font-bold uppercase tracking-[0.12em] text-[#14101f] dark:text-yellow">
             <span aria-hidden="true" className="mr-3 inline-block h-[0.7em] w-[0.7em] bg-yellow align-[0.02em] dark:hidden" />
-            AI Automation &amp; Business Systems Engineer
+            {HERO.role}
           </p>
 
           <p className={`mt-5 max-w-[50ch] text-[clamp(1rem,1.3vw,1.3rem)] leading-relaxed ${MUTED}`}>
-            I build the systems behind the business. GoHighLevel, n8n, AI, APIs and custom tools,
-            connected so leads get followed up, work gets routed, and your team stops doing it by
-            hand.
+            {HERO.pitch}
           </p>
 
           <div className="mt-7 flex flex-wrap gap-3.5">
@@ -241,14 +255,14 @@ export function HomeSection({ seeWork, credentials }: { seeWork: HeroLink; crede
               href="/consult"
               className="cta-primary inline-flex h-[3.4rem] items-center gap-2 rounded-full bg-yellow px-8 text-[15.5px] font-bold text-[#14101f] dark:bg-persian dark:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian"
             >
-              Book a Free Consultation →
+              {HERO.book}
             </Link>
             <Link
               href={seeWork.href}
               onClick={seeWork.onClick}
               className="cta-lift inline-flex h-[3.4rem] items-center rounded-full border border-black/12 bg-black/[0.03] px-8 text-[15.5px] font-bold text-[#14101f] hover:bg-black/[0.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian dark:border-white/15 dark:bg-white/[0.04] dark:text-white dark:hover:bg-white/[0.09]"
             >
-              See What I&apos;ve Built
+              {HERO.seeWork}
             </Link>
           </div>
 
@@ -276,7 +290,7 @@ export function HomeSection({ seeWork, credentials }: { seeWork: HeroLink; crede
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm-3 11.5 3 1.8 3-1.8V22l-3-1.8L9 22z" />
             </svg>
-            Certificates &amp; Badges
+            {HERO.credentials}
           </Link>
 
           <div className="flex flex-wrap gap-2.5 lg:justify-end">
