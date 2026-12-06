@@ -68,7 +68,8 @@ Book a call (`#book`). The hero name is the only `h1`; section titles are `h2`.
   the brand gold), set on the home's root in `home-scroll.tsx` with an `-rgb` twin for
   gradients. The hero, the top bar and the rail's active icon (`SiteRail homeAccent`) use it in
   both themes, with no violet. In light mode accent *text* is ink, since yellow text on light
-  is unreadable. The sections below the hero still use violet in dark mode.
+  is unreadable. "I think about" uses it too (ink text on a yellow highlight for the current
+  line). Projects, About, Testimonials and Book a call still use violet in dark mode.
 - "I think about" (`app/v3/think-section.tsx`) pins to the screen on desktop while its six
   lines light up one by one. It is the one section with copy of its own (the `LINES` and
   `OUTRO` constants). On phones and under reduced motion it is a plain block, all lines lit.

@@ -32,8 +32,9 @@ type LineState = "idle" | "lit" | "active";
 
 /**
  * Second band of the scrolling home. On desktop it pins to the screen while the
- * visitor scrolls, and the lines light up one at a time with a bar behind the
- * current one; the closing sentence arrives last. Everywhere else (phones,
+ * visitor scrolls, and the lines light up one at a time, the current one
+ * highlighted in the home's yellow (`--home-accent`); the closing sentence
+ * arrives last. Everywhere else (phones,
  * reduced motion, no script, the server render) it is an ordinary block with
  * every line lit, so the copy never depends on the effect.
  */
@@ -55,9 +56,13 @@ export function ThinkSection() {
   return (
     <section id="think" ref={sectionRef} aria-labelledby="think-label" className="relative md:motion-safe:h-[330vh]">
       <div data-think-pin className="relative overflow-hidden md:motion-safe:sticky md:motion-safe:top-0 md:motion-safe:h-[100dvh]">
-        {/* Backdrop: tall panels with a wash of brand colour from the right. Gold in light mode, violet in dark. */}
+        {/* Backdrop: tall panels with a wash of the home's yellow from the right, fainter on the dark theme where it would otherwise turn muddy. */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_95%_at_92%_32%,rgba(246,203,31,0.34),transparent_72%)] dark:bg-[radial-gradient(ellipse_70%_95%_at_92%_32%,rgba(94,23,235,0.36),transparent_72%)]" />
+          <div
+            data-think-wash
+            className="absolute inset-0 opacity-100 dark:opacity-60"
+            style={{ backgroundImage: "radial-gradient(ellipse 70% 95% at 92% 32%, rgb(var(--home-accent-rgb) / 0.34), transparent 72%)" }}
+          />
           <div className="absolute inset-0 bg-[repeating-linear-gradient(90deg,transparent_0,transparent_71px,rgba(20,16,31,0.05)_71px,rgba(20,16,31,0.05)_72px)] dark:bg-[repeating-linear-gradient(90deg,transparent_0,transparent_71px,rgba(255,255,255,0.04)_71px,rgba(255,255,255,0.04)_72px)]" />
           {/* Soft edges, so the band grows out of the page instead of starting on a line. */}
           <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#f2f2f0] to-transparent dark:from-[#08060e]" />
@@ -78,13 +83,19 @@ export function ThinkSection() {
                   data-line
                   data-state={state}
                   className={`relative w-fit text-[clamp(2rem,10.5vw,3.2rem)] font-black leading-[1.06] tracking-[-0.045em] transition-colors duration-500 md:text-[min(5.4vw,9.4vh)] ${
-                    state === "idle" ? "text-black/[0.13] dark:text-white/[0.14]" : "text-[#14101f] dark:text-white"
+                    state === "idle"
+                      ? "text-black/[0.13] dark:text-white/[0.14]"
+                      : state === "active"
+                        ? "text-[#14101f]"
+                        : "text-[#14101f] dark:text-white"
                   }`}
                 >
                   <span
                     data-think-bar
                     aria-hidden="true"
-                    className={`absolute -inset-x-[0.14em] top-[46%] h-[0.46em] origin-left bg-yellow transition-transform duration-500 ease-out dark:bg-persian ${
+                    // A full-height highlight, not a half bar: white text over yellow has no
+                    // contrast, so the current line is ink on a solid block in both themes.
+                    className={`absolute -inset-x-[0.14em] bottom-[0.04em] top-[0.1em] origin-left bg-(--home-accent) transition-transform duration-500 ease-out ${
                       state === "active" ? "scale-x-100" : "scale-x-0"
                     }`}
                   />

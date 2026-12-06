@@ -51,10 +51,13 @@ export function Hero() {
 
       {/* ---- portrait: only where there is room for it beside the copy ---- */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 mx-auto hidden max-w-[1500px] xl:block">
-        <div data-hero-portrait className="absolute bottom-[104px] left-[1%] aspect-square w-[min(50%,82dvh)]">
+        {/* Pulled a little past the left edge: the photo's left margin is empty, and the head
+            needs clear air before the copy starts. The crescent and glow are offset back
+            by the same amount so they stay where they were. */}
+        <div data-hero-portrait className="absolute bottom-[104px] left-[-4%] aspect-square w-[min(50%,82dvh)]">
           {/* Crescent: a ring whose left side is lit and whose right side fades out behind the head. */}
           <div
-            className="absolute left-[-14%] top-[2%] aspect-square w-[104%] rounded-full"
+            className="absolute left-[-5%] top-[2%] aspect-square w-[104%] rounded-full"
             style={{
               background: "radial-gradient(closest-side, transparent 81%, rgb(var(--home-accent-rgb) / 0.95) 92%, rgb(var(--home-accent-rgb) / 0) 100%)",
               maskImage: "linear-gradient(100deg, #000 8%, rgb(0 0 0 / 0.55) 34%, transparent 58%)",
@@ -63,7 +66,7 @@ export function Hero() {
           />
           {/* The glow pooled behind the shoulder, low on the left. */}
           <div
-            className="absolute bottom-[-16%] left-[-6%] aspect-square w-[78%] rounded-full"
+            className="absolute bottom-[-16%] left-[3%] aspect-square w-[78%] rounded-full"
             style={{ background: "radial-gradient(closest-side, rgb(var(--home-accent-rgb) / 0.92) 0%, rgb(var(--home-accent-rgb) / 0.55) 55%, rgb(var(--home-accent-rgb) / 0) 100%)" }}
           />
           <Image src="/aj-portrait-bw.webp" alt="" fill priority sizes="(max-width: 1536px) 50vw, 750px" className="object-contain" />
