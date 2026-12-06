@@ -11,6 +11,7 @@ import { AboutSection } from "./about-section";
 import { BookSection } from "./book-section";
 import { Hero } from "./hero";
 import { HOME_ANCHORS, HomeNav, scrollToAnchor, type HomeAnchor } from "./home-nav";
+import { ProcessSection } from "./process-section";
 import { TestimonialsSection } from "./testimonials-section";
 import { ThinkSection } from "./think-section";
 import { WorkSection } from "./work-section";
@@ -60,8 +61,8 @@ const FOOTER_LINKS = [
 
 /**
  * The scrolling home (site version v3): hero, how I think, what I build, about,
- * testimonials, book a call. "I think about" and "What I build" are the home's
- * own; the others are short takes on a rail page that render that page's own
+ * the six-step process, testimonials, book a call. "I think about", "What I build"
+ * and the process are the home's own; the others are short takes on a rail page that render that page's own
  * pieces, so their copy has one source. Every section links through to the
  * rail pages.
  * It keeps the same rail as those pages for moving between them; the top bar
@@ -132,6 +133,9 @@ export function HomeScroll() {
       <Band id="about" className="border-t border-black/[0.06] dark:border-white/[0.06]">
         <AboutSection />
       </Band>
+
+      {/* ------------------------------------------------ process */}
+      <ProcessSection />
 
       {/* ------------------------------------------------ testimonials */}
       {/* `relative` and clipped: the section anchors a wedge of colour to this band's corner. */}

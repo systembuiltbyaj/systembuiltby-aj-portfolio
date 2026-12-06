@@ -86,6 +86,11 @@ Book a call (`#book`). The hero name is the only `h1`; section titles are `h2`.
   It reads `visibleTestimonials` from `app/v2/v2-sections.tsx`, newest first, and shows the
   first three sentences of each quote, unaltered. Cards are sized in `em` against container
   units, so the fan scales as one piece.
+- The six-step process (`#process`, after About me) is `app/v3/process-section.tsx`, from AJ's
+  reference video (Yanz "every step has a job") with AJ's own copy. At `lg`+ with motion allowed
+  it pins and scrolling slides the row of six steps sideways (a `--p` CSS variable written from
+  `useScroll`, no render per frame); words light up as the yellow progress line reaches them.
+  Below `lg` or with reduced motion it is a plain grid with every step lit.
 - Book a call (`#book`) is `app/v3/book-section.tsx`, from AJ's reference: his corridor photo
   (`public/book/corridor.webp`) fills the screen, with the headline, paragraph, one button
   ("Let's Build Now" → /consult) and a note on the dark right side. Headline and paragraph are

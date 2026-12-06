@@ -415,3 +415,10 @@ Known small issues, left for the section-by-section pass:
 - The rail chooser cards on `/live-system` are now links, so Space no longer activates them
   (Enter does).
 - Not verified on real devices (iOS Safari, touch, overscroll).
+
+Section pass 6 (2026-12-06): About text centred on the lanyard and yellow block, About buttons
+removed, intro animation recoloured yellow. Booking rebuilt from AJ's reference on his corridor
+photo (`app/v3/book-section.tsx`, button "Let's Build Now", copy from the shared `CONTACT`).
+New six-step process section after About (`app/v3/process-section.tsx`), pinned sideways row on
+desktop, plain grid elsewhere. Open copy note: step 06 ("make sure your system generates
+consistent leads, appointments, and revenue") reads as an outcome promise; AJ to confirm.
