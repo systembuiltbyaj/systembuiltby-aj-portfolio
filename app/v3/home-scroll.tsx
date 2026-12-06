@@ -5,15 +5,12 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { SECTIONS, SiteRail, type SectionId } from "@/app/v2/v2-shell";
 import { legacyHashUrl } from "@/app/v2/v2-content";
-import {
-  TESTIMONIALS_INTRO, FAINT, MUTED,
-  ContactBlock, Eyebrow, TestimonialCard, TestimonialLightbox, Title,
-  visibleTestimonials, type VideoTestimonial,
-} from "@/app/v2/v2-sections";
+import { ContactBlock, FAINT } from "@/app/v2/v2-sections";
 import { useSiteTheme } from "@/lib/use-site-theme";
 import { AboutSection } from "./about-section";
 import { Hero } from "./hero";
 import { HOME_ANCHORS, HomeNav, scrollToAnchor, type HomeAnchor } from "./home-nav";
+import { TestimonialsSection } from "./testimonials-section";
 import { ThinkSection } from "./think-section";
 import { WorkSection } from "./work-section";
 
@@ -22,16 +19,7 @@ import { WorkSection } from "./work-section";
 /* ------------------------------------------------------------------ */
 
 const FOCUS =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian";
-
-const PILL_LINK =
-  `inline-flex h-11 items-center gap-2 rounded-full border border-black/12 bg-black/[0.03] px-5 text-[13.5px] font-bold text-[#14101f] transition-colors hover:border-yellow hover:bg-yellow dark:border-white/15 dark:bg-white/[0.04] dark:text-white dark:hover:border-persian dark:hover:bg-persian ${FOCUS}`;
-
-const ARROW = (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M5 12h14M13 6l6 6-6 6" />
-  </svg>
-);
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-(--home-accent)";
 
 /**
  * Fades a block up the first time it scrolls into view. The server renders it
@@ -116,7 +104,6 @@ export function HomeScroll() {
   const router = useRouter();
   const { dark, toggleTheme } = useSiteTheme();
   const [active, setActive] = useState<HomeAnchor | null>(null);
-  const [playingTestimonial, setPlayingTestimonial] = useState<VideoTestimonial | null>(null);
 
   // Old links like /#live-system/funnels predate real URLs. The home's own
   // anchors win; any other hash that names a rail page is sent to that page.
@@ -180,24 +167,9 @@ export function HomeScroll() {
       </Band>
 
       {/* ------------------------------------------------ testimonials */}
-      <Band id="testimonials" className="border-t border-black/[0.06] dark:border-white/[0.06]">
-        <Reveal>
-          <Eyebrow>Testimonials</Eyebrow>
-          <Title as="h2">In their words.</Title>
-          <p className={`mt-3 max-w-[58ch] text-[14.5px] leading-relaxed ${MUTED}`}>{TESTIMONIALS_INTRO}</p>
-        </Reveal>
-
-        <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {visibleTestimonials.map((t, i) => (
-            <Reveal key={t.name} delay={i * 80} className="flex">
-              <TestimonialCard t={t} onPlay={setPlayingTestimonial} className="w-full" />
-            </Reveal>
-          ))}
-        </div>
-
-        <Reveal className="mt-10 flex justify-center">
-          <Link href="/testimonials" className={PILL_LINK}>All testimonials {ARROW}</Link>
-        </Reveal>
+      {/* `relative` and clipped: the section anchors a wedge of colour to this band's corner. */}
+      <Band id="testimonials" className="relative overflow-clip border-t border-black/[0.06] dark:border-white/[0.06]">
+        <TestimonialsSection />
       </Band>
 
       {/* ------------------------------------------------ book a call */}
@@ -233,7 +205,6 @@ export function HomeScroll() {
         </div>
       </footer>
 
-      {playingTestimonial && <TestimonialLightbox t={playingTestimonial} onClose={() => setPlayingTestimonial(null)} />}
     </div>
   );
 }

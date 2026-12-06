@@ -1469,7 +1469,7 @@ export function TestimonialsSection() {
  * blurred copy of itself so faces are never cropped; anything else falls back to
  * YouTube's own still.
  */
-function TestimonialThumb({ t }: { t: VideoTestimonial }) {
+export function TestimonialThumb({ t }: { t: VideoTestimonial }) {
   if (t.vertical && t.poster) {
     return (
       <>

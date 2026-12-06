@@ -69,7 +69,7 @@ Book a call (`#book`). The hero name is the only `h1`; section titles are `h2`.
   gradients. The hero, the top bar and the rail's active icon (`SiteRail homeAccent`) use it in
   both themes, with no violet. In light mode accent *text* is ink, since yellow text on light
   is unreadable. "I think about" uses it too (ink text on a yellow highlight for the current
-  line), and so do What I build and About me. Testimonials and Book a call still use violet in dark mode.
+  line), and so do What I build, About me and Testimonials. Book a call still uses violet in dark mode.
 - "What I build" (`#work`) is `app/v3/work-section.tsx`, from AJ's mockup: the heading "One
   Operator. Three Builders. Zero Fluff.", three builder cards (photos in `public/builders/`),
   and a "Choose a builder" bar with three View buttons. Cards and buttons link to
@@ -80,6 +80,11 @@ Book a call (`#book`). The hero name is the only `h1`; section titles are `h2`.
   dark stat cards and the home's two buttons (`PrimaryActions`, shared with the hero). Its words
   are `ABOUT`, `aboutStats` and `HERO.pitch` from `app/v2/v2-sections.tsx`, the same ones `/about`
   renders; only the pull quote's second line is the home's own.
+- Testimonials is `app/v3/testimonials-section.tsx`, from AJ's mockup: heading and pager on the
+  left, the cards fanned out on the right with the front one lit (a plain stack below `lg`).
+  It reads `visibleTestimonials` from `app/v2/v2-sections.tsx`, newest first, and shows the
+  first three sentences of each quote, unaltered. Cards are sized in `em` against container
+  units, so the fan scales as one piece.
 - "I think about" (`app/v3/think-section.tsx`) pins to the screen on desktop while its six
   lines light up one by one. It is the one section with copy of its own (the `LINES` and
   `OUTRO` constants). On phones and under reduced motion it is a plain block, all lines lit.
