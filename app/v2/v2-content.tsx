@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { V2Shell, SECTIONS, isPlainClick, type SectionId } from "./v2-shell";
 import {
@@ -50,6 +50,7 @@ export function legacyHashUrl(hash: string): string | null {
 export function V2Content({ initial = HOME }: { initial?: V2Route }) {
   const [route, setRoute] = useState<V2Route>(initial);
   const router = useRouter();
+  const initialUrl = useRef(toUrl(initial));
 
   useEffect(() => {
     // The server never sees the hash, so old hash links are upgraded here.
@@ -59,6 +60,12 @@ export function V2Content({ initial = HOME }: { initial?: V2Route }) {
       window.history.replaceState(null, "", upgraded);
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setRoute(routeFromPath(upgraded));
+    } else {
+      // Panel swaps push their own history entries, and on Back Next restores the
+      // page that pushed the entry, not the page the URL names. So this can mount
+      // with another page's `initial` under this address. The address bar wins.
+      const here = routeFromPath(pathname);
+      if (toUrl(here) !== initialUrl.current) setRoute(here);
     }
 
     const sync = () => setRoute(routeFromPath(window.location.pathname));

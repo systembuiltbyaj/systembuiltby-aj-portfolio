@@ -94,10 +94,14 @@ function Reveal({ children, className, delay = 0 }: { children: React.ReactNode;
   return <div ref={ref} className={className}>{children}</div>;
 }
 
-/** One band of the page. `scroll-mt` keeps anchor jumps clear of the fixed nav. */
+/**
+ * One band of the page. `scroll-mt` keeps anchor jumps clear of the fixed nav.
+ * It takes focus when a nav link jumps to it (see `scrollToAnchor`) but is not a
+ * tab stop itself, so it shows no focus ring.
+ */
 function Band({ id, children, className = "" }: { id: HomeAnchor; children: React.ReactNode; className?: string }) {
   return (
-    <section id={id} className={`scroll-mt-16 px-5 py-20 sm:px-8 md:scroll-mt-[72px] lg:px-9 lg:py-28 ${className}`}>
+    <section id={id} tabIndex={-1} className={`scroll-mt-16 px-5 py-20 outline-none sm:px-8 md:scroll-mt-[72px] lg:px-9 lg:py-28 ${className}`}>
       <div className="mx-auto max-w-[1340px]">{children}</div>
     </section>
   );
@@ -285,7 +289,8 @@ export function HomeScroll() {
       {/* ------------------------------------------------ footer */}
       <footer className="border-t border-black/[0.06] px-5 py-8 dark:border-white/[0.06] sm:px-8 lg:px-9">
         <div className="mx-auto flex max-w-[1340px] flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <p className={`text-[12.5px] ${FAINT}`}>© {new Date().getFullYear()} System Built by AJ</p>
+          {/* The page is prerendered, so near New Year the built year and the visitor's can differ; that is not an error. */}
+          <p suppressHydrationWarning className={`text-[12.5px] ${FAINT}`}>© {new Date().getFullYear()} System Built by AJ</p>
           <nav aria-label="Site" className="flex flex-wrap gap-x-5 gap-y-2">
             {FOOTER_LINKS.map((link) => (
               <Link

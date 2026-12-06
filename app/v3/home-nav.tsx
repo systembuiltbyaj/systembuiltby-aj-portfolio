@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { isPlainClick } from "@/app/v2/v2-shell";
 
 /** The scrolling home's own sections, in page order. Each is an element id. */
@@ -18,9 +18,11 @@ const NAV_LINKS: { id: HomeAnchor; label: string }[] = [
 /**
  * Scrolls to a home section and records it in the URL. Done in script rather
  * than with CSS `scroll-behavior` so nothing global changes for other pages,
- * and so reduced-motion visitors jump instead of glide.
+ * and so reduced-motion visitors jump instead of glide. Focus moves with the
+ * scroll, as it would on a native fragment link, so the next Tab continues
+ * inside the section instead of back in the nav.
  */
-export function scrollToAnchor(id: HomeAnchor | "top") {
+function scrollToAnchor(id: HomeAnchor | "top") {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const behavior: ScrollBehavior = reduce ? "auto" : "smooth";
   if (id === "top") {
@@ -28,7 +30,9 @@ export function scrollToAnchor(id: HomeAnchor | "top") {
     window.history.replaceState(null, "", window.location.pathname);
     return;
   }
-  document.getElementById(id)?.scrollIntoView({ behavior, block: "start" });
+  const section = document.getElementById(id);
+  section?.scrollIntoView({ behavior, block: "start" });
+  section?.focus({ preventScroll: true });
   window.history.replaceState(null, "", `#${id}`);
 }
 
@@ -69,6 +73,7 @@ export function HomeNav({
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -79,7 +84,12 @@ export function HomeNav({
 
   useEffect(() => {
     if (!menuOpen) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuOpen(false); };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setMenuOpen(false);
+      // The link that had focus is about to unmount; hand focus back to what opened the menu.
+      menuButton.current?.focus();
+    };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [menuOpen]);
@@ -157,6 +167,7 @@ export function HomeNav({
           </Link>
 
           <button
+            ref={menuButton}
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
