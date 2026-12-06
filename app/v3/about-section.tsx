@@ -11,6 +11,10 @@ const [ACCENT_WORD, ...CLOSING_REST] = CLOSING.split(" ");
 // The home's own line under the motto in the pull quote.
 const QUOTE_CLOSER = "Systems that actually run the business.";
 const BADGE_ROLE = "AI Automation Specialist";
+// Printed down the lanyard, repeated, the way a real one carries its brand.
+const STRAP_TEXT = "System Built by AJ";
+// Down the yellow block beside the card: a credential the site already states.
+const BLOCK_TEXT = "Certified GoHighLevel Admin";
 
 // Bar widths in px for the badge's barcode: a fixed, made-up pattern. Decoration only.
 const BARCODE = [3, 1, 2, 1, 4, 1, 1, 2, 3, 1, 2, 1, 1, 3, 1, 2, 4, 1, 2, 1, 3, 1, 1, 2, 1, 4, 2, 1, 3, 1, 2, 1, 1, 3, 2, 1, 4, 1, 2, 1, 1, 3];
@@ -24,17 +28,23 @@ function Badge() {
   return (
     <div data-about-sway className="badge-sway relative">
       <div
+        data-badge-strap
         aria-hidden="true"
-        className="mx-auto h-[calc(5rem+72px)] w-[50px] bg-(--home-accent) lg:h-[calc(7rem+72px)]"
+        className="mx-auto flex h-[calc(5rem+72px)] w-[50px] items-center justify-center overflow-hidden bg-(--home-accent) lg:h-[calc(7rem+72px)]"
         // Shaded edges so the strap reads as fabric with some thickness, not a flat bar.
         style={{ backgroundImage: "linear-gradient(90deg, rgb(0 0 0 / 0.16), transparent 20%, transparent 80%, rgb(0 0 0 / 0.16))" }}
-      />
+      >
+        {/* Runs down the strap; repeated so it fills any strap length, and the strap clips the rest. */}
+        <span className="whitespace-nowrap text-[10.5px] font-black uppercase tracking-[0.2em] text-[#14101f]/80 [writing-mode:vertical-rl]">
+          {Array.from({ length: 4 }, () => `${STRAP_TEXT} ✦ `).join("")}
+        </span>
+      </div>
       <div aria-hidden="true" className="relative z-10 mx-auto -mt-1.5 h-[34px] w-[70px] rounded-[10px] border-[5px] border-[#b4b7bd] shadow-[inset_0_1px_2px_rgba(0,0,0,0.35),0_2px_4px_rgba(0,0,0,0.25)]" />
       <div aria-hidden="true" className="relative z-10 mx-auto -mt-3 h-[34px] w-[40px] rounded-b-[7px] bg-gradient-to-b from-[#e2e4e8] via-[#c3c6cb] to-[#8e9198] shadow-[0_2px_4px_rgba(0,0,0,0.3)]" />
 
       <div data-about-badge className="relative -mt-5 overflow-hidden rounded-[26px] bg-white shadow-[0_30px_60px_-24px_rgba(0,0,0,0.55)]">
         <div className="relative aspect-[366/435] bg-[#111]">
-          <Image src="/about/aj-id.webp" alt="AJ Bactad in a black suit" fill sizes="(max-width: 1280px) 280px, 320px" className="object-cover" />
+          <Image src="/about/aj-id-coat.webp" alt="AJ Bactad in a camel coat" fill sizes="(max-width: 1280px) 280px, 320px" className="object-cover" />
         </div>
         <div className="px-6 pb-6 pt-5">
           <p data-badge-role className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#14101f]/75">{BADGE_ROLE}</p>
@@ -70,9 +80,20 @@ export function AboutSection() {
       <div className="grid gap-12 xl:grid-cols-[31%_minmax(0,1fr)_auto] xl:items-start xl:gap-0">
         {/* ---- badge: pulled up through the band's top padding so the strap starts at the section's edge ---- */}
         <div className="relative -mt-20 flex justify-center lg:-mt-28 xl:justify-start xl:pl-[22%]">
-          <div className="relative w-[min(72vw,280px)] xl:w-[min(100%,310px)]">
-            {/* The flat block behind the card, as in the mockup. It does not sway. */}
-            <div aria-hidden="true" className="absolute left-[-30%] top-[calc(5rem+150px)] h-[58%] w-[70%] bg-(--home-accent) lg:top-[calc(7rem+150px)]" />
+          {/* Below `xl` the badge is centred, so it is nudged right by half the block's
+              overhang: the block and its text then sit fully on screen instead of off its left edge. */}
+          <div className="relative w-[min(72vw,280px)] max-xl:translate-x-[36px] xl:w-[min(100%,310px)]">
+            {/* The flat block behind the card, as in the mockup. It does not sway. Only its
+                left 3/7 shows beside the card, and the card swings a few pixels over that,
+                so the text is boxed into a strip a little narrower. */}
+            <div data-badge-block className="absolute left-[-30%] top-[calc(5rem+150px)] h-[58%] w-[70%] bg-(--home-accent) lg:top-[calc(7rem+150px)]">
+              <p
+                data-badge-block-text
+                className="absolute inset-y-0 left-0 flex w-[34%] rotate-180 items-center justify-center whitespace-nowrap text-[clamp(11px,3.4vw,14.5px)] font-black uppercase tracking-[0.2em] text-[#14101f] [writing-mode:vertical-rl]"
+              >
+                {BLOCK_TEXT}
+              </p>
+            </div>
             <Badge />
           </div>
         </div>
