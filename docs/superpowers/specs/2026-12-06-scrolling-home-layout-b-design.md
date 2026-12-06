@@ -1,0 +1,309 @@
+# Scrolling home page ("Layout B") — design
+
+Date: 2026-12-06
+Status: draft, waiting on AJ's approval
+Branch: `layout-b` (not yet created)
+
+## Intent
+
+AJ wants the portfolio home page to read as one scrolling page instead of a fixed
+screen with a side rail. Scrolling the home page should show, in order: the hero,
+projects, about me, testimonials, then book a call.
+
+Two references set the direction:
+
+- A reel of Clive Llora's portfolio (`here sampe.mp4` on AJ's Desktop): magazine
+  hero with a giant "PORTFOLIO" word behind a cut-out photo, then selected
+  projects, about, what clients say, contact. This is the layout target for this
+  pass.
+- https://portfolio.yanzcruz.com/: a long scroll page with an intro screen, a
+  soundtrack, and scroll-driven set pieces. This is the target for a later pass,
+  once the scrolling layout exists and AJ has seen it.
+
+AJ's words: "I just want to change the layout for now", "same color branding and
+copywrite on mine", "create a branch B for this but this would be the main, our
+improved", "after that if we can improve it with something like [the Yanz site]".
+
+## Goals
+
+1. "/" becomes a scrolling page: Hero → Projects → About me → Testimonials → Book a call.
+2. Brand, fonts and copy are unchanged. Every word on the new page already exists
+   on the live site today.
+3. Every existing URL keeps working and keeps its content, metadata and canonical.
+4. The work lands on a branch AJ can review on a Vercel preview link before it
+   replaces the live home page.
+5. Going back to the current home is a setting change, not a code revert.
+
+## Non-goals (this pass)
+
+- Music, the intro "enter" screen, pinned scroll scenes, the draggable badge, the
+  fanned 3D work carousel, the quiz, the "door" call to action. These are the
+  Yanz-style pass and get their own design after AJ reviews this one.
+- New copy, new images, new claims or numbers.
+- Restyling the inner pages (/live-system, /real-result, /about, /services,
+  /credentials, /ai-stack, /testimonials, /contact). They keep the side rail.
+- Any new dependency.
+
+## Anti-goals (would make this a failure even if it works)
+
+- Breaking or redirecting an indexed URL, or changing a page's title/canonical.
+- A second font, or colours outside the brand tokens.
+- Stating anything about AJ's work that the live site does not already state.
+- Reaching `master` before AJ has approved the preview.
+- Two home pages that drift: the hero copy must have one source, not a copy.
+
+## Constraints
+
+- Next.js 16 App Router, React 19, Tailwind v4, framer-motion. No test suite by
+  design: verification is typecheck + lint on changed files + build + a
+  dev-server check (project `CLAUDE.md`).
+- Dark by default; the home also supports the light toggle (gold + neutral gray,
+  no violet in light mode).
+- Inter only; Dancing Script only for the "Hello, I'm" line.
+- One `<h1>` per page.
+- The working tree is shared with other Claude sessions. Commits are by pathspec.
+  The branch must not disturb a session that has `master` checked out.
+- `npm`/`npx` break on the `&` in the path; tools run as `node node_modules/...`
+  and the dev server as `next dev --webpack`.
+
+## Approaches considered
+
+**A. New scrolling home, inner pages untouched (chosen).** "/" gets a new scroll
+page that shows a short version of each section and links through to the full
+pages that already exist. Trade-off: the inner pages keep the rail look until a
+later pass, so the site has two navigation styles for a while.
+
+**B. Stack all nine current sections into one page.** Nothing is cut, but each
+section was built to fit one screen with its own inner scrolling
+(`ScrollGrid`, `min-h-full`, height maths tied to `100dvh`). Each would need
+rework and the page would be very long. Rejected: more work for a worse page.
+
+**C. Restyle every page now.** The whole site would match. Rejected: far beyond
+"change the layout for now".
+
+AJ picked A.
+
+## Design
+
+### Version switch
+
+`lib/site-version.ts` today has `"v1" | "v2"` and decides what "/" serves. Add
+`"v3"` and make it the default on this branch:
+
+| `NEXT_PUBLIC_SITE_VERSION` | "/" serves |
+|---|---|
+| `v1` | v1 home (unchanged) |
+| `v2` | current rail home (unchanged) |
+| `v3` or unset | new scrolling home |
+
+Rolling back after launch is then: set the variable to `v2` in Vercel and redeploy.
+
+`isV2Live()` currently means "v2 owns `/`". The inner pages need a separate
+question answered: "is the rail's Home icon a panel swap or a real page?" Under
+v3 the rail's Home icon and logo are real links to "/" (full navigation to the
+scrolling home); under v2 they keep today's in-place panel swap. `/v2` keeps
+redirecting to "/" under v3, as it does under v2.
+
+### Page structure
+
+```
+┌──────────────────────────────────────────────────────────────┐
+│ [AJ mark]        Work   About   Testimonials   ☾  [Book a call]│  sticky top nav
+├──────────────────────────────────────────────────────────────┤
+│ HERO (one screen tall)                                        │
+│  PORTFOLIO (giant word, behind)                               │
+│  Hello, I'm                                    5+  Years      │
+│  AJ BACTAD            [cut-out photo]         10+  Projects   │
+│  AI AUTOMATION & BUSINESS SYSTEMS ENGINEER     5+  Clients    │
+│  I build the systems behind the business…    [Certificates]   │
+│  [Book a Free Consultation →] [See What I've Built]  socials  │
+│  Tools I build with ▸▸▸ marquee                               │
+├──────────────────────────────────────────────────────────────┤
+│ #work  PROJECTS                                               │
+│  System builds / What I build. How it runs.                   │
+│  [Funnels & Websites] [Automations & Systems] [Apps & Products]│
+│  Featured: 01 02 03 / 04 05 06 numbered cards                 │
+│  [See everything I've built →]                                │
+├──────────────────────────────────────────────────────────────┤
+│ #about  ABOUT ME                                              │
+│  photos │ Operator first. Builder second.                     │
+│         │ two paragraphs · 4 stats · intro video              │
+│         │ [More about me] [Services] [Credentials] [AI Stack] │
+├──────────────────────────────────────────────────────────────┤
+│ #testimonials  TESTIMONIALS                                   │
+│  In their words.   three testimonial cards (video opens)      │
+│  [All testimonials →]                                         │
+├──────────────────────────────────────────────────────────────┤
+│ #book  BOOK A CALL                                            │
+│  Tell me what breaks. I'll map the fix.                       │
+│  [Book a free consult] [Message on WhatsApp]   socials        │
+├──────────────────────────────────────────────────────────────┤
+│ footer line: © System Built by AJ · links to the inner pages  │
+└──────────────────────────────────────────────────────────────┘
+```
+
+### Sections
+
+Each section reuses copy and data that is on the live site today. Source in
+brackets.
+
+1. **Top nav** (new). Sticky, translucent over the hero, solid after scrolling.
+   Left: the AJ mark, links to "/". Middle: Work, About, Testimonials as anchor
+   links that smooth-scroll (instant under reduced motion). Right: theme toggle
+   and "Book a call" → `/consult`. The link for the section in view is marked as
+   current. Under `md`: the mark, the "Book a call" button, and a menu button
+   that opens the three anchors plus the theme toggle.
+
+2. **Hero** [`HomeSection` in `app/v2/v2-sections.tsx`]. Same content and
+   arrangement as today's home: "Available for projects" pill, PORTFOLIO
+   wordmark, "Hello, I'm", name (the page's only `h1`), role line, pitch, two
+   buttons, tools marquee, three stats, Certificates & Badges button, socials,
+   cut-out photo. It fills one screen (`min-h-[100dvh]`) and the globe video
+   backdrop sits behind the hero only. Changes: "See What I've Built" scrolls to
+   `#work`; "Certificates & Badges" links to `/credentials`. `HomeSection` stays
+   the single source: it takes its two actions as props so the v2 panel and the
+   v3 hero render the same component.
+
+3. **Projects** `#work` [`BuildsChooser` + data in
+   `app/system-builds/system-builds-content.tsx` and
+   `app/projects/projects-content.ts(x)`].
+   - Eyebrow "System builds", title "What I build. How it runs.", and the
+     existing intro paragraph.
+   - The three existing category cards, as links to `/live-system/funnels`,
+     `/live-system/automations`, `/live-system/apps`.
+   - A "Featured" row of six numbered cards (01–06), using each item's existing
+     title, description, thumbnail and badge. First pick, for AJ to swap freely:
+     the first two entries of `clientProjects` (GHL Project), the first entry of
+     `n8nProjects`, the "Self Love Co" funnel and the first entry of
+     `coachingFunnels` that is not Self Love Co, and the Learning Hub from
+     `mvpApps`. Video items play in place (existing `WalkthroughCard`); funnels
+     open the live funnel in a new tab; the Learning Hub opens its sign-up page.
+     The featured list is one small array of references at the top of the new
+     file, so changing the picks is a one-line edit each.
+   - "See everything I've built" → `/live-system`.
+
+4. **About me** `#about` [`AboutSection`]. Photo collage (the six existing
+   photos, two staggered columns; on phones it follows the copy, as it does on
+   `/about` today), eyebrow "About", title "Operator first. Builder
+   second.", the two existing paragraphs, the four stats, the intro video card.
+   Then four links: "More about me" → `/about`, "Services" → `/services`,
+   "Credentials" → `/credentials`, "AI Stack" → `/ai-stack`. The Technical Stack
+   table stays on `/about` only.
+
+5. **Testimonials** `#testimonials` [`TestimonialsSection`]. Eyebrow, "In their
+   words.", the existing sub-line, and the three visible testimonial cards
+   (Coach Lish Aquino, Josh Broach, Fabi Paolini; the two hidden ones stay
+   hidden). Video cards open the existing lightbox. "All testimonials" →
+   `/testimonials`.
+
+6. **Book a call** `#book` [`ContactSection`]. "Tell me what breaks. / I'll map
+   the fix.", the existing paragraph, "Book a free consult" → `/consult`,
+   "Message on WhatsApp", socials. Full-bleed, with the violet→gold
+   `.glow-border` treatment on the panel so the page ends on the brand's
+   signature effect.
+
+7. **Footer line** (new, minimal). "© {year} System Built by AJ" and plain links
+   to Live System, Real Result, About, Services, Credentials, AI Stack,
+   Testimonials, Contact. This gives crawlers and visitors a path to every inner
+   page now that the rail is not on the home.
+
+### Headings
+
+The hero name is the only `h1`. Section titles on the home are `h2`. The shared
+`Title` component renders `h1` today because each v2 route shows one section; it
+gains an `as` prop (default `h1`) so the home can ask for `h2` without changing
+any inner page.
+
+### Motion
+
+Sections fade and rise into view once as they enter the viewport, using the
+existing helpers in `components/motion/` (`ScrollReveal`, `StaggerChildren`).
+Reduced-motion visitors get no movement. Nothing is pinned or scroll-jacked in
+this pass.
+
+### Theme
+
+The theme toggle logic (read `v2-theme` from localStorage on mount, drive the
+`dark` class on `<html>`, restore on unmount) lives inside `V2Shell` today. It
+moves into a small shared hook so the home nav and the rail use the same code
+and the same stored preference. A visitor who picked light mode on the home sees
+light mode on the inner pages and the reverse.
+
+### Old links
+
+`V2Content` upgrades pre-route links like `/#live-system/funnels` to
+`/live-system/funnels`. The scrolling home keeps that behaviour for any hash
+that names an inner section. The hashes `#work`, `#about`, `#testimonials` and
+`#book` are the home's own anchors and scroll instead. Consequence, accepted:
+an old `/#about` or `/#testimonials` link now scrolls to that section of the
+home rather than opening the separate page.
+
+### SEO
+
+No route is added or removed, so `app/sitemap.ts` and `public/llms.txt` do not
+change. "/" keeps its metadata and canonical. The JSON-LD is untouched. The home
+gains real links to every inner page (category cards, section links, footer).
+
+### Files
+
+- New: `app/v3/home-scroll.tsx` (the page, client component), `app/v3/home-nav.tsx`
+  (top nav), `lib/use-site-theme.ts` (the shared theme hook).
+- Changed: `lib/site-version.ts` (add v3), `app/page.tsx` (serve v3),
+  `app/v2/v2-shell.tsx` (use the theme hook; Home link behaviour under v3),
+  `app/v2/v2-content.tsx` (Home navigation under v3), `app/v2/v2-sections.tsx`
+  (export the pieces the home reuses; `Title` `as` prop; `HomeSection` action
+  props), project `CLAUDE.md` (describe v3 and the version switch).
+- `app/v2/v2-sections.tsx` is already 1,760 lines. This pass exports from it
+  rather than splitting it; splitting is a separate cleanup.
+
+### Branch and release
+
+1. Create `layout-b` from `master` in its own git worktree folder, so sessions
+   working on `master` in the main folder are not disturbed.
+2. Build and verify there. Push `layout-b`; Vercel builds a preview URL for the
+   branch (assumption: the Vercel project has preview deployments on, which is
+   the default. If it does not, AJ reviews on the local dev server instead).
+3. AJ reviews the preview. Changes go on the branch.
+4. On AJ's explicit go: merge `layout-b` into `master` and push. Until then
+   nothing on `master` changes.
+
+### Verification
+
+- `node node_modules/typescript/bin/tsc --noEmit` exits 0.
+- ESLint on every changed file exits 0.
+- `next build` succeeds.
+- On the dev server with Playwright, at 1440×900 dark, 1440×900 light and
+  390×844 dark:
+  - "/" scrolls through hero, work, about, testimonials, book in that order;
+  - exactly one `h1`;
+  - each nav anchor lands on its section; "Book a call" goes to `/consult`;
+  - a featured video plays in place; a testimonial video opens the lightbox;
+  - no page errors in the console;
+  - no horizontal scroll at 390px.
+- `/live-system`, `/about`, `/testimonials`, `/contact` still render with the
+  rail, and the rail's Home icon lands on the scrolling home.
+- `/#live-system/funnels` still upgrades to `/live-system/funnels`.
+- With `NEXT_PUBLIC_SITE_VERSION=v2`, "/" shows the current rail home.
+
+## Left to the builder
+
+- Exact spacing, section padding and breakpoints, matched to the existing v2
+  scale (`max-w-[1340px]`/`[1500px]` containers, existing type sizes).
+- How the nav marks the section in view (IntersectionObserver or scroll position).
+- Whether the six featured cards are a grid or a horizontally scrolling row on
+  phones.
+- Mobile menu presentation.
+
+## After this pass (not designed yet)
+
+Candidates from the Yanz reference, each needing its own decision and assets:
+
+| Set piece | What it would need from AJ |
+|---|---|
+| Intro "enter" screen + soundtrack player | A track AJ has the rights to use |
+| Lines that light up while scrolling | A short list of lines (can come from existing copy) |
+| Fanned 3D work carousel | Nothing new; uses project thumbnails |
+| Horizontal process strip | Process steps (exist on /services) |
+| Big stat numbers + testimonial "receipts" | Nothing new |
+| Draggable ID badge | One portrait image |
+| Closing "door" call to action | One or more generated images (prompts to be written) |
