@@ -126,17 +126,25 @@ export function GlobeBackdrop({ still, dark }: { still: boolean; dark: boolean }
  * plain click does (swap a panel, route to a page, scroll to the top).
  * `fixed` pins it to the viewport for a page that scrolls; otherwise it fills
  * its positioned parent. Below `md` it is off-screen until the menu button opens it.
+ * `homeAccent` lights the active icon in the host page's `--home-accent` colour
+ * in both themes, for the scrolling home, which uses no violet.
  */
 export function SiteRail({
-  active, onNavigate, dark, onToggleTheme, fixed = false,
+  active, onNavigate, dark, onToggleTheme, fixed = false, homeAccent = false,
 }: {
   active: SectionId;
   onNavigate: (id: SectionId) => void;
   dark: boolean;
   onToggleTheme: () => void;
   fixed?: boolean;
+  homeAccent?: boolean;
 }) {
   const [railOpen, setRailOpen] = useState(false);
+  const activeIcon = homeAccent ? "bg-(--home-accent) text-[#14101f]" : "bg-yellow text-[#14101f] dark:bg-persian dark:text-white";
+  const halo = homeAccent ? "bg-(--home-accent)/45" : "bg-yellow/45 dark:bg-persian/45";
+  const markShadow = homeAccent
+    ? "dark:drop-shadow-[0_2px_8px_rgb(var(--home-accent-rgb)/0.45)]"
+    : "dark:drop-shadow-[0_2px_8px_rgba(94,23,235,0.45)]";
 
   return (
     <>
@@ -156,14 +164,14 @@ export function SiteRail({
               blinking at someone trying to read the page. */}
           <span
             aria-hidden="true"
-            className="absolute inset-1 rounded-full bg-yellow/45 blur-lg motion-safe:animate-pulse dark:bg-persian/45"
+            className={`absolute inset-1 rounded-full blur-lg motion-safe:animate-pulse ${halo}`}
           />
           <Image
             src="/aj-mark-dark.webp"
             alt=""
             fill
             sizes="56px"
-            className="relative object-contain brightness-0 drop-shadow-[0_2px_6px_rgba(0,0,0,0.15)] dark:brightness-100 dark:drop-shadow-[0_2px_8px_rgba(94,23,235,0.45)]"
+            className={`relative object-contain brightness-0 drop-shadow-[0_2px_6px_rgba(0,0,0,0.15)] dark:brightness-100 ${markShadow}`}
           />
         </span>
       </Link>
@@ -187,7 +195,7 @@ export function SiteRail({
               aria-current={on ? "page" : undefined}
               className={`group relative flex h-11 w-11 items-center justify-center rounded-xl transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian ${
                 on
-                  ? "bg-yellow text-[#14101f] dark:bg-persian dark:text-white"
+                  ? activeIcon
                   : "text-black/40 hover:bg-black/[0.06] hover:text-black dark:text-white/40 dark:hover:bg-white/[0.07] dark:hover:text-white"
               }`}
             >

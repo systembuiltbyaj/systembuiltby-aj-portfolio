@@ -2,189 +2,169 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { HERO, SCRIPT_CLASS, ToolsMarquee, heroSocials, heroStats } from "@/app/v2/v2-sections";
+import { HERO, SCRIPT_CLASS, ToolsMarquee, buildOptions, heroStats } from "@/app/v2/v2-sections";
 import { anchorClick } from "./home-nav";
 
-// The two ribbons across the hero's foot. Keywords, not sentences: what the work is and what it runs on.
-const BASE_WORDS = ["SYSTEMS", "AUTOMATION", "FUNNELS", "WEBSITES", "n8n", "CLAUDE", "TRIGGER.DEV", "ZAPIER"];
-const ACCENT_WORDS = ["AI AUTOMATION", "BUSINESS SYSTEMS", "GOHIGHLEVEL", "WORKFLOW AUTOMATION"];
+const FOCUS = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-(--home-accent)";
 
-const FOCUS =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian";
+/** Yellow text is unreadable on the light theme, so accents in text are ink there. */
+const ACCENT_TEXT = "text-[#14101f] dark:text-(--home-accent)";
 
-/** Violet in dark mode; light mode has no violet, so numbers and the surname fall back to ink. */
-const GRADIENT_TEXT = "dark:bg-gradient-to-b dark:from-[#c4a5ff] dark:to-persian dark:bg-clip-text dark:text-transparent";
+// One short line under each category in the foot strip, taken from that category's own blurb.
+const STRIP_LINES: Record<string, { line: string; icon: React.ReactNode }> = {
+  funnels: { line: "Opt-ins, webinars and booking funnels", icon: <path d="M3 5h18l-7 8v6l-4 2v-8z" /> },
+  automations: { line: "GHL workflows, n8n, APIs and AI", icon: <path d="M12 3 3 8l9 5 9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5" /> },
+  apps: { line: "My own AI apps under AJ Automate", icon: <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" /> },
+};
 
-/**
- * One marquee ribbon. The track holds three identical runs and the shared
- * `marquee` keyframe slides it by exactly a third, so the loop has no seam.
- * Each run repeats the words until it is wider than any screen. Decorative:
- * hidden from assistive tech, and the global reduced-motion rule stops it.
- */
-function Ribbon({ kind, words, className }: { kind: "base" | "accent"; words: string[]; className: string }) {
-  const run = [...words, ...words, ...words];
-  const accent = kind === "accent";
-  return (
-    <div
-      data-ribbon={kind}
-      aria-hidden="true"
-      className={`absolute left-[-6%] top-1/2 flex h-[44px] w-[112%] -translate-y-1/2 items-center overflow-hidden md:h-[56px] ${
-        accent
-          ? "bg-yellow text-[#14101f] shadow-[0_14px_44px_-14px_rgba(0,0,0,0.55)] dark:bg-persian dark:text-white"
-          : "border-y border-white/10 bg-[#14101f] text-white/90 dark:bg-[#0d0a18]"
-      } ${className}`}
-    >
-      {/* Animation set inline: the site's `.marquee-scroll` class is unlayered CSS, so
-          utilities cannot change its direction or speed. The two ribbons run opposite ways. */}
-      <div
-        data-ribbon-track
-        className="flex w-max items-center"
-        style={{ animation: `marquee ${accent ? "38s" : "46s"} linear infinite ${accent ? "reverse" : "normal"}` }}
-      >
-        {[0, 1, 2].map((copy) =>
-          run.map((word, i) => (
-            <span key={`${copy}-${i}`} className="flex shrink-0 items-center whitespace-nowrap text-[clamp(0.95rem,1.75vw,1.6rem)] font-black tracking-[-0.03em]">
-              <span className="px-[0.7em]">{word}</span>
-              <span className={accent ? "text-[#14101f]/45 dark:text-white/55" : "text-yellow dark:text-persian-light"}>✦</span>
-            </span>
-          )),
-        )}
-      </div>
-    </div>
-  );
-}
+const CALENDAR = (
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4 6h16v15H4zM4 10.5h16M8 3v5M16 3v5" />
+  </svg>
+);
 
 /**
- * Hero of the scrolling home. Same words as the rail home's hero (`HERO`,
- * `heroStats`, `heroSocials`), staged differently: a two-tone name, the portrait
- * on a glowing disc, the proof column down the right, and two ribbons crossing
- * the foot. Dark mode is violet throughout; light mode is the gold version.
+ * Hero of the scrolling home, laid out from AJ's mockup: his portrait fills the
+ * left with a crescent of light behind it, the pitch sits in the middle, the
+ * three stats run down the right behind a rule, and a "what I build" strip
+ * closes the foot. The accent is `--home-accent` (set on the home's root): the
+ * same yellow in both themes, never violet.
+ *
+ * The words are the rail home's (`HERO`, `heroStats`), so the two heroes cannot
+ * say different things.
  */
 export function Hero() {
+  // overflow-clip, not hidden: a hidden box can still be scrolled by script or by focus, and
+  // the arc that hangs below the section would give it somewhere to scroll to.
+  // A minimum height, never a fixed one: on short screens the buttons wrap and the copy
+  // needs more than a screen, and a fixed height would clip the strip at the foot.
   return (
-    <section data-hero className="relative isolate min-h-[100dvh] overflow-hidden lg:h-[100dvh] lg:min-h-[820px]">
-      {/* ---- backdrop: washes of colour and two arcs of light at the edges ---- */}
+    <section data-hero className="relative isolate flex min-h-[100dvh] flex-col overflow-clip xl:min-h-[max(100dvh,820px)]">
+      {/* ---- backdrop: a soft wash, and one arc of light low on the right ---- */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute right-[-12%] top-[-22%] h-[62%] w-[52%] rounded-full bg-yellow/25 blur-[130px] dark:bg-persian/30" />
-        <div className="absolute bottom-[6%] left-[-18%] h-[46%] w-[40%] rounded-full bg-yellow/20 blur-[130px] dark:bg-persian/[0.22]" />
-        <div className="absolute left-[-1075px] top-[-8%] h-[1100px] w-[1100px] rounded-full border border-yellow/60 shadow-[0_0_44px_rgba(246,203,31,0.3)] dark:border-persian-light/70 dark:shadow-[0_0_50px_rgba(124,58,237,0.5),inset_0_0_50px_rgba(124,58,237,0.22)]" />
-        <div className="absolute right-[-1050px] top-[18%] h-[1100px] w-[1100px] rounded-full border border-yellow/60 shadow-[0_0_44px_rgba(246,203,31,0.3)] dark:border-persian-light/70 dark:shadow-[0_0_50px_rgba(124,58,237,0.5),inset_0_0_50px_rgba(124,58,237,0.22)]" />
+        <div className="absolute right-[-10%] top-[-25%] h-[60%] w-[45%] rounded-full bg-(--home-accent)/10 blur-[140px]" />
+        <div
+          className="absolute bottom-[-1400px] right-[-860px] h-[1600px] w-[1600px] rounded-full border border-(--home-accent)/60"
+          style={{ boxShadow: "0 0 46px rgb(var(--home-accent-rgb) / 0.35), inset 0 0 46px rgb(var(--home-accent-rgb) / 0.16)" }}
+        />
       </div>
 
-      {/* ---- wordmark and portrait: placed against the same max width as the copy ---- */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 mx-auto max-w-[1500px]">
-        <span className="absolute left-[4%] top-[92px] select-none text-[clamp(5rem,17.5vw,16.5rem)] font-black leading-none tracking-[-0.055em] text-black/[0.05] dark:text-persian/[0.13] lg:left-[15%] lg:top-[9%]">
-          PORTFOLIO
-        </span>
-
-        {/* The whole cut-out is shown (contain, not cover): cropping it left hard vertical
-            edges where the shoulders met the box, which the disc behind made obvious.
-            Only from `xl`: between `lg` and `xl` the two columns leave it no room and
-            it would sit on top of the copy. */}
-        <div className="absolute bottom-0 left-[43%] hidden h-[85%] w-[43%] xl:block min-[1400px]:left-[39%]">
+      {/* ---- portrait: only where there is room for it beside the copy ---- */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 mx-auto hidden max-w-[1500px] xl:block">
+        <div data-hero-portrait className="absolute bottom-[104px] left-[1%] aspect-square w-[min(50%,82dvh)]">
+          {/* Crescent: a ring whose left side is lit and whose right side fades out behind the head. */}
           <div
-            data-hero-disc
-            className="absolute bottom-[5%] left-1/2 aspect-square w-[82%] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_32%_26%,#fde68a_0%,#f6cb1f_55%,#d4a800_100%)] shadow-[0_0_90px_10px_rgba(246,203,31,0.38)] dark:bg-[radial-gradient(circle_at_32%_26%,#8b5cf6_0%,#5e17eb_50%,#3a0d9c_100%)] dark:shadow-[0_0_120px_16px_rgba(94,23,235,0.55)]"
+            className="absolute left-[-14%] top-[2%] aspect-square w-[104%] rounded-full"
+            style={{
+              background: "radial-gradient(closest-side, transparent 81%, rgb(var(--home-accent-rgb) / 0.95) 92%, rgb(var(--home-accent-rgb) / 0) 100%)",
+              maskImage: "linear-gradient(100deg, #000 8%, rgb(0 0 0 / 0.55) 34%, transparent 58%)",
+              WebkitMaskImage: "linear-gradient(100deg, #000 8%, rgb(0 0 0 / 0.55) 34%, transparent 58%)",
+            }}
           />
-          <Image src="/aj-hero-cutout.webp" alt="" fill priority sizes="(max-width: 1536px) 43vw, 650px" className="object-contain object-bottom" />
+          {/* The glow pooled behind the shoulder, low on the left. */}
+          <div
+            className="absolute bottom-[-16%] left-[-6%] aspect-square w-[78%] rounded-full"
+            style={{ background: "radial-gradient(closest-side, rgb(var(--home-accent-rgb) / 0.92) 0%, rgb(var(--home-accent-rgb) / 0.55) 55%, rgb(var(--home-accent-rgb) / 0) 100%)" }}
+          />
+          <Image src="/aj-portrait-bw.webp" alt="" fill priority sizes="(max-width: 1536px) 50vw, 750px" className="object-contain" />
+          {/* The shirt fades into the page so the strip below starts on a clean ground. */}
+          <div className="absolute inset-x-[-20%] bottom-[-22%] h-[46%] bg-gradient-to-t from-[#f2f2f0] from-[46%] to-transparent dark:from-[#08060e]" />
         </div>
       </div>
 
-      {/* ---- copy ---- */}
-      <div className="relative z-10 mx-auto h-full max-w-[1500px] px-5 pb-[180px] pt-24 sm:px-8 lg:px-9 lg:pb-[150px] lg:pt-[84px]">
-        <div className="grid h-full content-start gap-9 lg:grid-cols-[1.22fr_0.78fr] lg:content-center lg:gap-10">
-          <div className="flex min-w-0 flex-col">
-            <span className="inline-flex w-fit items-center gap-2 rounded-full border border-black/15 bg-black/[0.04] px-3.5 py-1.5 text-[12.5px] font-semibold text-black/70 backdrop-blur-sm dark:border-white/20 dark:bg-white/[0.05] dark:text-white/85">
-              <span className="h-1.5 w-1.5 rounded-full bg-yellow dark:bg-persian-light" />
+      {/* ---- copy and stats ---- */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1500px] flex-1 flex-col justify-center px-5 pb-10 pt-24 sm:px-8 lg:px-9 xl:pb-6 xl:pt-[84px]">
+        <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center xl:grid-cols-[41%_1fr_auto] xl:gap-0">
+          {/* Holds the portrait's column open on wide screens. */}
+          <div aria-hidden="true" className="hidden xl:block" />
+
+          <div className="flex min-w-0 flex-col xl:pr-10">
+            <span className="inline-flex w-fit items-center gap-2.5 rounded-full border border-black/15 bg-black/[0.04] px-4 py-2 text-[13px] font-semibold text-black/75 backdrop-blur-sm dark:border-white/25 dark:bg-white/[0.04] dark:text-white/90">
+              <span className="h-2 w-2 rounded-full bg-(--home-accent)" />
               {HERO.availability}
             </span>
 
-            <p className={`${SCRIPT_CLASS} mt-5 text-[clamp(1.8rem,4vw,3.4rem)] leading-none text-black/70 dark:text-white/85`}>
+            <p className={`${SCRIPT_CLASS} mt-6 text-[clamp(1.9rem,3.6vw,3.4rem)] leading-none text-black/75 dark:text-white`}>
               {HERO.hello}
             </p>
-            <h1 className="mt-1.5 text-[clamp(2.7rem,min(8vw,13vh),6.8rem)] font-black leading-[0.92] tracking-[-0.05em] text-[#14101f] dark:text-white">
-              {HERO.firstName} <span className={GRADIENT_TEXT}>{HERO.lastName}</span>
+            <h1 className="mt-1 text-[clamp(2.7rem,min(6.9vw,12.5vh),6.6rem)] font-black leading-[0.94] tracking-[-0.045em] text-[#14101f] dark:text-white xl:whitespace-nowrap xl:text-[clamp(2.7rem,min(5.9vw,12.5vh),6.2rem)]">
+              {HERO.firstName} <span data-hero-surname className={ACCENT_TEXT}>{HERO.lastName}</span>
             </h1>
-            <p className="mt-4 w-fit rounded-md border border-yellow bg-yellow/25 px-3 py-1.5 text-[clamp(0.8rem,1.5vw,1.15rem)] font-bold uppercase tracking-[0.12em] text-[#14101f] dark:border-persian-light/90 dark:bg-persian/[0.14] dark:text-white">
+            <p className="mt-4 text-[clamp(0.8rem,1.6vw,1.15rem)] font-bold uppercase tracking-[0.1em] text-[#14101f] dark:text-white xl:whitespace-nowrap xl:text-[clamp(0.78rem,1.05vw,1.09rem)]">
               {HERO.role}
             </p>
+            <span aria-hidden="true" className="mt-3 block h-[3px] w-40 bg-gradient-to-r from-(--home-accent) from-60% to-transparent" />
 
-            <p className="mt-5 max-w-[50ch] text-[clamp(1rem,1.3vw,1.3rem)] leading-relaxed text-black/60 dark:text-white/70">
+            <p className="mt-5 max-w-[52ch] text-[clamp(1rem,1.3vw,1.3rem)] leading-relaxed text-black/65 dark:text-white/80">
               {HERO.pitch}
             </p>
 
-            <div className="mt-7 flex flex-wrap gap-3.5">
+            <div className="mt-7 flex flex-wrap gap-4">
               <Link
                 href="/consult"
-                className={`cta-primary inline-flex h-[3.4rem] items-center gap-2 rounded-full bg-yellow px-8 text-[15.5px] font-bold text-[#14101f] dark:bg-persian dark:text-white ${FOCUS}`}
+                className={`inline-flex h-[3.5rem] items-center gap-3 rounded-full bg-(--home-accent) px-7 text-[15.5px] font-bold text-[#14101f] shadow-[0_14px_36px_-14px_rgb(var(--home-accent-rgb)/0.75)] transition-transform duration-300 hover:-translate-y-[3px] ${FOCUS}`}
               >
+                {CALENDAR}
                 {HERO.book}
               </Link>
               <a
                 href="#work"
                 onClick={anchorClick("work")}
-                className={`cta-lift inline-flex h-[3.4rem] items-center rounded-full border border-black/20 bg-black/[0.03] px-8 text-[15.5px] font-bold text-[#14101f] hover:bg-black/[0.07] dark:border-white/30 dark:bg-black/30 dark:text-white dark:hover:bg-white/[0.09] ${FOCUS}`}
+                className={`inline-flex h-[3.5rem] items-center gap-3 rounded-full border border-black/30 px-7 text-[15.5px] font-bold text-[#14101f] transition-colors hover:bg-black/[0.06] dark:border-white/45 dark:text-white dark:hover:bg-white/[0.08] ${FOCUS}`}
               >
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9.2" />
+                  <path d="M10 8.3v7.4l6-3.7z" fill="currentColor" stroke="none" />
+                </svg>
                 {HERO.seeWork}
               </a>
             </div>
 
-            <ToolsMarquee className="mt-7" />
+            <ToolsMarquee className="mt-8" />
           </div>
 
-          {/* ---- proof column: centred as a stack, pushed to the right edge on desktop ---- */}
-          <div className="flex min-w-0 flex-col gap-6 lg:items-end lg:justify-center">
-            <div className="flex flex-col gap-6 lg:w-[250px] lg:items-center lg:gap-7">
-              <div className="flex flex-row justify-between gap-5 lg:flex-col lg:items-center lg:gap-0">
-                {heroStats.map((stat, i) => (
-                  <div key={stat.l} data-hero-stat className="lg:text-center">
-                    {i > 0 && <span aria-hidden="true" className="mx-auto my-5 hidden h-px w-36 bg-black/15 dark:bg-white/15 lg:block" />}
-                    <p className={`text-[clamp(2.1rem,4.6vw,4rem)] font-black leading-none text-[#14101f] underline decoration-yellow decoration-[5px] underline-offset-[10px] dark:no-underline ${GRADIENT_TEXT}`}>
-                      {stat.n}
-                    </p>
-                    <p className="mt-2 text-[clamp(0.68rem,0.95vw,0.9rem)] font-bold uppercase tracking-[0.06em] text-black/60 dark:text-white">
-                      {stat.l}
-                    </p>
-                  </div>
-                ))}
+          {/* ---- stats: a column behind a rule on desktop, a row on small screens ---- */}
+          <div className="flex flex-row justify-between gap-5 lg:flex-col lg:justify-center lg:gap-0 lg:border-l lg:border-black/15 lg:pl-10 dark:lg:border-white/20">
+            {heroStats.map((stat, i) => (
+              <div key={stat.l} data-hero-stat className={i > 0 ? "lg:mt-7 lg:border-t lg:border-black/15 lg:pt-7 dark:lg:border-white/20" : ""}>
+                <p className={`text-[clamp(2.2rem,4.5vw,4.1rem)] font-black leading-none tracking-[-0.02em] ${ACCENT_TEXT}`}>{stat.n}</p>
+                <p className="mt-2 max-w-[11ch] text-[clamp(0.7rem,1.15vw,1.05rem)] font-semibold uppercase leading-[1.25] tracking-[0.04em] text-black/65 dark:text-white">
+                  {stat.l}
+                </p>
               </div>
-
-              <Link
-                href="/credentials"
-                className={`cta-lift inline-flex h-[3.1rem] w-fit items-center gap-2 rounded-full border border-black/25 bg-white/60 px-6 text-[14.5px] font-bold text-[#14101f] dark:border-white/35 dark:bg-black/30 dark:text-white ${FOCUS}`}
-              >
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm-3 11.5 3 1.8 3-1.8V22l-3-1.8L9 22z" />
-                </svg>
-                {HERO.credentials}
-              </Link>
-
-              <div className="flex flex-wrap gap-2.5">
-                {heroSocials.map((social) => (
-                  <a
-                    key={social.name}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.name}
-                    title={social.name}
-                    className={`flex h-12 w-12 items-center justify-center rounded-full border border-black/20 bg-white/60 text-black/60 transition-colors hover:border-yellow hover:text-[#14101f] dark:border-white/30 dark:bg-black/30 dark:text-white/85 dark:hover:border-persian-light dark:hover:text-white ${FOCUS}`}
-                  >
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{social.icon}</svg>
-                  </a>
-                ))}
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
 
-      {/* ---- foot: two ribbons crossing, over a fade that ends the hero on the page colour ---- */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[150px]">
-        <div className="absolute inset-x-0 bottom-0 h-full bg-gradient-to-t from-[#f2f2f0] via-[#f2f2f0]/85 to-transparent dark:from-[#08060e] dark:via-[#08060e]/85" />
-        <Ribbon kind="base" words={BASE_WORDS} className="rotate-[5deg] md:rotate-[3deg]" />
-        <Ribbon kind="accent" words={ACCENT_WORDS} className="-rotate-[5deg] md:-rotate-[3deg]" />
-      </div>
+      {/* ---- foot: what I build ---- */}
+      <nav data-hero-strip aria-label="What I build" className="relative z-10 mx-auto w-full max-w-[1500px] px-5 pb-10 sm:px-8 lg:px-9 xl:h-[104px] xl:pb-0">
+        <div className="flex flex-col gap-5 xl:h-full xl:flex-row xl:items-center xl:gap-0">
+          <p className="flex shrink-0 items-center gap-4 text-[12px] font-bold uppercase tracking-[0.24em] text-[#14101f] dark:text-white xl:w-[17%]">
+            What I build
+            <span aria-hidden="true" className="h-px w-14 bg-(--home-accent)" />
+          </p>
+          <ul className="grid flex-1 gap-4 sm:grid-cols-3 xl:gap-0">
+            {buildOptions.map((option, i) => (
+              <li key={option.id} className={i > 0 ? "xl:border-l xl:border-black/15 xl:pl-8 dark:xl:border-white/20" : ""}>
+                <Link href={option.href} className={`group flex items-center gap-4 rounded-xl ${FOCUS}`}>
+                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-(--home-accent) text-[#14101f] transition-transform duration-300 group-hover:-translate-y-[3px]">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      {STRIP_LINES[option.id].icon}
+                    </svg>
+                  </span>
+                  <span className="min-w-0">
+                    <span data-strip-title className="block text-[clamp(1.05rem,1.45vw,1.45rem)] font-bold leading-tight tracking-[-0.01em] text-[#14101f] dark:text-white">
+                      {option.title}
+                    </span>
+                    <span className="mt-1 block text-[13.5px] leading-snug text-black/60 dark:text-white/70">{STRIP_LINES[option.id].line}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
     </section>
   );
 }

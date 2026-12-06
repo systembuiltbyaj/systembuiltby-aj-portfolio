@@ -355,6 +355,23 @@ sat on the copy; (5) the ribbon keywords are AJ's, from the mockup.
 AJ's status at the end of the session: "Don't merge. Let's continue next time. I will improve
 this." Nothing is merged; `layout-b` holds everything.
 
+Section pass 3 (2026-12-06): AJ replaced the violet hero with a second mockup and asked for
+"exactly" its layout, in the yellow of a second reference image, using his photo `C.png` and
+his current logo. Built in `app/v3/hero.tsx`: portrait left, copy centre, stats right behind a
+rule, "What I build" strip at the foot. The ribbons, the disc, the wordmark, the Certificates
+button and the social icons are gone from the hero, because the mockup has none of them.
+Calls made: (1) the yellow sampled from his reference is `#f4b11a`, not the brand gold
+`#f6cb1f`; it is the home's `--home-accent`, one line to change; (2) the photo had a flat gray
+studio backdrop, cut out locally (plane fit + flood fill; script kept at
+`.superpowers/checks/cutout.mjs`), 714px square, so it is slightly soft on large or high-density
+screens; a larger original would fix that; (3) the rail stays (AJ chose it earlier) and holds
+his current logo, where the mockup shows a wordmark in a top bar; (4) the strip's captions are
+cut from each category's existing blurb; the mockup's "client products" under Apps & Products
+was not used, because the site and the proof ledger say those apps are his own; (5) the hero
+uses a minimum height, not a fixed one, so nothing clips when the buttons wrap on short screens;
+(6) sections below the hero still use violet in dark mode: whether the whole home moves to
+yellow is AJ's call.
+
 Known small issues, left for the section-by-section pass:
 
 - `FEATURED` renders fewer than six cards without warning if a pick disappears from the data

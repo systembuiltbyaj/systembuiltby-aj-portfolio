@@ -108,6 +108,14 @@ function Band({ id, children, className = "" }: { id: HomeAnchor; children: Reac
   );
 }
 
+/**
+ * The home's accent: the yellow AJ picked for it, a touch warmer than the
+ * brand gold (`#f6cb1f`). Set once here as CSS variables so the hero, the top
+ * bar and the rail's active icon all read the same value; the `-rgb` form is
+ * for gradients and shadows that need their own alpha.
+ */
+const HOME_ACCENT = { "--home-accent": "#f4b11a", "--home-accent-rgb": "244 177 26" } as React.CSSProperties;
+
 const FOOTER_LINKS = [
   { href: "/live-system", label: "Live System" },
   { href: "/real-result", label: "Real Result" },
@@ -176,8 +184,11 @@ export function HomeScroll() {
   }, []);
 
   return (
-    <div className="relative bg-[#f2f2f0] text-[#14101f] transition-colors duration-300 dark:bg-[#08060e] dark:text-[#ece9f4] md:pl-[74px] max-lg:md:pl-[68px]">
-      <SiteRail active="home" onNavigate={goPage} dark={dark} onToggleTheme={toggleTheme} fixed />
+    <div
+      style={HOME_ACCENT}
+      className="relative bg-[#f2f2f0] text-[#14101f] transition-colors duration-300 dark:bg-[#08060e] dark:text-[#ece9f4] md:pl-[74px] max-lg:md:pl-[68px]"
+    >
+      <SiteRail active="home" onNavigate={goPage} dark={dark} onToggleTheme={toggleTheme} fixed homeAccent />
       <HomeNav active={active} />
 
       {/* ------------------------------------------------ hero */}
