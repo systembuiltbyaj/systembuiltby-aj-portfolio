@@ -55,9 +55,13 @@ Hero → TechStack → IntroVideo → Vault → Philosophy → FeaturedBuilds �
 Setting it to `v2` and redeploying is the rollback; no code change needed.
 
 ## v3 home (the scrolling page at "/")
-`app/v3/home-scroll.tsx` + `app/v3/home-nav.tsx`. One scrolling page under a sticky top
-nav: Hero → Projects (`#work`) → About me (`#about`) → Testimonials (`#testimonials`) →
-Book a call (`#book`). The hero name is the only `h1`; section titles are `h2`.
+`app/v3/home-scroll.tsx` + `app/v3/home-nav.tsx`. One scrolling page: Hero → Projects
+(`#work`) → About me (`#about`) → Testimonials (`#testimonials`) → Book a call (`#book`).
+The hero name is the only `h1`; section titles are `h2`.
+- Two navs, two jobs. The left rail is `SiteRail` (app/v2/v2-shell.tsx), the same component
+  the rail pages use, with Home lit: it moves between pages. The slim top bar (`HomeNav`)
+  only jumps between this page's sections and holds the Book a call button. Below `md` the
+  section links are hidden and the menu button opens the rail.
 - It has no copy of its own. Every section renders pieces exported from
   `app/v2/v2-sections.tsx` (`HomeSection`, `BuildOptionCard`, `AboutIntro`, `TestimonialCard`,
   `ContactBlock`, …), so editing copy there updates the home and the rail page together.

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
-import { GlobeBackdrop } from "@/app/v2/v2-shell";
+import { GlobeBackdrop, SECTIONS, SiteRail, type SectionId } from "@/app/v2/v2-shell";
 import { legacyHashUrl } from "@/app/v2/v2-content";
 import {
   AUTOMATION_GROUPS, BUILDS_INTRO, FUNNEL_TABS, TESTIMONIALS_INTRO, FAINT, MUTED,
@@ -14,7 +14,7 @@ import {
 } from "@/app/v2/v2-sections";
 import { clientProjects, mvpApps, n8nProjects, type SystemBuild } from "@/app/system-builds/system-builds-content";
 import { useSiteTheme } from "@/lib/use-site-theme";
-import { HOME_ANCHORS, HomeNav, anchorClick, type HomeAnchor } from "./home-nav";
+import { HOME_ANCHORS, HomeNav, anchorClick, scrollToAnchor, type HomeAnchor } from "./home-nav";
 
 /* ------------------------------------------------------------------ */
 /*  Featured work                                                      */
@@ -126,6 +126,8 @@ const FOOTER_LINKS = [
  * The scrolling home (site version v3): hero, projects, about, testimonials,
  * book a call. Every section is a short take on a rail page and links through
  * to it, and renders that page's own pieces so the copy has one source.
+ * It keeps the same rail as those pages for moving between them; the top bar
+ * only jumps within this page.
  */
 export function HomeScroll() {
   const reduce = useReducedMotion();
@@ -143,6 +145,16 @@ export function HomeScroll() {
     const upgraded = legacyHashUrl(hash);
     if (upgraded) router.replace(upgraded);
   }, [router]);
+
+  // The rail's icons are other pages; Home is this one, so it just goes back to the top.
+  const goPage = (id: SectionId) => {
+    if (id === "home") {
+      scrollToAnchor("top");
+      return;
+    }
+    const href = SECTIONS.find((s) => s.id === id)?.href;
+    if (href) router.push(href);
+  };
 
   // The nav marks whichever section is crossing the middle of the screen.
   useEffect(() => {
@@ -163,8 +175,9 @@ export function HomeScroll() {
   }, []);
 
   return (
-    <div className="relative bg-[#f2f2f0] text-[#14101f] transition-colors duration-300 dark:bg-[#08060e] dark:text-[#ece9f4]">
-      <HomeNav dark={dark} onToggleTheme={toggleTheme} active={active} />
+    <div className="relative bg-[#f2f2f0] text-[#14101f] transition-colors duration-300 dark:bg-[#08060e] dark:text-[#ece9f4] md:pl-[74px] max-lg:md:pl-[68px]">
+      <SiteRail active="home" onNavigate={goPage} dark={dark} onToggleTheme={toggleTheme} fixed />
+      <HomeNav active={active} />
 
       {/* ------------------------------------------------ hero */}
       <section className="relative min-h-[100dvh] overflow-hidden lg:h-[100dvh] lg:min-h-[760px]">

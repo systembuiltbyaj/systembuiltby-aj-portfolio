@@ -328,6 +328,13 @@ Decisions taken during the build that differ from the text above:
 - `GlobeBackdrop` waits for hydration before swapping the video for the poster. This fixed a
   hydration error for reduced-motion visitors that also existed on the rail pages.
 
+Changed after AJ's first look (2026-12-06): the home keeps the site rail. AJ asked for "the
+other nav" on the home, and chose rail + section links over a rail alone or a longer top bar.
+The rail is now `SiteRail`, extracted from `V2Shell` and shared. The top bar lost its logo,
+theme toggle and phone menu (the rail has all three) and keeps the three section links and
+Book a call. On phones the section links are hidden. This supersedes "Top nav" in the Sections
+list above and the "no rail" line in the page sketch.
+
 Known small issues, left for the section-by-section pass:
 
 - `FEATURED` renders fewer than six cards without warning if a pick disappears from the data
@@ -335,8 +342,8 @@ Known small issues, left for the section-by-section pass:
 - Printing the home from the top leaves below-the-fold sections blank (no print rule for `Reveal`).
 - After Back restores a scroll position on "/", sections above the viewport fade in only when
   scrolled up to.
-- Mobile menu: `aria-controls` names an element that exists only while open; tapping outside
-  does not close it. The testimonial lightbox does not lock page scroll on the home.
+- The rail on phones (same on the rail pages): tapping outside does not close it, and Escape
+  does not either. The testimonial lightbox does not lock page scroll on the home.
   `<header>` and `<footer>` sit inside the layout's `<main>`.
 - `CARD` is exported from `v2-sections.tsx` but unused outside it; the `isPlainClick` condition
   is still inlined in two older places; the `FOCUS` class string is duplicated in both v3 files.

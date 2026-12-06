@@ -119,6 +119,139 @@ export function GlobeBackdrop({ still, dark }: { still: boolean; dark: boolean }
   );
 }
 
+/**
+ * The left rail: logo, one icon per top-level page, theme toggle, availability.
+ * Shared by the rail pages and the scrolling home so the site has one way to
+ * move between pages. `active` is the icon to light; `onNavigate` decides what a
+ * plain click does (swap a panel, route to a page, scroll to the top).
+ * `fixed` pins it to the viewport for a page that scrolls; otherwise it fills
+ * its positioned parent. Below `md` it is off-screen until the menu button opens it.
+ */
+export function SiteRail({
+  active, onNavigate, dark, onToggleTheme, fixed = false,
+}: {
+  active: SectionId;
+  onNavigate: (id: SectionId) => void;
+  dark: boolean;
+  onToggleTheme: () => void;
+  fixed?: boolean;
+}) {
+  const [railOpen, setRailOpen] = useState(false);
+
+  return (
+    <>
+    <aside
+      className={`${fixed ? "fixed" : "absolute"} inset-y-0 left-0 z-40 flex w-[74px] flex-col items-center border-r border-black/[0.07] bg-white/80 py-5 backdrop-blur-xl transition-transform duration-300 dark:border-white/[0.07] dark:bg-[#0b0814]/85 max-lg:w-[68px] ${
+        railOpen ? "translate-x-0" : "max-md:-translate-x-full"
+      }`}
+    >
+      <Link
+        href="/"
+        aria-label="System Built by AJ — open the main site"
+        title="Open the main site"
+        className="group shrink-0"
+      >
+        <span className="relative block h-14 w-14 transition-transform group-hover:scale-110">
+          {/* Slow halo behind the mark so it reads as alive without
+              blinking at someone trying to read the page. */}
+          <span
+            aria-hidden="true"
+            className="absolute inset-1 rounded-full bg-yellow/45 blur-lg motion-safe:animate-pulse dark:bg-persian/45"
+          />
+          <Image
+            src="/aj-mark-dark.webp"
+            alt=""
+            fill
+            sizes="56px"
+            className="relative object-contain brightness-0 drop-shadow-[0_2px_6px_rgba(0,0,0,0.15)] dark:brightness-100 dark:drop-shadow-[0_2px_8px_rgba(94,23,235,0.45)]"
+          />
+        </span>
+      </Link>
+
+      <nav className="mt-7 flex flex-1 flex-col items-center gap-1.5">
+        {RAIL.map((s) => {
+          const on = s.id === active;
+          return (
+            // A real link so crawlers can follow it; a plain click is handed to
+            // `onNavigate`, and modified clicks open a new tab.
+            <a
+              key={s.id}
+              href={s.href}
+              onClick={(e) => {
+                if (!isPlainClick(e)) return;
+                e.preventDefault();
+                onNavigate(s.id);
+                setRailOpen(false);
+              }}
+              aria-label={s.label}
+              aria-current={on ? "page" : undefined}
+              className={`group relative flex h-11 w-11 items-center justify-center rounded-xl transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian ${
+                on
+                  ? "bg-yellow text-[#14101f] dark:bg-persian dark:text-white"
+                  : "text-black/40 hover:bg-black/[0.06] hover:text-black dark:text-white/40 dark:hover:bg-white/[0.07] dark:hover:text-white"
+              }`}
+            >
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                {s.icon}
+              </svg>
+              <span className="pointer-events-none absolute left-[calc(100%+10px)] z-50 whitespace-nowrap rounded-lg border border-black/10 bg-white px-2.5 py-1.5 text-xs font-medium text-[#14101f] opacity-0 shadow-xl transition-opacity group-hover:opacity-100 dark:border-white/10 dark:bg-[#141024] dark:text-white max-md:hidden">
+                {s.label}
+              </span>
+            </a>
+          );
+        })}
+      </nav>
+
+      {/* theme toggle */}
+      <button
+        type="button"
+        onClick={onToggleTheme}
+        aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+        aria-pressed={dark}
+        className="mt-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-black/45 transition-colors hover:bg-black/[0.06] hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian dark:text-white/45 dark:hover:bg-white/[0.07] dark:hover:text-white"
+      >
+        {dark ? (
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </svg>
+        ) : (
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z" />
+          </svg>
+        )}
+      </button>
+
+      <div className="mt-2 flex shrink-0 flex-col items-center gap-1.5">
+        <span className="relative flex h-2 w-2" title="Available for work">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-yellow opacity-70 motion-reduce:animate-none" />
+          <span className="relative inline-flex h-2 w-2 rounded-full bg-yellow" />
+        </span>
+        <p className="text-center text-[9px] font-bold uppercase leading-[1.4] tracking-[0.08em] text-[#14101f] dark:text-yellow">
+          Open
+          <br />
+          for work
+        </p>
+      </div>
+    </aside>
+
+    {/* rail toggle, small screens only */}
+    <button
+      type="button"
+      onClick={() => setRailOpen((v) => !v)}
+      aria-label={railOpen ? "Close menu" : "Open menu"}
+      aria-expanded={railOpen}
+      className={`${fixed ? "fixed" : "absolute"} left-4 top-4 z-50 flex h-11 w-11 items-center justify-center rounded-xl border border-black/10 bg-white/90 text-[#14101f] backdrop-blur-xl dark:border-white/15 dark:bg-[#0b0814]/90 dark:text-white md:hidden`}
+    >
+      <svg width="20" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+        {railOpen ? <><line x1="3" y1="3" x2="19" y2="13" /><line x1="19" y1="3" x2="3" y2="13" /></>
+                  : <><line x1="1" y1="1" x2="21" y2="1" /><line x1="1" y1="8" x2="21" y2="8" /><line x1="1" y1="15" x2="21" y2="15" /></>}
+      </svg>
+    </button>
+    </>
+  );
+}
+
 export function V2Shell({
   active,
   onNavigate,
@@ -129,7 +262,6 @@ export function V2Shell({
   children: React.ReactNode;
 }) {
   const reduce = useReducedMotion();
-  const [railOpen, setRailOpen] = useState(false);
   const { dark, toggleTheme } = useSiteTheme();
 
   // A tabbed sub-section lights up its parent's rail icon.
@@ -160,115 +292,7 @@ export function V2Shell({
       <div className="relative h-[100dvh] w-full overflow-hidden bg-[#f2f2f0] text-[#14101f] transition-colors duration-300 dark:bg-[#08060e] dark:text-[#ece9f4]">
         <GlobeBackdrop still={Boolean(reduce)} dark={dark} />
 
-        {/* ------------------------------------------------ rail */}
-        <aside
-          className={`absolute inset-y-0 left-0 z-40 flex w-[74px] flex-col items-center border-r border-black/[0.07] bg-white/80 py-5 backdrop-blur-xl transition-transform duration-300 dark:border-white/[0.07] dark:bg-[#0b0814]/85 max-lg:w-[68px] ${
-            railOpen ? "translate-x-0" : "max-md:-translate-x-full"
-          }`}
-        >
-          <Link
-            href="/"
-            aria-label="System Built by AJ — open the main site"
-            title="Open the main site"
-            className="group shrink-0"
-          >
-            <span className="relative block h-14 w-14 transition-transform group-hover:scale-110">
-              {/* Slow halo behind the mark so it reads as alive without
-                  blinking at someone trying to read the page. */}
-              <span
-                aria-hidden="true"
-                className="absolute inset-1 rounded-full bg-yellow/45 blur-lg motion-safe:animate-pulse dark:bg-persian/45"
-              />
-              <Image
-                src="/aj-mark-dark.webp"
-                alt=""
-                fill
-                sizes="56px"
-                className="relative object-contain brightness-0 drop-shadow-[0_2px_6px_rgba(0,0,0,0.15)] dark:brightness-100 dark:drop-shadow-[0_2px_8px_rgba(94,23,235,0.45)]"
-              />
-            </span>
-          </Link>
-
-          <nav className="mt-7 flex flex-1 flex-col items-center gap-1.5">
-            {RAIL.map((s) => {
-              const on = s.id === railActive;
-              return (
-                // A real link so crawlers can follow it; a plain click still
-                // swaps the panel in place, and modified clicks open a new tab.
-                <a
-                  key={s.id}
-                  href={s.href}
-                  onClick={(e) => {
-                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                    e.preventDefault();
-                    onNavigate(s.id);
-                    setRailOpen(false);
-                  }}
-                  aria-label={s.label}
-                  aria-current={on ? "page" : undefined}
-                  className={`group relative flex h-11 w-11 items-center justify-center rounded-xl transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian ${
-                    on
-                      ? "bg-yellow text-[#14101f] dark:bg-persian dark:text-white"
-                      : "text-black/40 hover:bg-black/[0.06] hover:text-black dark:text-white/40 dark:hover:bg-white/[0.07] dark:hover:text-white"
-                  }`}
-                >
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                    {s.icon}
-                  </svg>
-                  <span className="pointer-events-none absolute left-[calc(100%+10px)] z-50 whitespace-nowrap rounded-lg border border-black/10 bg-white px-2.5 py-1.5 text-xs font-medium text-[#14101f] opacity-0 shadow-xl transition-opacity group-hover:opacity-100 dark:border-white/10 dark:bg-[#141024] dark:text-white max-md:hidden">
-                    {s.label}
-                  </span>
-                </a>
-              );
-            })}
-          </nav>
-
-          {/* theme toggle */}
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-            aria-pressed={dark}
-            className="mt-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-black/45 transition-colors hover:bg-black/[0.06] hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian dark:text-white/45 dark:hover:bg-white/[0.07] dark:hover:text-white"
-          >
-            {dark ? (
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="4.2" />
-                <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-              </svg>
-            ) : (
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z" />
-              </svg>
-            )}
-          </button>
-
-          <div className="mt-2 flex shrink-0 flex-col items-center gap-1.5">
-            <span className="relative flex h-2 w-2" title="Available for work">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-yellow opacity-70 motion-reduce:animate-none" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-yellow" />
-            </span>
-            <p className="text-center text-[9px] font-bold uppercase leading-[1.4] tracking-[0.08em] text-[#14101f] dark:text-yellow">
-              Open
-              <br />
-              for work
-            </p>
-          </div>
-        </aside>
-
-        {/* rail toggle, small screens only */}
-        <button
-          type="button"
-          onClick={() => setRailOpen((v) => !v)}
-          aria-label={railOpen ? "Close menu" : "Open menu"}
-          aria-expanded={railOpen}
-          className="absolute left-4 top-4 z-50 flex h-11 w-11 items-center justify-center rounded-xl border border-black/10 bg-white/90 text-[#14101f] backdrop-blur-xl dark:border-white/15 dark:bg-[#0b0814]/90 dark:text-white md:hidden"
-        >
-          <svg width="20" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-            {railOpen ? <><line x1="3" y1="3" x2="19" y2="13" /><line x1="19" y1="3" x2="3" y2="13" /></>
-                      : <><line x1="1" y1="1" x2="21" y2="1" /><line x1="1" y1="8" x2="21" y2="8" /><line x1="1" y1="15" x2="21" y2="15" /></>}
-          </svg>
-        </button>
+        <SiteRail active={railActive} onNavigate={onNavigate} dark={dark} onToggleTheme={toggleTheme} />
 
         {/* ------------------------------------------------ floating CTA */}
         <Link
