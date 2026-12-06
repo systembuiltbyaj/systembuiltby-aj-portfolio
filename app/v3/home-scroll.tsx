@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { SECTIONS, SiteRail, type SectionId } from "@/app/v2/v2-shell";
 import { legacyHashUrl } from "@/app/v2/v2-content";
-import { ContactBlock, FAINT } from "@/app/v2/v2-sections";
+import { FAINT } from "@/app/v2/v2-sections";
 import { useSiteTheme } from "@/lib/use-site-theme";
 import { AboutSection } from "./about-section";
+import { BookSection } from "./book-section";
 import { Hero } from "./hero";
 import { HOME_ANCHORS, HomeNav, scrollToAnchor, type HomeAnchor } from "./home-nav";
 import { TestimonialsSection } from "./testimonials-section";
@@ -20,40 +21,6 @@ import { WorkSection } from "./work-section";
 
 const FOCUS =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-(--home-accent)";
-
-/**
- * Fades a block up the first time it scrolls into view. The server renders it
- * visible; it is only hidden after mount, and only if it sits below the fold
- * and the visitor has not asked for reduced motion. So nothing is ever left
- * invisible for a crawler, a no-script browser or a reduced-motion visitor.
- */
-function Reveal({ children, className, delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
-
-    el.style.opacity = "0";
-    el.style.transform = "translateY(28px)";
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        const ease = `0.6s cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms`;
-        el.style.transition = `opacity ${ease}, transform ${ease}`;
-        el.style.opacity = "";
-        el.style.transform = "";
-        io.disconnect();
-      },
-      { rootMargin: "0px 0px -6% 0px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [delay]);
-
-  return <div ref={ref} className={className}>{children}</div>;
-}
 
 /**
  * One band of the page. `scroll-mt` keeps anchor jumps clear of the fixed nav.
@@ -173,18 +140,7 @@ export function HomeScroll() {
       </Band>
 
       {/* ------------------------------------------------ book a call */}
-      <Band id="book">
-        <Reveal>
-          {/* The violet-to-gold glow is the brand's signature, but it is violet, so light mode gets a gold frame instead. */}
-          <div
-            className={`mx-auto flex max-w-[1100px] flex-col items-center rounded-[28px] px-6 py-16 text-center sm:px-10 lg:py-20 ${
-              dark ? "glow-border bg-[#120e20]" : "border-2 border-yellow bg-white"
-            }`}
-          >
-            <ContactBlock as="h2" />
-          </div>
-        </Reveal>
-      </Band>
+      <BookSection />
 
       {/* ------------------------------------------------ footer */}
       <footer className="border-t border-black/[0.06] px-5 py-8 dark:border-white/[0.06] sm:px-8 lg:px-9">

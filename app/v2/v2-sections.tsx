@@ -1795,20 +1795,25 @@ const socials = [
   },
 ];
 
+/** The contact pitch's words: shared by the rail's Contact page and the scrolling home's closing section. */
+export const CONTACT = {
+  title: "Tell me what breaks.",
+  titleAccent: "I'll map the fix.",
+  pitch:
+    "A free 30-minute call. Bring the process that eats the most time and we will work out whether it is worth automating, before anyone talks about building anything.",
+};
+
 /** The contact pitch: heading, paragraph, the two buttons and socials. Centred by its caller. */
 export function ContactBlock({ as: Heading = "h1" }: { as?: HeadingLevel }) {
   return (
     <>
       <Eyebrow>Contact</Eyebrow>
       <Heading className="mt-3 text-[clamp(1.9rem,4.4vw,3.2rem)] font-black uppercase leading-[1.02] tracking-[-0.015em] text-[#14101f] dark:text-white">
-        Tell me what breaks.
+        {CONTACT.title}
         <br />
-        <span className="text-[#14101f] underline decoration-yellow decoration-[6px] underline-offset-[10px] dark:text-yellow dark:no-underline">I&apos;ll map the fix.</span>
+        <span className="text-[#14101f] underline decoration-yellow decoration-[6px] underline-offset-[10px] dark:text-yellow dark:no-underline">{CONTACT.titleAccent}</span>
       </Heading>
-      <p className={`mt-5 max-w-[52ch] text-[15px] leading-relaxed ${MUTED}`}>
-        A free 30-minute call. Bring the process that eats the most time and we will work out
-        whether it is worth automating, before anyone talks about building anything.
-      </p>
+      <p className={`mt-5 max-w-[52ch] text-[15px] leading-relaxed ${MUTED}`}>{CONTACT.pitch}</p>
 
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link
