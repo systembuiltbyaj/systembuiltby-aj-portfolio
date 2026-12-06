@@ -307,3 +307,41 @@ Candidates from the Yanz reference, each needing its own decision and assets:
 | Big stat numbers + testimonial "receipts" | Nothing new |
 | Draggable ID badge | One portrait image |
 | Closing "door" call to action | One or more generated images (prompts to be written) |
+
+## Status after the first build (2026-12-06)
+
+Built on `layout-b` (commits `1183ea3`..`1e02df9`), pushed, waiting on AJ's review. A fresh
+reviewer read the whole branch; its three Important findings and two re-graded ones were fixed
+in `1e02df9`.
+
+Decisions taken during the build that differ from the text above:
+
+- The Book a call panel is a centred rounded card (max 1100px), not full-bleed: the
+  `.glow-border` effect needs a rounded box to draw on. Light mode gets a gold border instead
+  of the glow, because the glow is violet.
+- Scroll reveals are a small hand-rolled `Reveal` in `home-scroll.tsx`, not the helpers in
+  `components/motion/`: those ignore reduced motion and render hidden on the server.
+- Smooth scrolling is done in script (`home-nav.tsx`), and the target section takes focus.
+- `isV2Live()` was removed; `isV3Live()` and `isHomeAtRoot()` replace it.
+- The rail's Home icon stays a click handler and routes through `router.push("/")` under v3.
+  The arrow-key cycle and pager dots skip Home.
+- `GlobeBackdrop` waits for hydration before swapping the video for the poster. This fixed a
+  hydration error for reduced-motion visitors that also existed on the rail pages.
+
+Known small issues, left for the section-by-section pass:
+
+- `FEATURED` renders fewer than six cards without warning if a pick disappears from the data
+  (for example if the "Self Love Co" funnel is renamed).
+- Printing the home from the top leaves below-the-fold sections blank (no print rule for `Reveal`).
+- After Back restores a scroll position on "/", sections above the viewport fade in only when
+  scrolled up to.
+- Mobile menu: `aria-controls` names an element that exists only while open; tapping outside
+  does not close it. The testimonial lightbox does not lock page scroll on the home.
+  `<header>` and `<footer>` sit inside the layout's `<main>`.
+- `CARD` is exported from `v2-sections.tsx` but unused outside it; the `isPlainClick` condition
+  is still inlined in two older places; the `FOCUS` class string is duplicated in both v3 files.
+- The home imports `legacyHashUrl` from `v2-content.tsx`; moving `routeFromPath`, `toUrl` and
+  `legacyHashUrl` into `v2-route.ts` would drop that import.
+- The rail chooser cards on `/live-system` are now links, so Space no longer activates them
+  (Enter does).
+- Not verified on real devices (iOS Safari, touch, overscroll).
