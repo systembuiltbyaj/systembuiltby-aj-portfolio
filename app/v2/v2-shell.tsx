@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { isV2Live } from "@/lib/site-version";
+import { useSiteTheme } from "@/lib/use-site-theme";
 
 export type SectionId =
   | "home"
@@ -39,6 +40,14 @@ export const SECTIONS: { id: SectionId; href: string; label: string; icon: React
 
 const RAIL = SECTIONS.filter((s) => !s.parent);
 
+/**
+ * True for an unmodified left click. Links that swap a panel in place only
+ * intercept these, so ctrl/cmd/shift/middle clicks still open the real URL.
+ */
+export function isPlainClick(e: React.MouseEvent) {
+  return !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0);
+}
+
 /** True for any URL v2 renders, including sub-paths like /live-system/funnels. */
 export function isV2Path(pathname: string | null) {
   if (!pathname) return false;
@@ -52,7 +61,7 @@ export function isV2Path(pathname: string | null) {
  * the poster instead of a moving image, and it also covers the pre-load paint.
  * The video only suits the dark theme; light mode gets a soft wash instead.
  */
-function GlobeBackdrop({ still, dark }: { still: boolean; dark: boolean }) {
+export function GlobeBackdrop({ still, dark }: { still: boolean; dark: boolean }) {
   const src = dark ? "/v2/globe.mp4" : "/v2/globe-light.mp4";
   const poster = dark ? "/v2/globe-poster.webp" : "/v2/globe-light-poster.webp";
   return (
@@ -109,32 +118,7 @@ export function V2Shell({
 }) {
   const reduce = useReducedMotion();
   const [railOpen, setRailOpen] = useState(false);
-  const [dark, setDark] = useState(true);
-
-  // Read once on mount. Reading during render instead would desync the server
-  // HTML from the client's stored preference and blow up hydration.
-  useEffect(() => {
-    const saved = window.localStorage.getItem("v2-theme");
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (saved) setDark(saved === "dark");
-  }, []);
-
-  // The site hard-sets `dark` on <html>, so a wrapper class can only ever ADD
-  // dark — never remove it. Drive the root class directly while v2 is mounted
-  // and restore whatever was there on the way out, so the live pages (dark-only
-  // by brand) are unaffected.
-  useEffect(() => {
-    const root = document.documentElement;
-    const had = root.classList.contains("dark");
-    root.classList.toggle("dark", dark);
-    return () => { root.classList.toggle("dark", had); };
-  }, [dark]);
-  const toggleTheme = () => {
-    setDark((d) => {
-      window.localStorage.setItem("v2-theme", d ? "light" : "dark");
-      return !d;
-    });
-  };
+  const { dark, toggleTheme } = useSiteTheme();
 
   // A tabbed sub-section lights up its parent's rail icon.
   const railActive = SECTIONS.find((s) => s.id === active)?.parent ?? active;

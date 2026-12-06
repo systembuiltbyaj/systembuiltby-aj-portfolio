@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Children, Fragment, cloneElement, isValidElement, useEffect, useState } from "react";
 import { Dancing_Script } from "next/font/google";
-import { SECTIONS, type SectionId } from "./v2-shell";
+import { SECTIONS, isPlainClick, type SectionId } from "./v2-shell";
 import { coachingFunnels, premiumWebsites } from "@/app/projects/projects-content";
 import {
   clientProjects, ajTutorials, claudeProjects, zapierTutorials, n8nProjects, motionPresentations, mvpApps,
@@ -24,13 +24,16 @@ const script = Dancing_Script({ subsets: ["latin"], weight: ["600", "700"] });
 /* ------------------------------------------------------------------ */
 
 /** Card surface. One constant so light and dark stay in step everywhere. */
-const CARD =
+export const CARD =
   "rounded-2xl border border-black/[0.08] bg-white shadow-[0_2px_14px_-6px_rgba(20,16,31,0.16)] dark:border-white/[0.09] dark:bg-[#120e20] dark:shadow-none";
 
-const MUTED = "text-black/55 dark:text-white/55";
-const FAINT = "text-black/40 dark:text-white/40";
+export const MUTED = "text-black/55 dark:text-white/55";
+export const FAINT = "text-black/40 dark:text-white/40";
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
+/** Rail pages show one section each, so its title is the h1; the scrolling home asks for h2. */
+type HeadingLevel = "h1" | "h2";
+
+export function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
     <p className="v2-rise text-[11px] font-bold uppercase tracking-[0.2em] text-[#14101f] dark:text-persian-light">
       {/* light mode marks eyebrows with a gold block, the way the print collateral does */}
@@ -41,11 +44,11 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 }
 
 /** Each route renders one section, so its title is that page's only h1. */
-function Title({ children }: { children: React.ReactNode }) {
+export function Title({ children, as: Heading = "h1" }: { children: React.ReactNode; as?: HeadingLevel }) {
   return (
-    <h1 className="v2-rise mt-2.5 max-w-[20ch] text-[clamp(1.7rem,3.4vw,2.8rem)] font-black uppercase leading-[1.04] tracking-[-0.01em] text-[#14101f] dark:text-white" style={{ animationDelay: "70ms" }}>
+    <Heading className="v2-rise mt-2.5 max-w-[20ch] text-[clamp(1.7rem,3.4vw,2.8rem)] font-black uppercase leading-[1.04] tracking-[-0.01em] text-[#14101f] dark:text-white" style={{ animationDelay: "70ms" }}>
       {children}
-    </h1>
+    </Heading>
   );
 }
 
@@ -177,7 +180,10 @@ const heroSocials = [
   { name: "GitHub", href: "https://github.com/systembuiltbyaj", icon: <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /> },
 ];
 
-export function HomeSection({ go }: { go: (id: SectionId) => void }) {
+/** Where a hero button leads. The rail home swaps a panel in `onClick`; the scrolling home just links. */
+export type HeroLink = { href: string; onClick?: React.MouseEventHandler<HTMLAnchorElement> };
+
+export function HomeSection({ seeWork, credentials }: { seeWork: HeroLink; credentials: HeroLink }) {
   return (
     <div className="relative mx-auto min-h-full max-w-[1500px]">
       {/* Oversized wordmark, same device as v1. Sits behind everything and is
@@ -237,13 +243,13 @@ export function HomeSection({ go }: { go: (id: SectionId) => void }) {
             >
               Book a Free Consultation →
             </Link>
-            <button
-              type="button"
-              onClick={() => go("builds")}
+            <Link
+              href={seeWork.href}
+              onClick={seeWork.onClick}
               className="cta-lift inline-flex h-[3.4rem] items-center rounded-full border border-black/12 bg-black/[0.03] px-8 text-[15.5px] font-bold text-[#14101f] hover:bg-black/[0.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian dark:border-white/15 dark:bg-white/[0.04] dark:text-white dark:hover:bg-white/[0.09]"
             >
               See What I&apos;ve Built
-            </button>
+            </Link>
           </div>
 
           <ToolsMarquee />
@@ -262,16 +268,16 @@ export function HomeSection({ go }: { go: (id: SectionId) => void }) {
             ))}
           </div>
 
-          <button
-            type="button"
-            onClick={() => go("credentials")}
+          <Link
+            href={credentials.href}
+            onClick={credentials.onClick}
             className="cta-lift inline-flex h-[3.1rem] items-center gap-2 rounded-full bg-yellow px-6 text-[14.5px] font-bold text-[#14101f] dark:bg-persian dark:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian"
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm-3 11.5 3 1.8 3-1.8V22l-3-1.8L9 22z" />
             </svg>
             Certificates &amp; Badges
-          </button>
+          </Link>
 
           <div className="flex flex-wrap gap-2.5 lg:justify-end">
             {heroSocials.map((so) => (
@@ -382,76 +388,103 @@ const AUTOMATION_GROUPS: {
   },
 ];
 
-function BuildsChooser({ onPick }: { onPick: (t: BuildTab) => void }) {
-  const options: {
-    id: BuildTab; title: string; blurb: string; count: string; art: string; icon: React.ReactNode;
-  }[] = [
-    {
-      id: "funnels",
-      title: "Funnels & Websites",
-      blurb: "What the customer clicks through. Opt-ins, webinars and booking funnels built in GoHighLevel, plus custom-coded sites.",
-      count: `${coachingFunnels.length + premiumWebsites.length} live builds`,
-      art: coachingFunnels.find((f) => f.title === "Self Love Co")?.thumbnail ?? coachingFunnels[0]?.thumbnail ?? "",
-      icon: <path d="M3 5h18l-7 8v6l-4 2v-8z" />,
-    },
-    {
-      id: "automations",
-      title: "Automations & Systems",
-      blurb: "What runs underneath. GHL workflows, n8n, APIs and AI chasing leads at 2am, recorded end to end with nothing edited out.",
-      // Recorded walkthroughs only, so apps still waiting on a video don't inflate it.
-      count: `${AUTOMATION_GROUPS.flatMap((g) => g.builds).filter((b) => b.videoId || b.vimeoId).length} walkthroughs`,
-      art: "/system-builds/ghl-proposal-walkthrough.webp",
-      icon: <path d="M4 5h16v14H4zM10 9l5 3-5 3z" />,
-    },
-    {
-      id: "apps",
-      title: "Apps & Products",
-      blurb: "What I ship under my own name. The AJ Automate apps: the Learning Hub is live and free, Creative Studio and Call Assist are coming soon.",
-      count: `${mvpApps.length} apps`,
-      art: "/real-apps/aj-automate-overview.webp",
-      icon: <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />,
-    },
-  ];
+/** The three ways into the work. Each is a real URL, so the scrolling home links to them directly. */
+export const buildOptions: {
+  id: BuildTab; href: string; title: string; blurb: string; count: string; art: string; icon: React.ReactNode;
+}[] = [
+  {
+    id: "funnels",
+    href: "/live-system/funnels",
+    title: "Funnels & Websites",
+    blurb: "What the customer clicks through. Opt-ins, webinars and booking funnels built in GoHighLevel, plus custom-coded sites.",
+    count: `${coachingFunnels.length + premiumWebsites.length} live builds`,
+    art: coachingFunnels.find((f) => f.title === "Self Love Co")?.thumbnail ?? coachingFunnels[0]?.thumbnail ?? "",
+    icon: <path d="M3 5h18l-7 8v6l-4 2v-8z" />,
+  },
+  {
+    id: "automations",
+    href: "/live-system/automations",
+    title: "Automations & Systems",
+    blurb: "What runs underneath. GHL workflows, n8n, APIs and AI chasing leads at 2am, recorded end to end with nothing edited out.",
+    // Recorded walkthroughs only, so apps still waiting on a video don't inflate it.
+    count: `${AUTOMATION_GROUPS.flatMap((g) => g.builds).filter((b) => b.videoId || b.vimeoId).length} walkthroughs`,
+    art: "/system-builds/ghl-proposal-walkthrough.webp",
+    icon: <path d="M4 5h16v14H4zM10 9l5 3-5 3z" />,
+  },
+  {
+    id: "apps",
+    href: "/live-system/apps",
+    title: "Apps & Products",
+    blurb: "What I ship under my own name. The AJ Automate apps: the Learning Hub is live and free, Creative Studio and Call Assist are coming soon.",
+    count: `${mvpApps.length} apps`,
+    art: "/real-apps/aj-automate-overview.webp",
+    icon: <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />,
+  },
+];
 
+export const BUILDS_INTRO =
+  "Start with the funnels and websites customers click through, go behind them to the workflows doing the follow-up, or open the apps I ship myself.";
+
+export function BuildOptionCard({
+  option: o, onClick, className = "", style,
+}: {
+  option: (typeof buildOptions)[number];
+  onClick?: React.MouseEventHandler<HTMLAnchorElement>;
+  className?: string;
+  style?: React.CSSProperties;
+}) {
+  return (
+    <Link
+      href={o.href}
+      onClick={onClick}
+      style={style}
+      className={`group block overflow-hidden text-left transition-all duration-300 hover:-translate-y-[3px] hover:border-yellow dark:hover:border-persian/50 hover:shadow-[0_14px_38px_-16px_rgba(20,16,31,0.22)] dark:hover:shadow-[0_14px_38px_-16px_rgba(94,23,235,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian ${CARD} ${className}`}
+    >
+      <span className="relative block aspect-[16/8] overflow-hidden bg-black/5 dark:bg-black/40">
+        {o.art && <Image src={o.art} alt="" fill sizes="(max-width: 1024px) 92vw, 440px" className="object-cover opacity-85 transition-opacity group-hover:opacity-100" />}
+        {/* Heavy at the foot so the title stays readable over art with its own lettering. */}
+        <span className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 via-35% to-transparent" />
+        <span className="absolute bottom-4 left-4 flex items-center gap-2.5">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-yellow text-[#14101f] dark:bg-persian dark:text-white">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">{o.icon}</svg>
+          </span>
+          <span className="text-[20px] font-black tracking-[-0.02em] text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.95),0_1px_3px_rgba(0,0,0,0.9)]">{o.title}</span>
+        </span>
+        <span className="absolute right-4 top-4 rounded-full bg-black/65 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
+          {o.count}
+        </span>
+      </span>
+      <span className="flex items-center justify-between gap-4 p-5">
+        <span className={`text-[13.5px] leading-relaxed ${MUTED}`}>{o.blurb}</span>
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-black/12 text-black/50 transition-colors group-hover:bg-yellow group-hover:text-[#14101f] dark:group-hover:bg-persian dark:group-hover:text-white dark:border-white/15 dark:text-white/60">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </span>
+      </span>
+    </Link>
+  );
+}
+
+function BuildsChooser({ onPick }: { onPick: (t: BuildTab) => void }) {
   return (
     <div className="mx-auto flex min-h-full max-w-[1340px] flex-col justify-start lg:justify-center">
       <Eyebrow>System builds</Eyebrow>
       <Title>What I build.<br />How it runs.</Title>
-      <p className={`mt-3 max-w-[58ch] text-[14.5px] leading-relaxed ${MUTED}`}>
-        Start with the funnels and websites customers click through, go behind them to the
-        workflows doing the follow-up, or open the apps I ship myself.
-      </p>
+      <p className={`mt-3 max-w-[58ch] text-[14.5px] leading-relaxed ${MUTED}`}>{BUILDS_INTRO}</p>
 
       <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {options.map((o, i) => (
-          <button
+        {buildOptions.map((o, i) => (
+          <BuildOptionCard
             key={o.id}
-            type="button"
-            onClick={() => onPick(o.id)}
+            option={o}
+            className="v2-rise"
             style={{ animationDelay: `${110 + i * 90}ms` }}
-            className={`v2-rise group overflow-hidden text-left transition-all duration-300 hover:-translate-y-[3px] hover:border-yellow dark:hover:border-persian/50 hover:shadow-[0_14px_38px_-16px_rgba(20,16,31,0.22)] dark:hover:shadow-[0_14px_38px_-16px_rgba(94,23,235,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian ${CARD}`}
-          >
-            <span className="relative block aspect-[16/8] overflow-hidden bg-black/5 dark:bg-black/40">
-              {o.art && <Image src={o.art} alt="" fill sizes="(max-width: 1024px) 92vw, 440px" className="object-cover opacity-85 transition-opacity group-hover:opacity-100" />}
-              {/* Heavy at the foot so the title stays readable over art with its own lettering. */}
-              <span className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 via-35% to-transparent" />
-              <span className="absolute bottom-4 left-4 flex items-center gap-2.5">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-yellow text-[#14101f] dark:bg-persian dark:text-white">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">{o.icon}</svg>
-                </span>
-                <span className="text-[20px] font-black tracking-[-0.02em] text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.95),0_1px_3px_rgba(0,0,0,0.9)]">{o.title}</span>
-              </span>
-              <span className="absolute right-4 top-4 rounded-full bg-black/65 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
-                {o.count}
-              </span>
-            </span>
-            <span className="flex items-center justify-between gap-4 p-5">
-              <span className={`text-[13.5px] leading-relaxed ${MUTED}`}>{o.blurb}</span>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-black/12 text-black/50 transition-colors group-hover:bg-yellow group-hover:text-[#14101f] dark:group-hover:bg-persian dark:group-hover:text-white dark:border-white/15 dark:text-white/60">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-              </span>
-            </span>
-          </button>
+            // A plain click swaps the panel in place; modified clicks open the URL in a new tab.
+            onClick={(e) => {
+              if (!isPlainClick(e)) return;
+              e.preventDefault();
+              onPick(o.id);
+            }}
+          />
         ))}
       </div>
     </div>
@@ -859,7 +892,7 @@ function AutomationsPanel({ catId, onBack }: { catId: string; onBack: () => void
  * One recorded build: plays its video in place, or opens its live app when it has
  * a `url`. `className`/`style` come from ScrollGrid's staggered entrance.
  */
-function WalkthroughCard({
+export function WalkthroughCard({
   build: b, accent, playing, onPlay, className = "", style,
 }: {
   build: SystemBuild; accent: string; playing: boolean; onPlay: () => void;
@@ -1320,76 +1353,88 @@ export function AiStackSection({ go }: { go: (id: SectionId) => void }) {
 const HIDDEN_TESTIMONIALS = ["Patricia Villanueva", "Daniel Reyes"];
 
 type Testimonial = (typeof testimonials)[number];
-type VideoTestimonial = Extract<Testimonial, { type: "video" }>;
+export type VideoTestimonial = Extract<Testimonial, { type: "video" }>;
+
+export const visibleTestimonials = testimonials.filter((t) => !HIDDEN_TESTIMONIALS.includes(t.name));
+
+export const TESTIMONIALS_INTRO = "What working with me looks like, from the people who hired me.";
+
+/** `className`/`style` come from ScrollGrid's staggered entrance on the rail page. */
+export function TestimonialCard({
+  t, onPlay, className = "", style,
+}: {
+  t: Testimonial; onPlay: (t: VideoTestimonial) => void; className?: string; style?: React.CSSProperties;
+}) {
+  return (
+    <article style={style} className={`flex flex-col p-4 sm:p-5 ${CARD} ${className}`}>
+      {t.type === "video" && (
+        <button
+          type="button"
+          onClick={() => onPlay(t)}
+          aria-label={`Play ${t.name}'s testimonial`}
+          className="group relative aspect-video w-full overflow-hidden rounded-xl bg-black/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian dark:bg-black/40"
+        >
+          <TestimonialThumb t={t} />
+          <span className="absolute inset-0 flex items-center justify-center bg-black/15 transition-colors group-hover:bg-black/0">
+            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-yellow text-[#14101f] shadow-[0_10px_30px_-6px_rgba(20,16,31,0.45)] dark:bg-persian dark:text-white dark:shadow-[0_10px_30px_-6px_rgba(94,23,235,0.7)] ring-4 ring-white/15 transition-transform duration-300 group-hover:scale-110">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="ml-1"><path d="M8 5v14l11-7z" /></svg>
+            </span>
+          </span>
+        </button>
+      )}
+
+      <div className="flex flex-1 flex-col px-1 pt-5">
+        <p className="flex gap-1 text-yellow" aria-label="5 out of 5 stars">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <svg key={i} width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17.1l-5.9 3.2 1.3-6.5-4.9-4.5 6.6-.8z" />
+            </svg>
+          ))}
+        </p>
+
+        {t.title && (
+          <h3 className="mt-3.5 text-[clamp(1.15rem,1.7vw,1.45rem)] font-extrabold leading-snug text-[#14101f] dark:text-white">
+            {t.title}
+          </h3>
+        )}
+        {t.tag && (
+          <span className="mt-3 w-fit rounded-full border border-yellow/80 bg-yellow/25 px-3 py-1 text-[12px] font-semibold text-[#14101f] dark:border-persian-light/35 dark:bg-persian/15 dark:text-persian-light">
+            {t.tag}
+          </span>
+        )}
+        {t.quote && (
+          <blockquote className="mt-5 border-l-2 border-yellow pl-4 text-[14.5px] italic leading-relaxed text-black/70 dark:border-persian-light/60 dark:text-white/75">
+            &ldquo;{t.quote}&rdquo;
+          </blockquote>
+        )}
+
+        <div className="mt-auto flex items-center gap-3 border-t border-black/[0.08] pt-4 dark:border-white/[0.08]">
+          {t.type === "text" && (
+            <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full">
+              <Image src={t.avatar} alt="" fill sizes="36px" className="object-cover" />
+            </span>
+          )}
+          <span className="min-w-0">
+            <span className="block truncate text-[15px] font-black uppercase tracking-[0.08em] text-[#14101f] dark:text-white">{t.name}</span>
+            <span className={`block truncate text-[12px] ${MUTED}`}>{t.role}</span>
+          </span>
+        </div>
+      </div>
+    </article>
+  );
+}
 
 export function TestimonialsSection() {
-  const shown = testimonials.filter((t) => !HIDDEN_TESTIMONIALS.includes(t.name));
   const [playing, setPlaying] = useState<VideoTestimonial | null>(null);
   return (
     <div className="mx-auto flex min-h-full max-w-[1340px] flex-col justify-start lg:justify-center">
       <Eyebrow>Testimonials</Eyebrow>
       <Title>In their words.</Title>
-      <p className={`mt-3 max-w-[58ch] text-[14.5px] leading-relaxed ${MUTED}`}>
-        What working with me looks like, from the people who hired me.
-      </p>
+      <p className={`mt-3 max-w-[58ch] text-[14.5px] leading-relaxed ${MUTED}`}>{TESTIMONIALS_INTRO}</p>
 
       <ScrollGrid className="grid max-w-[1180px] gap-5 md:grid-cols-2">
-        {shown.map((t) => (
-          <article key={t.name} className={`flex flex-col p-4 sm:p-5 ${CARD}`}>
-            {t.type === "video" && (
-              <button
-                type="button"
-                onClick={() => setPlaying(t)}
-                aria-label={`Play ${t.name}'s testimonial`}
-                className="group relative aspect-video w-full overflow-hidden rounded-xl bg-black/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian dark:bg-black/40"
-              >
-                <TestimonialThumb t={t} />
-                <span className="absolute inset-0 flex items-center justify-center bg-black/15 transition-colors group-hover:bg-black/0">
-                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-yellow text-[#14101f] shadow-[0_10px_30px_-6px_rgba(20,16,31,0.45)] dark:bg-persian dark:text-white dark:shadow-[0_10px_30px_-6px_rgba(94,23,235,0.7)] ring-4 ring-white/15 transition-transform duration-300 group-hover:scale-110">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="ml-1"><path d="M8 5v14l11-7z" /></svg>
-                  </span>
-                </span>
-              </button>
-            )}
-
-            <div className="flex flex-1 flex-col px-1 pt-5">
-              <p className="flex gap-1 text-yellow" aria-label="5 out of 5 stars">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <svg key={i} width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17.1l-5.9 3.2 1.3-6.5-4.9-4.5 6.6-.8z" />
-                  </svg>
-                ))}
-              </p>
-
-              {t.title && (
-                <h3 className="mt-3.5 text-[clamp(1.15rem,1.7vw,1.45rem)] font-extrabold leading-snug text-[#14101f] dark:text-white">
-                  {t.title}
-                </h3>
-              )}
-              {t.tag && (
-                <span className="mt-3 w-fit rounded-full border border-yellow/80 bg-yellow/25 px-3 py-1 text-[12px] font-semibold text-[#14101f] dark:border-persian-light/35 dark:bg-persian/15 dark:text-persian-light">
-                  {t.tag}
-                </span>
-              )}
-              {t.quote && (
-                <blockquote className="mt-5 border-l-2 border-yellow pl-4 text-[14.5px] italic leading-relaxed text-black/70 dark:border-persian-light/60 dark:text-white/75">
-                  &ldquo;{t.quote}&rdquo;
-                </blockquote>
-              )}
-
-              <div className="mt-auto flex items-center gap-3 border-t border-black/[0.08] pt-4 dark:border-white/[0.08]">
-                {t.type === "text" && (
-                  <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full">
-                    <Image src={t.avatar} alt="" fill sizes="36px" className="object-cover" />
-                  </span>
-                )}
-                <span className="min-w-0">
-                  <span className="block truncate text-[15px] font-black uppercase tracking-[0.08em] text-[#14101f] dark:text-white">{t.name}</span>
-                  <span className={`block truncate text-[12px] ${MUTED}`}>{t.role}</span>
-                </span>
-              </div>
-            </div>
-          </article>
+        {visibleTestimonials.map((t) => (
+          <TestimonialCard key={t.name} t={t} onPlay={setPlaying} />
         ))}
       </ScrollGrid>
 
@@ -1428,7 +1473,7 @@ function TestimonialThumb({ t }: { t: VideoTestimonial }) {
  * Plays the video full-size, in its own shape: portrait videos stay vertical instead of
  * shrinking inside the 16:9 card. Escape and the backdrop both close it.
  */
-function TestimonialLightbox({ t, onClose }: { t: VideoTestimonial; onClose: () => void }) {
+export function TestimonialLightbox({ t, onClose }: { t: VideoTestimonial; onClose: () => void }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       // capture-phase stop, so the shell's arrow-key section nav does not also fire
@@ -1485,7 +1530,7 @@ const stats = [
 const INTRO_VIDEO_ID = "0QT3jCMCT74";
 
 /** Same 90-second intro the v1 About page runs. */
-function IntroVideoCard() {
+export function IntroVideoCard() {
   const [playing, setPlaying] = useState(false);
   return (
     <div className={`mt-7 w-full overflow-hidden ${CARD}`}>
@@ -1614,67 +1659,83 @@ const aboutPhotos = [
   { src: "/about/aj-studio.webp", alt: "AJ Bactad in a black tee at a desk", aspect: "aspect-[4/5]" },
 ];
 
+/**
+ * Two staggered columns of photos; the right column sits lower so the collage
+ * reads as a scattered set rather than a grid. The caller sets its width.
+ */
+export function AboutPhotos({ className = "" }: { className?: string }) {
+  return (
+    <div className={`grid w-full grid-cols-2 gap-3 sm:gap-4 ${className}`}>
+      {[aboutPhotos.slice(0, 3), aboutPhotos.slice(3)].map((column, i) => (
+        <div key={i} className={`space-y-3 sm:space-y-4 ${i === 1 ? "pt-10 sm:pt-14" : ""}`}>
+          {column.map((photo) => (
+            <div
+              key={photo.src}
+              className={`group relative overflow-hidden rounded-2xl border border-black/[0.08] dark:border-white/[0.09] ${photo.aspect}`}
+            >
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes="(max-width: 640px) 45vw, 220px"
+                className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+              />
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** The About story: heading, the two paragraphs and the four stats. */
+export function AboutIntro({ as = "h1" }: { as?: HeadingLevel }) {
+  return (
+    <>
+      <Eyebrow>About</Eyebrow>
+      <Title as={as}>Operator first. Builder second.</Title>
+
+      <div className={`mt-5 space-y-3.5 text-[14.5px] leading-relaxed ${MUTED}`}>
+        <p>
+          Before automation, I spent five years in eCommerce operations, eventually handling Team
+          Lead and Purchasing Manager responsibilities for an online arbitrage business. I reviewed
+          products, monitored performance, approved purchases, tracked KPIs, and helped keep daily
+          operations organized.
+        </p>
+        <p>
+          In late 2025, I barely knew GoHighLevel, n8n, Zapier, Trigger.dev, or Claude. Ten months
+          later, I&rsquo;m using them to build real business systems that save time, reduce
+          repetitive work, improve follow-ups, and keep operations moving without constant manual
+          intervention. But the mindset stayed the same: understand the process, find the
+          bottleneck, define who owns the next action, then build around it. Process first. Tools
+          second.
+        </p>
+      </div>
+
+      <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {stats.map((s) => (
+          <div key={s.l} className="rounded-xl border border-black/[0.08] bg-white px-4 py-3 dark:border-white/[0.08] dark:bg-white/[0.035]">
+            <p className="text-2xl font-black leading-none text-[#14101f] underline decoration-yellow decoration-[3px] underline-offset-[6px] dark:text-yellow dark:no-underline">{s.n}</p>
+            <p className={`mt-1.5 text-[11.5px] leading-snug ${MUTED}`}>{s.l}</p>
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
 export function AboutSection({ go }: { go: (id: SectionId) => void }) {
   return (
     <div className="mx-auto flex min-h-full max-w-[1340px] flex-col">
       <AboutTabs active="about" go={go} />
       <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
-        {/* Two staggered columns of photos; the right column sits lower so the
-            collage reads as a scattered set rather than a grid. On phones it
-            follows the copy so the story comes first. On desktop its width tracks
-            the viewport height (less the tab bar) so the whole collage fits on a
-            laptop screen. */}
-        <div className="order-last mx-auto grid w-full max-w-[400px] grid-cols-2 gap-3 sm:gap-4 lg:order-none lg:max-w-[min(400px,calc((100dvh_-_272px)*0.558_+_16px))] lg:self-start">
-          {[aboutPhotos.slice(0, 3), aboutPhotos.slice(3)].map((column, i) => (
-            <div key={i} className={`space-y-3 sm:space-y-4 ${i === 1 ? "pt-10 sm:pt-14" : ""}`}>
-              {column.map((photo) => (
-                <div
-                  key={photo.src}
-                  className={`group relative overflow-hidden rounded-2xl border border-black/[0.08] dark:border-white/[0.09] ${photo.aspect}`}
-                >
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    fill
-                    sizes="(max-width: 640px) 45vw, 220px"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                  />
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
+        {/* On phones the collage follows the copy so the story comes first. On
+            desktop its width tracks the viewport height (less the tab bar) so
+            the whole collage fits on a laptop screen. */}
+        <AboutPhotos className="order-last mx-auto max-w-[400px] lg:order-none lg:max-w-[min(400px,calc((100dvh_-_272px)*0.558_+_16px))] lg:self-start" />
 
         <div className="min-w-0">
-          <Eyebrow>About</Eyebrow>
-          <Title>Operator first. Builder second.</Title>
-
-          <div className={`mt-5 space-y-3.5 text-[14.5px] leading-relaxed ${MUTED}`}>
-            <p>
-              Before automation, I spent five years in eCommerce operations, eventually handling Team
-              Lead and Purchasing Manager responsibilities for an online arbitrage business. I reviewed
-              products, monitored performance, approved purchases, tracked KPIs, and helped keep daily
-              operations organized.
-            </p>
-            <p>
-              In late 2025, I barely knew GoHighLevel, n8n, Zapier, Trigger.dev, or Claude. Ten months
-              later, I&rsquo;m using them to build real business systems that save time, reduce
-              repetitive work, improve follow-ups, and keep operations moving without constant manual
-              intervention. But the mindset stayed the same: understand the process, find the
-              bottleneck, define who owns the next action, then build around it. Process first. Tools
-              second.
-            </p>
-          </div>
-
-          <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {stats.map((s) => (
-              <div key={s.l} className="rounded-xl border border-black/[0.08] bg-white px-4 py-3 dark:border-white/[0.08] dark:bg-white/[0.035]">
-                <p className="text-2xl font-black leading-none text-[#14101f] underline decoration-yellow decoration-[3px] underline-offset-[6px] dark:text-yellow dark:no-underline">{s.n}</p>
-                <p className={`mt-1.5 text-[11.5px] leading-snug ${MUTED}`}>{s.l}</p>
-              </div>
-            ))}
-          </div>
-
+          <AboutIntro />
           <IntroVideoCard />
         </div>
 
@@ -1709,15 +1770,16 @@ const socials = [
   },
 ];
 
-export function ContactSection() {
+/** The contact pitch: heading, paragraph, the two buttons and socials. Centred by its caller. */
+export function ContactBlock({ as: Heading = "h1" }: { as?: HeadingLevel }) {
   return (
-    <div className="mx-auto flex min-h-full max-w-[860px] flex-col items-center justify-start text-center lg:justify-center">
+    <>
       <Eyebrow>Contact</Eyebrow>
-      <h1 className="mt-3 text-[clamp(1.9rem,4.4vw,3.2rem)] font-black uppercase leading-[1.02] tracking-[-0.015em] text-[#14101f] dark:text-white">
+      <Heading className="mt-3 text-[clamp(1.9rem,4.4vw,3.2rem)] font-black uppercase leading-[1.02] tracking-[-0.015em] text-[#14101f] dark:text-white">
         Tell me what breaks.
         <br />
         <span className="text-[#14101f] underline decoration-yellow decoration-[6px] underline-offset-[10px] dark:text-yellow dark:no-underline">I&apos;ll map the fix.</span>
-      </h1>
+      </Heading>
       <p className={`mt-5 max-w-[52ch] text-[15px] leading-relaxed ${MUTED}`}>
         A free 30-minute call. Bring the process that eats the most time and we will work out
         whether it is worth automating, before anyone talks about building anything.
@@ -1755,6 +1817,14 @@ export function ContactSection() {
           </a>
         ))}
       </div>
+    </>
+  );
+}
+
+export function ContactSection() {
+  return (
+    <div className="mx-auto flex min-h-full max-w-[860px] flex-col items-center justify-start text-center lg:justify-center">
+      <ContactBlock />
     </div>
   );
 }

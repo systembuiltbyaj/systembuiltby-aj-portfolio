@@ -1,10 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { V2Shell, SECTIONS, type SectionId } from "./v2-shell";
+import { V2Shell, SECTIONS, isPlainClick, type SectionId } from "./v2-shell";
 import {
   HomeSection, BuildsSection, ScreensSection, ServicesSection,
   CredentialsSection, AiStackSection, TestimonialsSection, AboutSection, ContactSection,
+  type HeroLink,
 } from "./v2-sections";
 import { cleanSegments, type V2Route } from "./v2-route";
 
@@ -65,8 +66,18 @@ export function V2Content({ initial = HOME }: { initial?: V2Route }) {
   const goSection = useCallback((id: SectionId) => navigate({ section: id, path: [] }), [navigate]);
   const setBuildsPath = useCallback((path: string[]) => navigate({ section: "builds", path }), [navigate]);
 
+  // A hero button that is a real link for crawlers and new tabs, but swaps the panel on a plain click.
+  const swapLink = (id: SectionId): HeroLink => ({
+    href: SECTIONS.find((s) => s.id === id)?.href ?? HOME_HREF,
+    onClick: (e) => {
+      if (!isPlainClick(e)) return;
+      e.preventDefault();
+      goSection(id);
+    },
+  });
+
   const panels: Record<SectionId, React.ReactNode> = {
-    home: <HomeSection go={goSection} />,
+    home: <HomeSection seeWork={swapLink("builds")} credentials={swapLink("credentials")} />,
     builds: <BuildsSection path={route.section === "builds" ? route.path : []} onPath={setBuildsPath} />,
     screens: <ScreensSection />,
     services: <ServicesSection go={goSection} />,
