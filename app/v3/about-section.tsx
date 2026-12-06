@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { ABOUT, HERO, aboutStats } from "@/app/v2/v2-sections";
-import { PrimaryActions } from "./hero";
 
 // "Operator first." / "Builder second.", with the first word of the second sentence picked out in the accent.
 const [OPENING, CLOSING] = ABOUT.title.split(". ");
@@ -11,7 +10,7 @@ const [ACCENT_WORD, ...CLOSING_REST] = CLOSING.split(" ");
 // The home's own line under the motto in the pull quote.
 const QUOTE_CLOSER = "Systems that actually run the business.";
 const BADGE_ROLE = "AI Automation Specialist";
-// Printed down the lanyard, repeated, the way a real one carries its brand.
+// Printed once down the lanyard, whole and centred, so it can be read at a glance.
 const STRAP_TEXT = "System Built by AJ";
 // Down the yellow block beside the card: a credential the site already states.
 const BLOCK_TEXT = "Certified GoHighLevel Admin";
@@ -30,13 +29,13 @@ function Badge() {
       <div
         data-badge-strap
         aria-hidden="true"
-        className="mx-auto flex h-[calc(5rem+72px)] w-[50px] items-center justify-center overflow-hidden bg-(--home-accent) lg:h-[calc(7rem+72px)]"
+        className="mx-auto grid h-[calc(5rem+118px)] w-[50px] place-items-center overflow-hidden bg-(--home-accent) pb-4 pt-1 lg:h-[calc(7rem+118px)]"
         // Shaded edges so the strap reads as fabric with some thickness, not a flat bar.
         style={{ backgroundImage: "linear-gradient(90deg, rgb(0 0 0 / 0.16), transparent 20%, transparent 80%, rgb(0 0 0 / 0.16))" }}
       >
-        {/* Runs down the strap; repeated so it fills any strap length, and the strap clips the rest. */}
-        <span className="whitespace-nowrap text-[10.5px] font-black uppercase tracking-[0.2em] text-[#14101f]/80 [writing-mode:vertical-rl]">
-          {Array.from({ length: 4 }, () => `${STRAP_TEXT} ✦ `).join("")}
+        {/* Centred in the strap above the clasp, whose ring overlaps the strap's last few pixels (hence the bottom padding). */}
+        <span data-badge-strap-text className="whitespace-nowrap text-[11.5px] font-black uppercase tracking-[0.16em] text-[#14101f] [writing-mode:vertical-rl]">
+          {STRAP_TEXT}
         </span>
       </div>
       <div aria-hidden="true" className="relative z-10 mx-auto -mt-1.5 h-[34px] w-[70px] rounded-[10px] border-[5px] border-[#b4b7bd] shadow-[inset_0_1px_2px_rgba(0,0,0,0.35),0_2px_4px_rgba(0,0,0,0.25)]" />
@@ -67,8 +66,7 @@ function Badge() {
 
 /**
  * About me on the scrolling home, laid out from AJ's mockup: the ID badge on its
- * lanyard, the story, four stat cards behind a rule, and the home's two calls
- * to action underneath. The story's words are the rail page's (`ABOUT`,
+ * lanyard, the story, and four stat cards behind a rule. The story's words are the rail page's (`ABOUT`,
  * `aboutStats`, `HERO.pitch`); only the pull quote's second line is the home's own.
  *
  * It renders inside the home's `#about` band, whose top padding the strap is
@@ -86,13 +84,15 @@ export function AboutSection() {
             {/* The flat block behind the card, as in the mockup. It does not sway. Only its
                 left 3/7 shows beside the card, and the card swings a few pixels over that,
                 so the text is boxed into a strip a little narrower. */}
-            <div data-badge-block className="absolute left-[-30%] top-[calc(5rem+150px)] h-[58%] w-[70%] bg-(--home-accent) lg:top-[calc(7rem+150px)]">
-              <p
-                data-badge-block-text
-                className="absolute inset-y-0 left-0 flex w-[34%] rotate-180 items-center justify-center whitespace-nowrap text-[clamp(11px,3.4vw,14.5px)] font-black uppercase tracking-[0.2em] text-[#14101f] [writing-mode:vertical-rl]"
-              >
-                {BLOCK_TEXT}
-              </p>
+            <div data-badge-block className="absolute left-[-30%] top-[calc(5rem+196px)] h-[56%] w-[70%] bg-(--home-accent) lg:top-[calc(7rem+196px)]">
+              <div className="absolute inset-y-0 left-0 grid w-[34%] place-items-center">
+                <p
+                  data-badge-block-text
+                  className="rotate-180 whitespace-nowrap text-[clamp(13px,4vw,16px)] font-black uppercase tracking-[0.14em] text-[#14101f] [writing-mode:vertical-rl]"
+                >
+                  {BLOCK_TEXT}
+                </p>
+              </div>
             </div>
             <Badge />
           </div>
@@ -144,7 +144,6 @@ export function AboutSection() {
         </div>
       </div>
 
-      <PrimaryActions className="mt-12 justify-center xl:mt-10" />
     </>
   );
 }
