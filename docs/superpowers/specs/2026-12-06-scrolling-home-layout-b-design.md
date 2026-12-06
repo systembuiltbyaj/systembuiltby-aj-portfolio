@@ -335,6 +335,13 @@ theme toggle and phone menu (the rail has all three) and keeps the three section
 Book a call. On phones the section links are hidden. This supersedes "Top nav" in the Sections
 list above and the "no rail" line in the page sketch.
 
+Section pass 1 (2026-12-06): "I think about", the first Yanz-style set piece, added as the
+second band (`app/v3/think-section.tsx`). AJ supplied the copy and a screen recording of the
+reference section. Desktop: pinned for about 2.3 screens of scroll; lines go dim → lit, the
+current one gets a bar (violet dark, gold light); an outlined counter runs 01–06; the closing
+sentence fades in last. Phones and reduced motion: static, every line lit. `<body>` moved from
+`overflow-x: hidden` to `clip` so sticky positioning works.
+
 Known small issues, left for the section-by-section pass:
 
 - `FEATURED` renders fewer than six cards without warning if a pick disappears from the data

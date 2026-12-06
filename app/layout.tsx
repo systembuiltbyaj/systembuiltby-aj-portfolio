@@ -45,7 +45,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable} dark`}>
-      <body className="font-sans bg-[#08060e] relative overflow-x-hidden">
+      <body className="font-sans bg-[#08060e] relative overflow-x-clip">
         <JsonLd data={siteGraph()} />
         <NameRevealIntro />
         {/* Ambient background blobs */}

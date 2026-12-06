@@ -55,14 +55,19 @@ Hero → TechStack → IntroVideo → Vault → Philosophy → FeaturedBuilds �
 Setting it to `v2` and redeploying is the rollback; no code change needed.
 
 ## v3 home (the scrolling page at "/")
-`app/v3/home-scroll.tsx` + `app/v3/home-nav.tsx`. One scrolling page: Hero → Projects
-(`#work`) → About me (`#about`) → Testimonials (`#testimonials`) → Book a call (`#book`).
-The hero name is the only `h1`; section titles are `h2`.
+`app/v3/home-scroll.tsx` + `app/v3/home-nav.tsx`. One scrolling page: Hero → I think about
+(`#think`) → Projects (`#work`) → About me (`#about`) → Testimonials (`#testimonials`) →
+Book a call (`#book`). The hero name is the only `h1`; section titles are `h2`.
+- "I think about" (`app/v3/think-section.tsx`) pins to the screen on desktop while its six
+  lines light up one by one. It is the one section with copy of its own (the `LINES` and
+  `OUTRO` constants). On phones and under reduced motion it is a plain block, all lines lit.
+  Pinning relies on `overflow-x: clip` (not `hidden`) on `<body>`; `hidden` makes the body a
+  scroll container and `position: sticky` stops working site-wide.
 - Two navs, two jobs. The left rail is `SiteRail` (app/v2/v2-shell.tsx), the same component
   the rail pages use, with Home lit: it moves between pages. The slim top bar (`HomeNav`)
   only jumps between this page's sections and holds the Book a call button. Below `md` the
   section links are hidden and the menu button opens the rail.
-- It has no copy of its own. Every section renders pieces exported from
+- Apart from "I think about", it has no copy of its own. Every other section renders pieces exported from
   `app/v2/v2-sections.tsx` (`HomeSection`, `BuildOptionCard`, `AboutIntro`, `TestimonialCard`,
   `ContactBlock`, …), so editing copy there updates the home and the rail page together.
 - The six featured builds are the `FEATURED` array at the top of `home-scroll.tsx`.

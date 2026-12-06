@@ -141,7 +141,11 @@
   }
   body {
     @apply bg-background text-white antialiased;
+    /* `hidden` would make <body> a scroll container, and position: sticky inside
+       it would never stick. `clip` hides the overflow without that side effect;
+       browsers that do not know it keep the `hidden` line. */
     overflow-x: hidden;
+    overflow-x: clip;
   }
   html {
     @apply font-sans;

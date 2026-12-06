@@ -15,6 +15,7 @@ import {
 import { clientProjects, mvpApps, n8nProjects, type SystemBuild } from "@/app/system-builds/system-builds-content";
 import { useSiteTheme } from "@/lib/use-site-theme";
 import { HOME_ANCHORS, HomeNav, anchorClick, scrollToAnchor, type HomeAnchor } from "./home-nav";
+import { ThinkSection } from "./think-section";
 
 /* ------------------------------------------------------------------ */
 /*  Featured work                                                      */
@@ -123,8 +124,9 @@ const FOOTER_LINKS = [
 /* ------------------------------------------------------------------ */
 
 /**
- * The scrolling home (site version v3): hero, projects, about, testimonials,
- * book a call. Every section is a short take on a rail page and links through
+ * The scrolling home (site version v3): hero, how I think, projects, about,
+ * testimonials, book a call. Apart from the "I think about" band, which is the
+ * home's own, every section is a short take on a rail page and links through
  * to it, and renders that page's own pieces so the copy has one source.
  * It keeps the same rail as those pages for moving between them; the top bar
  * only jumps within this page.
@@ -193,6 +195,9 @@ export function HomeScroll() {
             Above the portrait, below the hero copy (which sits at z-10). */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-28 bg-gradient-to-t from-[#f2f2f0] to-transparent dark:from-[#08060e]" />
       </section>
+
+      {/* ------------------------------------------------ how I think */}
+      <ThinkSection />
 
       {/* ------------------------------------------------ projects */}
       <Band id="work">
