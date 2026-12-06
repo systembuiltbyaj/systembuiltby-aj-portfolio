@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { isV2Live } from "@/lib/site-version";
+import { isHomeAtRoot } from "@/lib/site-version";
 import { useSiteTheme } from "@/lib/use-site-theme";
 
 export type SectionId =
@@ -20,14 +20,14 @@ export type SectionId =
 
 /**
  * Every section is a real URL, so each one is server-rendered on its own and
- * can be crawled, indexed and cited. Home lives at "/" while v2 is the live
- * version; otherwise v2 keeps its /v2 preview address.
+ * can be crawled, indexed and cited. Home lives at "/" unless v1 is the live
+ * version, when the rail home keeps its /v2 preview address.
  *
  * Sections with a `parent` keep their own URL but are reached through the
  * parent's tab bar instead of the rail, which stays short.
  */
 export const SECTIONS: { id: SectionId; href: string; label: string; icon: React.ReactNode; parent?: SectionId }[] = [
-  { id: "home", href: isV2Live() ? "/" : "/v2", label: "Home", icon: <path d="M3 10.5 12 3l9 7.5V21H3z" /> },
+  { id: "home", href: isHomeAtRoot() ? "/" : "/v2", label: "Home", icon: <path d="M3 10.5 12 3l9 7.5V21H3z" /> },
   { id: "builds", href: "/live-system", label: "Live System", icon: <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> },
   { id: "screens", href: "/real-result", label: "Real Result", icon: <path d="M3 4h18v12H3zM8 20h8M12 16v4" /> },
   { id: "about", href: "/about", label: "About me", icon: <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0" /> },
@@ -55,6 +55,8 @@ export function isV2Path(pathname: string | null) {
   return SECTIONS.some((s) => pathname === s.href || (s.href !== "/" && pathname.startsWith(`${s.href}/`)));
 }
 
+const subscribeNever = () => () => {};
+
 /**
  * Digital globe backdrop. Held well back behind a scrim so copy contrast stays
  * constant wherever the globe happens to be bright. Reduced-motion viewers get
@@ -62,11 +64,15 @@ export function isV2Path(pathname: string | null) {
  * The video only suits the dark theme; light mode gets a soft wash instead.
  */
 export function GlobeBackdrop({ still, dark }: { still: boolean; dark: boolean }) {
+  // The server cannot know the visitor's motion preference, so it always sends
+  // the video. Swapping to the poster during hydration would be a mismatch;
+  // wait until hydration is over.
+  const hydrated = useSyncExternalStore(subscribeNever, () => true, () => false);
   const src = dark ? "/v2/globe.mp4" : "/v2/globe-light.mp4";
   const poster = dark ? "/v2/globe-poster.webp" : "/v2/globe-light-poster.webp";
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      {still ? (
+      {still && hydrated ? (
         <Image
           key={poster}
           src={poster}

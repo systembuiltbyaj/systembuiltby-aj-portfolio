@@ -341,7 +341,7 @@ export function BuildsSection({ path, onPath }: { path: string[]; onPath: (path:
 /* The groups mirror the sections on the v1 /system-builds page, accent
    colours included, so both pages describe the work the same way. Client work
    and the motion case studies lead; AJ's own apps have their own top-level tab. */
-const AUTOMATION_GROUPS: {
+export const AUTOMATION_GROUPS: {
   id: string; label: string; accent: string; builds: SystemBuild[]; blurb: string;
 }[] = [
   {
@@ -505,12 +505,12 @@ function BackBar({ onBack, label }: { onBack: () => void; label: string }) {
 }
 
 /** Both tabs render the same card, so each list is mapped onto one shape. */
-type LiveCard = {
+export type LiveCard = {
   key: string; title: string; subtitle: string; url: string; thumbnail: string;
   badge: string; background?: string; cover: boolean;
 };
 
-const FUNNEL_TABS: {
+export const FUNNEL_TABS: {
   id: FunnelTab; label: string; eyebrow: string; title: string; blurb: string; footer: string; cards: LiveCard[];
 }[] = [
   {
@@ -588,41 +588,48 @@ function FunnelsPanel({ view, onView, onBack }: { view: FunnelTab; onView: (v: F
       {/* Keyed on the tab so the cards replay their entrance when it switches. */}
       <ScrollGrid key={active.id} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {active.cards.map((f) => (
-          <a
-            key={f.key}
-            href={f.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`group overflow-hidden transition-all hover:-translate-y-[3px] hover:border-yellow dark:border-persian/40 dark:hover:border-persian/80 dark:hover:shadow-[0_0_40px_-14px_#5e17eb] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian ${CARD}`}
-          >
-            <span className="relative block aspect-[16/10] overflow-hidden bg-black/[0.06] dark:bg-black/50" style={f.background ? { background: f.background } : undefined}>
-              {f.thumbnail && (
-                <Image
-                  src={f.thumbnail}
-                  alt=""
-                  fill
-                  sizes="420px"
-                  className={f.cover ? "object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" : "object-contain"}
-                />
-              )}
-              <span className="absolute left-3 top-3 rounded-full bg-yellow px-3 py-1 text-[10.5px] font-bold uppercase tracking-wider text-[#14101f] dark:bg-persian dark:text-white shadow-lg">
-                {f.badge}
-              </span>
-            </span>
-            <span className="flex items-center justify-between gap-3 p-4">
-              <span className="min-w-0">
-                <span className="block truncate text-[14.5px] font-bold text-[#14101f] dark:text-white">{f.title}</span>
-                <span className={`mt-0.5 block text-[12.5px] leading-snug ${MUTED}`}>{f.subtitle}</span>
-              </span>
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/12 text-black/50 transition-colors group-hover:bg-yellow group-hover:text-[#14101f] dark:group-hover:bg-persian dark:group-hover:text-white dark:border-white/15 dark:text-white/60">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"><path d="M7 17L17 7M17 7H8M17 7v9" /></svg>
-              </span>
-            </span>
-          </a>
+          <LiveLinkCard key={f.key} card={f} />
         ))}
       </ScrollGrid>
       <p className={`mt-3 text-center text-[12.5px] ${FAINT}`}>{active.footer}</p>
     </div>
+  );
+}
+
+/** A live funnel or website: the whole card opens it in a new tab. `className`/`style` come from ScrollGrid. */
+export function LiveLinkCard({ card: f, className = "", style }: { card: LiveCard; className?: string; style?: React.CSSProperties }) {
+  return (
+    <a
+      href={f.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      style={style}
+      className={`group block overflow-hidden transition-all hover:-translate-y-[3px] hover:border-yellow dark:border-persian/40 dark:hover:border-persian/80 dark:hover:shadow-[0_0_40px_-14px_#5e17eb] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian ${CARD} ${className}`}
+    >
+      <span className="relative block aspect-[16/10] overflow-hidden bg-black/[0.06] dark:bg-black/50" style={f.background ? { background: f.background } : undefined}>
+        {f.thumbnail && (
+          <Image
+            src={f.thumbnail}
+            alt=""
+            fill
+            sizes="420px"
+            className={f.cover ? "object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" : "object-contain"}
+          />
+        )}
+        <span className="absolute left-3 top-3 rounded-full bg-yellow px-3 py-1 text-[10.5px] font-bold uppercase tracking-wider text-[#14101f] dark:bg-persian dark:text-white shadow-lg">
+          {f.badge}
+        </span>
+      </span>
+      <span className="flex items-center justify-between gap-3 p-4">
+        <span className="min-w-0">
+          <span className="block truncate text-[14.5px] font-bold text-[#14101f] dark:text-white">{f.title}</span>
+          <span className={`mt-0.5 block text-[12.5px] leading-snug ${MUTED}`}>{f.subtitle}</span>
+        </span>
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/12 text-black/50 transition-colors group-hover:bg-yellow group-hover:text-[#14101f] dark:group-hover:bg-persian dark:group-hover:text-white dark:border-white/15 dark:text-white/60">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"><path d="M7 17L17 7M17 7H8M17 7v9" /></svg>
+        </span>
+      </span>
+    </a>
   );
 }
 

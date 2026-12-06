@@ -35,20 +35,27 @@ function toUrl({ section, path }: V2Route) {
   return path.length ? `${href}/${path.join("/")}` : href;
 }
 
+/**
+ * Links shared before sections had their own URLs look like /#live-system/funnels.
+ * Returns the real URL for such a hash, or null when it names no rail section.
+ */
+export function legacyHashUrl(hash: string): string | null {
+  if (hash.length <= 1) return null;
+  const legacy = routeFromPath(`/${hash.slice(1)}`);
+  return legacy.section === "home" ? null : toUrl(legacy);
+}
+
 export function V2Content({ initial = HOME }: { initial?: V2Route }) {
   const [route, setRoute] = useState<V2Route>(initial);
 
   useEffect(() => {
-    // Links shared before sections had their own URLs look like /#live-system/funnels.
-    // The server never sees the hash, so upgrade them here.
+    // The server never sees the hash, so old hash links are upgraded here.
     const { pathname, hash } = window.location;
-    if (hash.length > 1 && pathname === HOME_HREF) {
-      const legacy = routeFromPath(`/${hash.slice(1)}`);
-      if (legacy.section !== "home") {
-        window.history.replaceState(null, "", toUrl(legacy));
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        setRoute(legacy);
-      }
+    const upgraded = pathname === HOME_HREF ? legacyHashUrl(hash) : null;
+    if (upgraded) {
+      window.history.replaceState(null, "", upgraded);
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setRoute(routeFromPath(upgraded));
     }
 
     const sync = () => setRoute(routeFromPath(window.location.pathname));
