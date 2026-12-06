@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { isHomeAtRoot } from "@/lib/site-version";
+import { isHomeAtRoot, isV3Live } from "@/lib/site-version";
 import { useSiteTheme } from "@/lib/use-site-theme";
 
 export type SectionId =
@@ -39,6 +39,12 @@ export const SECTIONS: { id: SectionId; href: string; label: string; icon: React
 ];
 
 const RAIL = SECTIONS.filter((s) => !s.parent);
+
+/**
+ * The panels that swap in place. Under v3 Home is the scrolling page, a
+ * separate route, so stepping with the arrow keys skips it.
+ */
+const PANELS = isV3Live() ? RAIL.filter((s) => s.id !== "home") : RAIL;
 
 /**
  * True for an unmodified left click. Links that swap a panel in place only
@@ -132,8 +138,8 @@ export function V2Shell({
   // Sections swap rather than scroll, so arrow keys stand in for the scrollbar.
   const step = useCallback(
     (delta: number) => {
-      const i = RAIL.findIndex((s) => s.id === railActive);
-      onNavigate(RAIL[(i + delta + RAIL.length) % RAIL.length].id);
+      const i = PANELS.findIndex((s) => s.id === railActive);
+      onNavigate(PANELS[(i + delta + PANELS.length) % PANELS.length].id);
     },
     [railActive, onNavigate],
   );
@@ -292,7 +298,7 @@ export function V2Shell({
         </div>
 
         <div className="pointer-events-none absolute bottom-4 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1.5">
-          {RAIL.map((s) => (
+          {PANELS.map((s) => (
             <span
               key={s.id}
               className={`h-1 rounded-full transition-all ${

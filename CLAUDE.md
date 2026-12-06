@@ -1,8 +1,8 @@
 # System Built by AJ — Portfolio (workwithaj.ajautomate.co)
 
 Personal portfolio / lead-gen site for an automation builder. Dark by default: v1 and the
-other pages are dark-only, but v2 (the live site) also has a light-mode toggle, so style
-v2 work for both themes.
+other pages are dark-only, but the v3 home and the v2 rail pages also have a light-mode
+toggle, so style v2 and v3 work for both themes.
 
 ## Update workflow (read this first)
 When updating a section, I'll usually share a reference site or screenshot to copy the
@@ -34,7 +34,7 @@ a dev-server check. This overrides the global "unit test every service function"
 
 ## Where things live
 - `app/[route]/page.tsx` → delegates to a co-located `*-content.tsx` client component
-  (v2 routes render `V2Content` instead; see below)
+  (v2 routes render `V2Content` instead, and "/" renders the v3 `HomeScroll`; see below)
 - `components/sections/` → page sections   ·   `components/ui/` → shadcn primitives
 - `components/layout/` → navbar, footer   ·   `components/motion/` → framer helpers
 - `components/interactive/` → embedded tools (ROI/revenue/audit widgets)   ·   `components/chat/` → chat bubble   ·   `components/intro/` → name-reveal intro
@@ -47,11 +47,30 @@ a dev-server check. This overrides the global "unit test every service function"
 ## Homepage sections (order) — components/sections/
 Hero → TechStack → IntroVideo → Vault → Philosophy → FeaturedBuilds → ClientFunnels
 → Testimonials → WorkflowScreens → AutomationFlows → Services → FAQ → FinalCTA
-(That's v1, served at /v1. "/" serves v2 by default — see `lib/site-version.ts`.)
+(That's v1, served at /v1. "/" serves v3 by default — see below.)
 
-## v2 routes
-Each v2 section is a real, server-rendered route: / /live-system/[[...path]]
-/real-result /about /services /credentials /ai-stack /testimonials /contact. The rail shows
+## Which home "/" serves
+`NEXT_PUBLIC_SITE_VERSION` (Vercel env var, read in `lib/site-version.ts`) picks it:
+`v1` = the original home, `v2` = the rail home, `v3` or unset = the scrolling home.
+Setting it to `v2` and redeploying is the rollback; no code change needed.
+
+## v3 home (the scrolling page at "/")
+`app/v3/home-scroll.tsx` + `app/v3/home-nav.tsx`. One scrolling page under a sticky top
+nav: Hero → Projects (`#work`) → About me (`#about`) → Testimonials (`#testimonials`) →
+Book a call (`#book`). The hero name is the only `h1`; section titles are `h2`.
+- It has no copy of its own. Every section renders pieces exported from
+  `app/v2/v2-sections.tsx` (`HomeSection`, `BuildOptionCard`, `AboutIntro`, `TestimonialCard`,
+  `ContactBlock`, …), so editing copy there updates the home and the rail page together.
+- The six featured builds are the `FEATURED` array at the top of `home-scroll.tsx`.
+- Each section links through to its full rail page; the footer links to all of them.
+- The theme toggle is shared with the rail pages (`lib/use-site-theme.ts`).
+- Only the home scrolls. The rail pages below are unchanged, and under v3 their Home
+  icon navigates to "/" instead of swapping a panel.
+
+## v2 routes (the rail pages)
+Each v2 section is a real, server-rendered route: /live-system/[[...path]]
+/real-result /about /services /credentials /ai-stack /testimonials /contact (plus "/" when
+the site version is `v2`). The rail shows
 6 icons; /services, /credentials and /ai-stack have `parent: "about"` in `SECTIONS`, so
 they're reached through the About tab bar (`AboutTabs`) and light up the About icon. The AI Stack
 cards (also used by /tools) live in `lib/ai-stack.ts`. Each page.tsx

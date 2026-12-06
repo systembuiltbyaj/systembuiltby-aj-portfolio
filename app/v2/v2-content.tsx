@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { V2Shell, SECTIONS, isPlainClick, type SectionId } from "./v2-shell";
 import {
   HomeSection, BuildsSection, ScreensSection, ServicesSection,
@@ -8,6 +9,7 @@ import {
   type HeroLink,
 } from "./v2-sections";
 import { cleanSegments, type V2Route } from "./v2-route";
+import { isV3Live } from "@/lib/site-version";
 
 // Every view is a real URL so the server can render it for crawlers. Moving
 // between views swaps panels client-side via pushState, with no reload.
@@ -47,6 +49,7 @@ export function legacyHashUrl(hash: string): string | null {
 
 export function V2Content({ initial = HOME }: { initial?: V2Route }) {
   const [route, setRoute] = useState<V2Route>(initial);
+  const router = useRouter();
 
   useEffect(() => {
     // The server never sees the hash, so old hash links are upgraded here.
@@ -70,7 +73,17 @@ export function V2Content({ initial = HOME }: { initial?: V2Route }) {
     window.history.pushState(null, "", url);
   }, []);
 
-  const goSection = useCallback((id: SectionId) => navigate({ section: id, path: [] }), [navigate]);
+  const goSection = useCallback(
+    (id: SectionId) => {
+      // Under v3 Home is the scrolling page, its own route, not a panel to swap in.
+      if (id === "home" && isV3Live()) {
+        router.push(HOME_HREF);
+        return;
+      }
+      navigate({ section: id, path: [] });
+    },
+    [navigate, router],
+  );
   const setBuildsPath = useCallback((path: string[]) => navigate({ section: "builds", path }), [navigate]);
 
   // A hero button that is a real link for crawlers and new tabs, but swaps the panel on a plain click.
