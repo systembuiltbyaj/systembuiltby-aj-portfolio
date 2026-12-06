@@ -24,6 +24,35 @@ const CALENDAR = (
 );
 
 /**
+ * The home's pair of calls to action: book a consultation (the one filled, loud
+ * button) and see the work. The hero and the About section both end on it.
+ */
+export function PrimaryActions({ className = "" }: { className?: string }) {
+  return (
+    <div className={`flex flex-wrap gap-4 ${className}`}>
+      <Link
+        href="/consult"
+        className={`inline-flex h-[3.5rem] items-center gap-3 rounded-full bg-(--home-accent) px-7 text-[15.5px] font-bold text-[#14101f] shadow-[0_14px_36px_-14px_rgb(var(--home-accent-rgb)/0.75)] transition-transform duration-300 hover:-translate-y-[3px] ${FOCUS}`}
+      >
+        {CALENDAR}
+        {HERO.book}
+      </Link>
+      <a
+        href="#work"
+        onClick={anchorClick("work")}
+        className={`inline-flex h-[3.5rem] items-center gap-3 rounded-full border border-black/30 px-7 text-[15.5px] font-bold text-[#14101f] transition-colors hover:bg-black/[0.06] dark:border-white/45 dark:text-white dark:hover:bg-white/[0.08] ${FOCUS}`}
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.2" />
+          <path d="M10 8.3v7.4l6-3.7z" fill="currentColor" stroke="none" />
+        </svg>
+        {HERO.seeWork}
+      </a>
+    </div>
+  );
+}
+
+/**
  * Hero of the scrolling home, laid out from AJ's mockup: his portrait fills the
  * left with a crescent of light behind it, the pitch sits in the middle, the
  * three stats run down the right behind a rule, and a "what I build" strip
@@ -102,26 +131,7 @@ export function Hero() {
               {HERO.pitch}
             </p>
 
-            <div className="mt-7 flex flex-wrap gap-4">
-              <Link
-                href="/consult"
-                className={`inline-flex h-[3.5rem] items-center gap-3 rounded-full bg-(--home-accent) px-7 text-[15.5px] font-bold text-[#14101f] shadow-[0_14px_36px_-14px_rgb(var(--home-accent-rgb)/0.75)] transition-transform duration-300 hover:-translate-y-[3px] ${FOCUS}`}
-              >
-                {CALENDAR}
-                {HERO.book}
-              </Link>
-              <a
-                href="#work"
-                onClick={anchorClick("work")}
-                className={`inline-flex h-[3.5rem] items-center gap-3 rounded-full border border-black/30 px-7 text-[15.5px] font-bold text-[#14101f] transition-colors hover:bg-black/[0.06] dark:border-white/45 dark:text-white dark:hover:bg-white/[0.08] ${FOCUS}`}
-              >
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9.2" />
-                  <path d="M10 8.3v7.4l6-3.7z" fill="currentColor" stroke="none" />
-                </svg>
-                {HERO.seeWork}
-              </a>
-            </div>
+            <PrimaryActions className="mt-7" />
 
             <ToolsMarquee className="mt-8" />
           </div>

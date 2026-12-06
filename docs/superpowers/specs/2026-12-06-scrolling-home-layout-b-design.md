@@ -372,6 +372,18 @@ uses a minimum height, not a fixed one, so nothing clips when the buttons wrap o
 (6) sections below the hero still use violet in dark mode: whether the whole home moves to
 yellow is AJ's call.
 
+Section pass 4 (2026-12-06): About me rebuilt from AJ's mockup (`app/v3/about-section.tsx`):
+ID badge on a lanyard, story with "BUILDER" in yellow, pull quote, four dark stat cards, the two
+home buttons. Calls made: (1) the badge photo is the one AJ supplied, in colour (I first showed
+it in black and white to match the mockup and reverted that); (2) the photo collage, intro video
+and the links to /about, /services, /credentials and /ai-stack are gone from the home's About,
+because the mockup has none; the footer and rail still link those pages; (3) the story drops the
+"But the mindset stayed the same…" sentence on the home, as the mockup does, and the pull quote
+adds one new line, "Systems that actually run the business."; (4) "BUILDER" and the stat numbers
+are yellow in light mode too, as the mockup shows, an exception to "no yellow text on light" that
+holds because they are large display type or sit on dark cards; (5) the badge role reads "AI
+Automation Specialist", from the mockup.
+
 Known small issues, left for the section-by-section pass:
 
 - `FEATURED` renders fewer than six cards without warning if a pick disappears from the data

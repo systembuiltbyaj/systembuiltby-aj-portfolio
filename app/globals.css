@@ -165,6 +165,18 @@
   border-radius: 3px;
 }
 
+/* The ID badge in the home's About section hangs from its lanyard and drifts a
+   little, pivoting where the strap meets the top of the section. The global
+   reduced-motion rule further down stops it. */
+@keyframes badge-sway {
+  0%, 100% { transform: rotate(-1.1deg); }
+  50% { transform: rotate(1.1deg); }
+}
+.badge-sway {
+  transform-origin: top center;
+  animation: badge-sway 6.5s ease-in-out infinite;
+}
+
 /* Light mode exists only on the themed pages, which drop `dark` from <html>.
    Their scrollbar and the body behind them (seen on overscroll) follow the page. */
 :root:not(.dark)::-webkit-scrollbar-track {

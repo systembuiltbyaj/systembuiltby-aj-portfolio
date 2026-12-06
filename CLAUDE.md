@@ -69,7 +69,12 @@ Book a call (`#book`). The hero name is the only `h1`; section titles are `h2`.
   gradients. The hero, the top bar and the rail's active icon (`SiteRail homeAccent`) use it in
   both themes, with no violet. In light mode accent *text* is ink, since yellow text on light
   is unreadable. "I think about" uses it too (ink text on a yellow highlight for the current
-  line). Projects, About, Testimonials and Book a call still use violet in dark mode.
+  line), and so does About me. Projects, Testimonials and Book a call still use violet in dark mode.
+- About me is `app/v3/about-section.tsx`, from AJ's mockup: an ID badge on a yellow lanyard
+  (photo `public/about/aj-id.webp`, swaying via `.badge-sway` in globals.css), the story, four
+  dark stat cards and the home's two buttons (`PrimaryActions`, shared with the hero). Its words
+  are `ABOUT`, `aboutStats` and `HERO.pitch` from `app/v2/v2-sections.tsx`, the same ones `/about`
+  renders; only the pull quote's second line is the home's own.
 - "I think about" (`app/v3/think-section.tsx`) pins to the screen on desktop while its six
   lines light up one by one. It is the one section with copy of its own (the `LINES` and
   `OUTRO` constants). On phones and under reduced motion it is a plain block, all lines lit.

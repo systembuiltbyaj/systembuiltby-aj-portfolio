@@ -1541,7 +1541,7 @@ export function TestimonialLightbox({ t, onClose }: { t: VideoTestimonial; onClo
 /*  6 · About                                                          */
 /* ------------------------------------------------------------------ */
 
-const stats = [
+export const aboutStats = [
   { n: "5+", l: "Years experience" },
   { n: "10+", l: "Projects completed" },
   { n: "43", l: "Certifications" },
@@ -1709,32 +1709,36 @@ export function AboutPhotos({ className = "" }: { className?: string }) {
   );
 }
 
+/**
+ * The About story's words, in the pieces the two layouts need. The rail page runs
+ * `turn`, `mindset` and `motto` together as one paragraph; the scrolling home
+ * stops the paragraph at `turn` and lifts `motto` out as a pull quote.
+ */
+export const ABOUT = {
+  title: "Operator first. Builder second.",
+  story:
+    "Before automation, I spent five years in eCommerce operations, eventually handling Team Lead and Purchasing Manager responsibilities for an online arbitrage business. I reviewed products, monitored performance, approved purchases, tracked KPIs, and helped keep daily operations organized.",
+  turn:
+    "In late 2025, I barely knew GoHighLevel, n8n, Zapier, Trigger.dev, or Claude. Ten months later, I’m using them to build real business systems that save time, reduce repetitive work, improve follow-ups, and keep operations moving without constant manual intervention.",
+  mindset:
+    "But the mindset stayed the same: understand the process, find the bottleneck, define who owns the next action, then build around it.",
+  motto: "Process first. Tools second.",
+};
+
 /** The About story: heading, the two paragraphs and the four stats. */
 export function AboutIntro({ as = "h1" }: { as?: HeadingLevel }) {
   return (
     <>
       <Eyebrow>About</Eyebrow>
-      <Title as={as}>Operator first. Builder second.</Title>
+      <Title as={as}>{ABOUT.title}</Title>
 
       <div className={`mt-5 space-y-3.5 text-[14.5px] leading-relaxed ${MUTED}`}>
-        <p>
-          Before automation, I spent five years in eCommerce operations, eventually handling Team
-          Lead and Purchasing Manager responsibilities for an online arbitrage business. I reviewed
-          products, monitored performance, approved purchases, tracked KPIs, and helped keep daily
-          operations organized.
-        </p>
-        <p>
-          In late 2025, I barely knew GoHighLevel, n8n, Zapier, Trigger.dev, or Claude. Ten months
-          later, I&rsquo;m using them to build real business systems that save time, reduce
-          repetitive work, improve follow-ups, and keep operations moving without constant manual
-          intervention. But the mindset stayed the same: understand the process, find the
-          bottleneck, define who owns the next action, then build around it. Process first. Tools
-          second.
-        </p>
+        <p>{ABOUT.story}</p>
+        <p>{ABOUT.turn} {ABOUT.mindset} {ABOUT.motto}</p>
       </div>
 
       <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {stats.map((s) => (
+        {aboutStats.map((s) => (
           <div key={s.l} className="rounded-xl border border-black/[0.08] bg-white px-4 py-3 dark:border-white/[0.08] dark:bg-white/[0.035]">
             <p className="text-2xl font-black leading-none text-[#14101f] underline decoration-yellow decoration-[3px] underline-offset-[6px] dark:text-yellow dark:no-underline">{s.n}</p>
             <p className={`mt-1.5 text-[11.5px] leading-snug ${MUTED}`}>{s.l}</p>

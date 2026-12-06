@@ -7,12 +7,13 @@ import { SECTIONS, SiteRail, type SectionId } from "@/app/v2/v2-shell";
 import { legacyHashUrl } from "@/app/v2/v2-content";
 import {
   AUTOMATION_GROUPS, BUILDS_INTRO, FUNNEL_TABS, TESTIMONIALS_INTRO, FAINT, MUTED,
-  AboutIntro, AboutPhotos, BuildOptionCard, ContactBlock, Eyebrow, IntroVideoCard,
+  BuildOptionCard, ContactBlock, Eyebrow,
   LiveLinkCard, TestimonialCard, TestimonialLightbox, Title, WalkthroughCard,
   buildOptions, visibleTestimonials, type LiveCard, type VideoTestimonial,
 } from "@/app/v2/v2-sections";
 import { clientProjects, mvpApps, n8nProjects, type SystemBuild } from "@/app/system-builds/system-builds-content";
 import { useSiteTheme } from "@/lib/use-site-theme";
+import { AboutSection } from "./about-section";
 import { Hero } from "./hero";
 import { HOME_ANCHORS, HomeNav, scrollToAnchor, type HomeAnchor } from "./home-nav";
 import { ThinkSection } from "./think-section";
@@ -248,23 +249,7 @@ export function HomeScroll() {
 
       {/* ------------------------------------------------ about */}
       <Band id="about" className="border-t border-black/[0.06] dark:border-white/[0.06]">
-        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
-          {/* On phones the collage follows the copy so the story comes first. */}
-          <Reveal className="order-last mx-auto w-full max-w-[400px] lg:order-none lg:max-w-[440px]">
-            <AboutPhotos />
-          </Reveal>
-
-          <Reveal className="min-w-0">
-            <AboutIntro as="h2" />
-            <IntroVideoCard />
-            <div className="mt-7 flex flex-wrap gap-2.5">
-              <Link href="/about" className={PILL_LINK}>More about me {ARROW}</Link>
-              <Link href="/services" className={PILL_LINK}>Services</Link>
-              <Link href="/credentials" className={PILL_LINK}>Credentials</Link>
-              <Link href="/ai-stack" className={PILL_LINK}>AI Stack</Link>
-            </div>
-          </Reveal>
-        </div>
+        <AboutSection />
       </Band>
 
       {/* ------------------------------------------------ testimonials */}
