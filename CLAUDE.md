@@ -69,7 +69,12 @@ Book a call (`#book`). The hero name is the only `h1`; section titles are `h2`.
   gradients. The hero, the top bar and the rail's active icon (`SiteRail homeAccent`) use it in
   both themes, with no violet. In light mode accent *text* is ink, since yellow text on light
   is unreadable. "I think about" uses it too (ink text on a yellow highlight for the current
-  line), and so does About me. Projects, Testimonials and Book a call still use violet in dark mode.
+  line), and so do What I build and About me. Testimonials and Book a call still use violet in dark mode.
+- "What I build" (`#work`) is `app/v3/work-section.tsx`, from AJ's mockup: the heading "One
+  Operator. Three Builders. Zero Fluff.", three builder cards (photos in `public/builders/`),
+  and a "Choose a builder" bar with three View buttons. Cards and buttons link to
+  /live-system/funnels, /automations and /apps (hrefs come from `buildOptions`). Its copy is
+  the home's own. The first card is highlighted until another is hovered.
 - About me is `app/v3/about-section.tsx`, from AJ's mockup: an ID badge on a yellow lanyard
   (photo `public/about/aj-id-coat.webp`, swaying via `.badge-sway` in globals.css), the story, four
   dark stat cards and the home's two buttons (`PrimaryActions`, shared with the hero). Its words
@@ -87,7 +92,6 @@ Book a call (`#book`). The hero name is the only `h1`; section titles are `h2`.
 - Apart from "I think about" and the three one-line captions in the hero's strip, it has no copy of its own. Every other section renders pieces exported from
   `app/v2/v2-sections.tsx` (`HomeSection`, `BuildOptionCard`, `AboutIntro`, `TestimonialCard`,
   `ContactBlock`, …), so editing copy there updates the home and the rail page together.
-- The six featured builds are the `FEATURED` array at the top of `home-scroll.tsx`.
 - Each section links through to its full rail page; the footer links to all of them.
 - The theme toggle is shared with the rail pages (`lib/use-site-theme.ts`).
 - Only the home scrolls. The rail pages below are unchanged, and under v3 their Home

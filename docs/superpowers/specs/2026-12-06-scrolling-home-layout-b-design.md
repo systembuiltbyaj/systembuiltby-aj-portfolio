@@ -384,6 +384,20 @@ are yellow in light mode too, as the mockup shows, an exception to "no yellow te
 holds because they are large display type or sit on dark cards; (5) the badge role reads "AI
 Automation Specialist", from the mockup.
 
+Section pass 5 (2026-12-06): "What I build" rebuilt from AJ's mockup
+(`app/v3/work-section.tsx`), replacing the three category cards and the six featured builds.
+Calls made: (1) AJ's three photos are full frames on dark backdrops and cannot be cut out
+(dark shirt on dark), so each is the card's background and the mockup's graphics (slash, flow
+diagram, code pane) are drawn in the empty part of each photo, not behind him; (2) the featured
+videos are gone from the home, as the mockup has none; they are one click away on the Live System
+pages; (3) the headline, intro, card titles and captions are new copy from the mockup. "The
+Funnel Builder" is used as one of three roles under "One Operator"; AJ's profile says not to
+position him as a funnel builder overall, and the hero still leads with "AI Automation &
+Business Systems Engineer".
+Also on the About badge, at AJ's request: the photo is now `aj-id-coat.webp` (his camel-coat
+portrait), the lanyard reads "System Built by AJ", and the yellow block reads "Certified
+GoHighLevel Admin" (my suggestion; he asked for ideas).
+
 Known small issues, left for the section-by-section pass:
 
 - `FEATURED` renders fewer than six cards without warning if a pick disappears from the data

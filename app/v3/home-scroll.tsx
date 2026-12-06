@@ -6,45 +6,16 @@ import { useEffect, useRef, useState } from "react";
 import { SECTIONS, SiteRail, type SectionId } from "@/app/v2/v2-shell";
 import { legacyHashUrl } from "@/app/v2/v2-content";
 import {
-  AUTOMATION_GROUPS, BUILDS_INTRO, FUNNEL_TABS, TESTIMONIALS_INTRO, FAINT, MUTED,
-  BuildOptionCard, ContactBlock, Eyebrow,
-  LiveLinkCard, TestimonialCard, TestimonialLightbox, Title, WalkthroughCard,
-  buildOptions, visibleTestimonials, type LiveCard, type VideoTestimonial,
+  TESTIMONIALS_INTRO, FAINT, MUTED,
+  ContactBlock, Eyebrow, TestimonialCard, TestimonialLightbox, Title,
+  visibleTestimonials, type VideoTestimonial,
 } from "@/app/v2/v2-sections";
-import { clientProjects, mvpApps, n8nProjects, type SystemBuild } from "@/app/system-builds/system-builds-content";
 import { useSiteTheme } from "@/lib/use-site-theme";
 import { AboutSection } from "./about-section";
 import { Hero } from "./hero";
 import { HOME_ANCHORS, HomeNav, scrollToAnchor, type HomeAnchor } from "./home-nav";
 import { ThinkSection } from "./think-section";
-
-/* ------------------------------------------------------------------ */
-/*  Featured work                                                      */
-/* ------------------------------------------------------------------ */
-
-type Featured =
-  | { kind: "build"; build: SystemBuild; accent: string }
-  | { kind: "link"; card: LiveCard };
-
-const groupAccent = (id: string) => AUTOMATION_GROUPS.find((g) => g.id === id)?.accent ?? "#5e17eb";
-const funnelCards = FUNNEL_TABS[0].cards;
-const learningHub = mvpApps.find((app) => app.available);
-
-/**
- * The six builds shown on the home page, in order. To change a pick, swap the
- * entry: a recorded build or app takes `kind: "build"`, a live funnel or
- * website takes `kind: "link"`. Missing entries are dropped, not left blank.
- */
-const FEATURED: Featured[] = [
-  { kind: "build" as const, build: clientProjects[0], accent: groupAccent("client") },
-  { kind: "build" as const, build: clientProjects[1], accent: groupAccent("client") },
-  { kind: "build" as const, build: n8nProjects[0], accent: groupAccent("n8n") },
-  { kind: "link" as const, card: funnelCards.find((card) => card.title === "Self Love Co") },
-  { kind: "link" as const, card: funnelCards.find((card) => card.title !== "Self Love Co") },
-  { kind: "build" as const, build: learningHub, accent: learningHub?.accent ?? "#5e17eb" },
-].filter((item): item is Featured => ("build" in item ? Boolean(item.build) : Boolean(item.card)));
-
-const featuredKey = (item: Featured) => (item.kind === "build" ? item.build.title : item.card.key);
+import { WorkSection } from "./work-section";
 
 /* ------------------------------------------------------------------ */
 /*  Shared bits                                                        */
@@ -133,10 +104,11 @@ const FOOTER_LINKS = [
 /* ------------------------------------------------------------------ */
 
 /**
- * The scrolling home (site version v3): hero, how I think, projects, about,
- * testimonials, book a call. Apart from the "I think about" band, which is the
- * home's own, every section is a short take on a rail page and links through
- * to it, and renders that page's own pieces so the copy has one source.
+ * The scrolling home (site version v3): hero, how I think, what I build, about,
+ * testimonials, book a call. "I think about" and "What I build" are the home's
+ * own; the others are short takes on a rail page that render that page's own
+ * pieces, so their copy has one source. Every section links through to the
+ * rail pages.
  * It keeps the same rail as those pages for moving between them; the top bar
  * only jumps within this page.
  */
@@ -144,7 +116,6 @@ export function HomeScroll() {
   const router = useRouter();
   const { dark, toggleTheme } = useSiteTheme();
   const [active, setActive] = useState<HomeAnchor | null>(null);
-  const [playingBuild, setPlayingBuild] = useState<string | null>(null);
   const [playingTestimonial, setPlayingTestimonial] = useState<VideoTestimonial | null>(null);
 
   // Old links like /#live-system/funnels predate real URLs. The home's own
@@ -200,51 +171,7 @@ export function HomeScroll() {
 
       {/* ------------------------------------------------ projects */}
       <Band id="work">
-        <Reveal>
-          <Eyebrow>System builds</Eyebrow>
-          <Title as="h2">What I build.<br />How it runs.</Title>
-          <p className={`mt-3 max-w-[58ch] text-[14.5px] leading-relaxed ${MUTED}`}>{BUILDS_INTRO}</p>
-        </Reveal>
-
-        <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {buildOptions.map((option, i) => (
-            <Reveal key={option.id} delay={i * 80}>
-              <BuildOptionCard option={option} className="h-full" />
-            </Reveal>
-          ))}
-        </div>
-
-        <Reveal className="mt-16 flex items-center gap-4">
-          <h3 className={`text-[11px] font-bold uppercase tracking-[0.24em] ${FAINT}`}>Featured</h3>
-          <span aria-hidden="true" className="h-px flex-1 bg-black/10 dark:bg-gradient-to-r dark:from-persian/50 dark:to-transparent" />
-        </Reveal>
-
-        <div className="mt-6 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURED.map((item, i) => (
-            <Reveal key={featuredKey(item)} delay={(i % 3) * 80} className="flex flex-col">
-              <p aria-hidden="true" className="mb-2.5 text-[13px] font-black tracking-[0.18em] text-[#14101f] dark:text-yellow">
-                {String(i + 1).padStart(2, "0")}
-              </p>
-              {item.kind === "build" ? (
-                <WalkthroughCard
-                  build={item.build}
-                  accent={item.accent}
-                  playing={playingBuild === item.build.title}
-                  onPlay={() => setPlayingBuild(item.build.title)}
-                  className="flex-1"
-                />
-              ) : (
-                <LiveLinkCard card={item.card} className="flex-1" />
-              )}
-            </Reveal>
-          ))}
-        </div>
-
-        <Reveal className="mt-10 flex justify-center">
-          <Link href="/live-system" className={PILL_LINK}>
-            See everything I&apos;ve built {ARROW}
-          </Link>
-        </Reveal>
+        <WorkSection />
       </Band>
 
       {/* ------------------------------------------------ about */}
