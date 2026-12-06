@@ -116,8 +116,9 @@ export const brandPulseBeams = [
   },
 ];
 
+// The intro's beams run in yellow, to match the home it opens onto (`--home-accent`, #f4b11a).
 export const brandGradient = {
-  start: "#7c3aed",   // persian-light
-  middle: "#5e17eb",  // persian
-  end: "#f6cb1f",     // yellow
+  start: "#fbd77a",   // a lighter yellow, the head of the beam
+  middle: "#f4b11a",  // the home's accent
+  end: "#f6cb1f",     // brand gold
 };

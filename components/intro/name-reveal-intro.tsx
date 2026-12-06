@@ -60,12 +60,12 @@ export function NameRevealIntro() {
           {isMobile ? (
             <div className="w-full h-full bg-black flex items-center justify-center">
               <div className="text-center px-6">
-                <p className="mb-4 text-xs font-bold uppercase tracking-[0.4em] text-persian-light">
+                <p className="mb-4 text-xs font-bold uppercase tracking-[0.4em] text-[#f4b11a]">
                   Portfolio
                 </p>
                 <h1 className="text-5xl font-black tracking-tight text-white">
                   {NAME.slice(0, shown)}
-                  <span className="inline-block w-[3px] h-[1em] bg-persian-light ml-1 align-middle animate-pulse" />
+                  <span className="inline-block w-[3px] h-[1em] bg-[#f4b11a] ml-1 align-middle animate-pulse" />
                 </h1>
               </div>
             </div>
@@ -73,17 +73,17 @@ export function NameRevealIntro() {
             <PulseBeams
               beams={introBeams}
               gradientColors={brandGradient}
-              baseColor="rgba(124,58,237,0.15)"
-              accentColor="rgba(246,203,31,0.5)"
+              baseColor="rgba(244,177,26,0.14)"
+              accentColor="rgba(244,177,26,0.5)"
               className="bg-black"
             >
               <div className="text-center px-6">
-                <p className="mb-4 text-xs font-bold uppercase tracking-[0.4em] text-persian-light">
+                <p className="mb-4 text-xs font-bold uppercase tracking-[0.4em] text-[#f4b11a]">
                   Portfolio
                 </p>
                 <h1 className="text-5xl md:text-7xl font-black tracking-tight text-white">
                   {NAME.slice(0, shown)}
-                  <span className="inline-block w-[3px] h-[1em] bg-persian-light ml-1 align-middle animate-pulse" />
+                  <span className="inline-block w-[3px] h-[1em] bg-[#f4b11a] ml-1 align-middle animate-pulse" />
                 </h1>
               </div>
             </PulseBeams>
