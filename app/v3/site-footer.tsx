@@ -102,19 +102,20 @@ function Backdrop() {
  */
 export function SiteFooter() {
   return (
-    <footer data-site-footer data-sheet="photo" className={`${sheetClass("photo")} overflow-clip bg-[#060507] px-5 pb-36 pt-20 text-white sm:px-8 lg:px-9 lg:pb-44 lg:pt-28`}>
+    <footer data-site-footer data-sheet="photo" className={`${sheetClass("photo")} overflow-clip bg-[#060507] px-5 pb-28 pt-14 text-white sm:px-8 lg:px-9 lg:pb-44 lg:pt-28`}>
       <Backdrop />
 
       <div className="relative mx-auto max-w-[1340px]">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.35fr)] lg:gap-0">
-          <div className="sm:col-span-2 lg:col-span-1 lg:pr-10">
+        {/* Phones: brand, then PAGES and MORE side by side, then the sign-up; desktop: four columns. */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.35fr)] lg:gap-0">
+          <div className="col-span-2 lg:col-span-1 lg:pr-10">
             <Link href="/" onClick={anchorClick("top")} aria-label="System Built by AJ, back to the top" className={`inline-block rounded-xl ${FOCUS}`}>
-              <span className="relative block h-24 w-24">
+              <span className="relative block h-16 w-16 lg:h-24 lg:w-24">
                 <Image src="/aj-mark-gold-j.webp" alt="" fill sizes="96px" className="object-contain" />
               </span>
             </Link>
-            <p className="mt-5 max-w-[36ch] text-[16px] leading-[1.6] text-white/85">{TAGLINE}</p>
-            <ul className="mt-8 flex flex-wrap gap-4">
+            <p className="mt-4 max-w-[36ch] text-[15px] leading-[1.6] text-white/85 lg:mt-5 lg:text-[16px]">{TAGLINE}</p>
+            <ul className="mt-6 flex flex-wrap gap-3 lg:mt-8 lg:gap-4">
               {socials.map((s) => (
                 <li key={s.name}>
                   <a
@@ -122,7 +123,7 @@ export function SiteFooter() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.name}
-                    className={`flex h-14 w-14 items-center justify-center rounded-full border-2 border-(--home-accent) text-white transition-colors hover:bg-(--home-accent) hover:text-[#14101f] ${FOCUS}`}
+                    className={`flex h-12 w-12 items-center justify-center rounded-full border-2 lg:h-14 lg:w-14 border-(--home-accent) text-white transition-colors hover:bg-(--home-accent) hover:text-[#14101f] ${FOCUS}`}
                   >
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       {s.icon}
@@ -135,15 +136,15 @@ export function SiteFooter() {
 
           {COLUMNS.map((col) => (
             <nav key={col.label} aria-label={col.label} className={COLUMN}>
-              <p className="text-[19px] font-extrabold uppercase tracking-[0.1em] text-(--home-accent)">{col.label}</p>
+              <p className="text-[16px] font-extrabold uppercase tracking-[0.1em] text-(--home-accent) lg:text-[19px]">{col.label}</p>
               <span aria-hidden="true" className="mt-2 block h-[3px] w-12 rounded-full bg-(--home-accent)" />
-              <ul className="mt-7 space-y-4">
+              <ul className="mt-5 space-y-3 lg:mt-7 lg:space-y-4">
                 {col.links.map((l) => (
                   <li key={l.href}>
                     <Link
                       href={l.href}
                       data-footer-link
-                      className={`group flex max-w-[14rem] items-center justify-between gap-4 rounded text-[17px] text-white/90 transition-colors hover:text-(--home-accent) ${FOCUS}`}
+                      className={`group flex max-w-[14rem] items-center justify-between gap-3 rounded text-[15px] text-white/90 lg:gap-4 lg:text-[17px] transition-colors hover:text-(--home-accent) ${FOCUS}`}
                     >
                       {l.label}
                       <Chevron />
@@ -154,7 +155,7 @@ export function SiteFooter() {
             </nav>
           ))}
 
-          <div className={`sm:col-span-2 lg:col-span-1 ${COLUMN}`}>
+          <div className={`col-span-2 lg:col-span-1 ${COLUMN}`}>
             <h2 className="text-[clamp(2rem,2.6vw,2.6rem)] font-black leading-[1.05] tracking-[-0.03em]">
               Let&apos;s Automate
               <br />
@@ -165,7 +166,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-6 border-t border-(--home-accent)/25 pt-8 md:flex-row md:items-center md:justify-between">
+        <div className="mt-12 flex flex-col gap-5 border-t border-(--home-accent)/25 pt-7 md:flex-row md:items-center md:justify-between lg:mt-16 lg:pt-8">
           {/* The page is prerendered, so near New Year the built year and the visitor's can differ; that is not an error. */}
           <p suppressHydrationWarning className="text-[15px] text-white/80">
             © {new Date().getFullYear()} System Built by AJ. All rights reserved.

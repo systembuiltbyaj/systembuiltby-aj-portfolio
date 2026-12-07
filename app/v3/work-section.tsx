@@ -95,6 +95,9 @@ const BUILDERS = [
   },
 ].map((builder) => ({ ...builder, href: buildOptions.find((option) => option.id === builder.id)?.href ?? "/live-system" }));
 
+/** The builder AJ leads with: its card is lit at rest and its button is the filled one. */
+const FEATURED = "automations";
+
 const ARROW = (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M5 12h14M13 6l6 6-6 6" />
@@ -106,8 +109,8 @@ const ARROW = (
  * heading with its intro, three builder cards (one per Live System category),
  * and a closing bar with a button for each.
  *
- * The first card carries the highlight at rest, as in the mockup; hovering or
- * focusing another card moves it there. The photos are full frames on dark
+ * The Automation card carries the highlight at rest (AJ leads with automation), and
+ * its button is the filled one; hovering or focusing another card moves the highlight. The photos are full frames on dark
  * studio backdrops, so each card's drawing sits beside AJ, not behind him.
  */
 export function WorkSection() {
@@ -139,9 +142,9 @@ export function WorkSection() {
             key={builder.id}
             href={builder.href}
             data-builder-card
-            // The first card is lit until the visitor points at another one.
+            // The featured card is lit until the visitor points at another one.
             className={`group relative block aspect-[4/5] overflow-hidden rounded-[22px] border-2 bg-[#0b0b0d] transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-1 hover:border-(--home-accent) hover:shadow-[0_0_44px_-12px_rgb(var(--home-accent-rgb)/0.7)] focus-visible:border-(--home-accent) sm:aspect-[16/11] lg:aspect-[465/495] ${FOCUS} ${
-              i === 0
+              builder.id === FEATURED
                 ? "border-(--home-accent) [.builders:hover_&:not(:hover)]:border-white/12"
                 : "border-black/15 dark:border-white/12 dark:hover:border-(--home-accent) dark:focus-visible:border-(--home-accent)"
             }`}
@@ -182,13 +185,13 @@ export function WorkSection() {
         <p data-work-note className="max-w-[30ch] border-black/25 text-[14.5px] leading-[1.55] text-black/65 dark:border-white/25 dark:text-white/75 xl:border-l xl:pl-7">
           {CHOOSE_NOTE}
         </p>
-        <div data-work-buttons className="flex flex-wrap gap-2.5 xl:ml-auto">
-          {BUILDERS.map((builder, i) => (
+        <div data-work-buttons className="grid gap-2.5 sm:flex sm:flex-wrap xl:ml-auto">
+          {BUILDERS.map((builder) => (
             <Link
               key={builder.id}
               href={builder.href}
-              className={`inline-flex h-[3.2rem] items-center gap-2.5 rounded-full px-5 text-[14.5px] font-bold transition-[background-color,translate] duration-300 hover:-translate-y-[3px] ${FOCUS} ${
-                i === 0
+              className={`inline-flex h-[3.2rem] items-center gap-2.5 rounded-full px-5 text-[14.5px] font-bold max-sm:justify-center transition-[background-color,translate] duration-300 hover:-translate-y-[3px] ${FOCUS} ${
+                builder.id === FEATURED
                   ? "bg-(--home-accent) text-[#14101f]"
                   : "border-2 border-black/70 text-[#14101f] hover:bg-black/[0.06] dark:border-white/85 dark:text-white dark:hover:bg-white/[0.08]"
               }`}

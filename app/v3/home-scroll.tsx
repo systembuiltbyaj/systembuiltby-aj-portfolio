@@ -46,7 +46,7 @@ const HOME_ACCENT = { "--home-accent": "#f4b11a", "--home-accent-rgb": "244 177 
 
 /**
  * The scrolling home (site version v3): hero, how I think, what I build, about,
- * the six-step process, testimonials, book a call. "I think about", "What I build"
+ * the six-step process, book a call, testimonials. "I think about", "What I build"
  * and the process are the home's own; the others are short takes on a rail page that render that page's own
  * pieces, so their copy has one source. Every section links through to the
  * rail pages.
@@ -92,14 +92,14 @@ export function HomeScroll() {
       {/* ------------------------------------------------ process */}
       <ProcessSection />
 
+      {/* ------------------------------------------------ book a call */}
+      <BookSection />
+
       {/* ------------------------------------------------ testimonials */}
       {/* `relative` and clipped: the section anchors a wedge of colour to this band's corner. */}
       <Band id="testimonials" tone="lifted" className="overflow-clip">
         <TestimonialsSection />
       </Band>
-
-      {/* ------------------------------------------------ book a call */}
-      <BookSection />
 
       {/* ------------------------------------------------ footer */}
       <SiteFooter />

@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import {
   TESTIMONIALS_INTRO, TestimonialLightbox, TestimonialThumb, visibleTestimonials, type VideoTestimonial,
@@ -210,17 +209,6 @@ export function TestimonialsSection() {
         </div>
       </div>
 
-      <div className="mt-10 flex justify-center lg:mt-2 lg:justify-end">
-        <Link
-          href="/testimonials"
-          className={`inline-flex h-[3.5rem] items-center gap-3 rounded-full bg-(--home-accent) px-8 text-[15.5px] font-bold text-[#14101f] transition-transform duration-300 hover:-translate-y-[3px] ${FOCUS}`}
-        >
-          All testimonials
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            {ARROW_RIGHT}
-          </svg>
-        </Link>
-      </div>
 
       {playing && <TestimonialLightbox t={playing} onClose={() => setPlaying(null)} />}
     </>

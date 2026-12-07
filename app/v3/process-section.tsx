@@ -5,7 +5,7 @@ import { useInView } from "framer-motion";
 import { sheetClass } from "./sheet";
 
 const EYEBROW = "My 6-step automation process";
-const HEADLINE = ["From manual operations to", "connected business systems."];
+const HEADLINE = ["From Manual Operations To", "Connected Business Systems."];
 const INTRO = "A structured approach to building, integrating, and launching business systems that actually work.";
 
 const STEPS = [

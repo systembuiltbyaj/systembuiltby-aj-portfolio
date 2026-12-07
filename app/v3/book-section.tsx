@@ -8,8 +8,8 @@ import { sheetClass } from "./sheet";
 const FOCUS = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--home-accent)";
 
 /** AJ's copy for the home's closing section, from his mockup. /contact keeps its own (`CONTACT`). */
-const TITLE = "Your business deserves smarter systems.";
-const TITLE_ACCENT = "Let's build that automation!";
+const TITLE = "Your Business Deserves Smarter Systems.";
+const TITLE_ACCENT = "Let's Build That Automation!";
 const PITCH =
   "You've already done the hard part running your business. Now let's turn your daily tasks into a simple, automated flow that saves time, reduces manual work, and helps your business grow on autopilot.";
 // What the button leads to: /consult opens with a short discovery form, then the calendar.

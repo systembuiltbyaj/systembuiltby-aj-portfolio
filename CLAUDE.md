@@ -56,8 +56,10 @@ Setting it to `v2` and redeploying is the rollback; no code change needed.
 
 ## v3 home (the scrolling page at "/")
 `app/v3/home-scroll.tsx` + `app/v3/home-nav.tsx`. One scrolling page: Hero → I think about
-(`#think`) → Projects (`#work`) → About me (`#about`) → Process (`#process`) → Testimonials
-(`#testimonials`) → Book a call (`#book`) → footer (`app/v3/site-footer.tsx`). The hero name is
+(`#think`) → Projects (`#work`) → About me (`#about`) → Process (`#process`) → Book a call
+(`#book`) → Testimonials (`#testimonials`, no button) → footer (`app/v3/site-footer.tsx`, AJ's
+gold mockup, dark in both themes, newsletter form → `/api/subscribe` → GHL webhook in
+`GHL_SUBSCRIBE_WEBHOOK_URL`). What I build leads with Automations (lit card, filled button). The hero name is
 the only `h1`; section titles are `h2`.
 - Stacked sheets (`app/v3/sheet.ts`): every section after the hero is a sheet with rounded top
   corners that rides 2rem (3rem from `lg`) up over the one before, alternating `base`
