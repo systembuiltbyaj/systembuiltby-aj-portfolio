@@ -120,12 +120,13 @@ export function ThinkSection() {
         <p
           data-think-counter
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-7 right-5 hidden select-none items-end gap-3 sm:right-8 md:flex lg:right-9"
+          className="pointer-events-none absolute bottom-7 right-5 hidden select-none items-end gap-3 sm:right-8 md:bottom-16 md:flex lg:right-9"
         >
           {/* Stroking this font draws the overlaps inside each glyph too. Filling with the
-              page colour on top of the stroke (paint-order) hides them, and only the
-              outer half of the stroke shows, hence the doubled width. */}
-          <span className="text-[min(21vw,36vh)] font-black leading-[0.8] tracking-[-0.05em] text-[#f2f2f0] [paint-order:stroke_fill] [-webkit-text-stroke:3px_rgba(20,16,31,0.2)] dark:text-[#08060e] dark:[-webkit-text-stroke:3px_rgba(255,255,255,0.17)]">
+              sheet's colour (lifted) on top of the stroke (paint-order) hides them, and only
+              the outer half of the stroke shows, hence the doubled width. Raised clear of the
+              next sheet, which rides 3rem up over this section's foot. */}
+          <span className="text-[min(21vw,36vh)] font-black leading-[0.8] tracking-[-0.05em] text-[#e7e6e2] [paint-order:stroke_fill] [-webkit-text-stroke:3px_rgba(20,16,31,0.2)] dark:text-[#110d1d] dark:[-webkit-text-stroke:3px_rgba(255,255,255,0.17)]">
             {String(activeLine + 1).padStart(2, "0")}
           </span>
           <span className="pb-1 text-[clamp(1.3rem,2.4vw,2.2rem)] font-black text-black/40 dark:text-white/40">/ {TOTAL}</span>

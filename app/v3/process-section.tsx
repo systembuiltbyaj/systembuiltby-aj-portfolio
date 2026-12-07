@@ -67,7 +67,19 @@ function subscribePlay(onChange: () => void) {
  */
 export function ProcessSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const armed = useSyncExternalStore(subscribePlay, () => window.matchMedia(PLAY_QUERY).matches, () => false);
+  const motionOk = useSyncExternalStore(subscribePlay, () => window.matchMedia(PLAY_QUERY).matches, () => false);
+  // Assume the section is on screen until measured, so nothing dims early. A section
+  // already visible when the page loads (deep link, reload mid-page) is left lit:
+  // dimming it in front of the visitor and relighting it reads as a glitch.
+  const [startedInView, setStartedInView] = useState(true);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const box = sectionRef.current?.getBoundingClientRect();
+      setStartedInView(Boolean(box && box.top < window.innerHeight && box.bottom > 0));
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+  const armed = motionOk && !startedInView;
   const inView = useInView(sectionRef, { once: true, amount: 0.35 });
   const playing = armed && inView;
   // Index of the last step the line has reached while playing; -1 before it starts.
@@ -118,7 +130,7 @@ export function ProcessSection() {
         <div aria-hidden="true" className="absolute inset-x-5 top-[5px] hidden h-[2px] bg-black/10 sm:inset-x-8 lg:inset-x-9 lg:block dark:bg-white/12">
           <span
             data-process-line
-            style={{ transform: `scaleX(${lineFull ? 1 : 0})`, transitionDuration: armed ? `${LINE_MS}ms` : "0ms" }}
+            style={{ transform: `scaleX(${lineFull ? 1 : 0})`, transitionDuration: playing ? `${LINE_MS}ms` : "0ms" }}
             className="absolute inset-0 origin-left bg-(--home-accent) transition-transform ease-linear"
           />
         </div>

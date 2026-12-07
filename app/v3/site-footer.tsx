@@ -1,6 +1,9 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { SCRIPT_CLASS, socials } from "@/app/v2/v2-sections";
+import { anchorClick } from "./home-nav";
 import { sheetClass } from "./sheet";
 import { SubscribeForm } from "./subscribe-form";
 
@@ -105,7 +108,7 @@ export function SiteFooter() {
       <div className="relative mx-auto max-w-[1340px]">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.35fr)] lg:gap-0">
           <div className="sm:col-span-2 lg:col-span-1 lg:pr-10">
-            <Link href="/" aria-label="System Built by AJ, home" className={`inline-block rounded-xl ${FOCUS}`}>
+            <Link href="/" onClick={anchorClick("top")} aria-label="System Built by AJ, back to the top" className={`inline-block rounded-xl ${FOCUS}`}>
               <span className="relative block h-24 w-24">
                 <Image src="/aj-mark-gold-j.webp" alt="" fill sizes="96px" className="object-contain" />
               </span>
