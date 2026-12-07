@@ -429,3 +429,10 @@ photo shows whole instead of cropping to cover. Then, from mockups AJ picked (se
 `docs/superpowers/specs/2026-12-07-process-footer-sheets-design.md`): the process shows all six
 steps on one screen under a line that draws once; a brand footer replaces the link strip; every
 section after the hero is a rounded stacked sheet in alternating tones.
+
+Section pass 8 (2026-12-07): the home's nav reads Home · The Build Room · Results · About ·
+Testimonials · Contact; the gold footer from AJ's mockup with a newsletter form (`/api/subscribe` →
+GHL webhook). Then every nav page and About tab moved onto the home's frame (top bar, gold
+footer, one gold) and `/live-system` became The Build Room gallery wall (AJ picked option C).
+See `docs/superpowers/specs/2026-12-07-nav-footer-design.md` and
+`docs/superpowers/specs/2026-12-07-pages-frame-build-room-design.md`.

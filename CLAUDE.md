@@ -123,15 +123,27 @@ the only `h1`; section titles are `h2`.
 - Only the home scrolls. The rail pages below are unchanged, and under v3 their Home
   icon navigates to "/" instead of swapping a panel.
 
-## v2 routes (the rail pages)
-Each v2 section is a real, server-rendered route: /live-system/[[...path]]
-/real-result /about /services /credentials /ai-stack /testimonials /contact (plus "/" when
-the site version is `v2`). The rail shows
-6 icons; /services, /credentials and /ai-stack have `parent: "about"` in `SECTIONS`, so
-they're reached through the About tab bar (`AboutTabs`) and light up the About icon. The AI Stack
-cards (also used by /tools) live in `lib/ai-stack.ts`. Each page.tsx
-renders `<V2Content initial=… />` with its own metadata; in-app navigation swaps
-panels via pushState (no reload). Section URLs live in `SECTIONS` (app/v2/v2-shell.tsx).
+## Site pages (formerly the rail pages)
+Each is a real, server-rendered route: /live-system/[[...path]] /real-result /about /services
+/credentials /ai-stack /testimonials /contact. Each page.tsx renders `<SitePage section=… />`
+(`app/v3/site-page.tsx`): the home's top bar (`SiteNav` in `app/v3/home-nav.tsx`, solid, current
+page lit; About stays lit on its tabs /services /credentials /ai-stack), the section, then the gold
+footer. Pages scroll normally and moving between them is real navigation; the side rail, the
+fixed panel frame and arrow-key stepping are gone from them (`V2Shell`/`V2Content`/`SiteRail` now
+only serve /v2, which redirects to "/" while v3 is live).
+- One gold: the `gold` Tailwind token (`#f4b11a`, same as `--home-accent`) replaced every
+  `persian`/`yellow` utility and hard-coded violet in `app/v2/v2-sections.tsx` and `v2-shell.tsx`;
+  text on gold fills is ink. Tool brand colours (n8n, Zapier, Claude, AI Stack logos) stay. The
+  shadcn `accent` token is still violet, so never use `accent` for the gold.
+- The Build Room (`/live-system`) is `app/v3/build-room.tsx`: one wall of every funnel, website,
+  recorded walkthrough (no-video builds are left off) and app, with chips (All, Funnels,
+  Websites, Automations + a chip per stack, Apps). The filter lives in the URL
+  (`app/v3/build-room-filter.ts`: `filterFromPath`, `pathFor`, `metaFor`, server-safe); tiles come
+  from `app/v3/build-room-data.ts` (client data). Stack and category copy is in the plain module
+  `app/v2/build-copy.ts` so server pages can read it. Old aliases (`funnels/motion`,
+  `automations/mvp`) still resolve.
+- The other pages keep their v2 section content for now; each gets its own layout-options round.
+  The AI Stack cards (also used by /tools) live in `lib/ai-stack.ts`.
 Old `/#section` links are upgraded client-side.
 Other pages (v1 design): /packages /system-builds /projects /portfolio /mentors /real-apps
 /consult /tools/*  (plus noindexed dev-only previews: /preview /intro-preview /pulse-preview /slides-preview)
