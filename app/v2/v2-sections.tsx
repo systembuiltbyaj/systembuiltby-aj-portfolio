@@ -170,10 +170,15 @@ export function ToolsMarquee({ className = "mt-9 lg:mt-14" }: { className?: stri
   );
 }
 
+/**
+ * Verified figures only, the same set as `aboutStats` (AJ approved them on
+ * 2026-12-07). The v3 hero reads `HERO_STATS` in app/v3/about-data.ts, which
+ * uses the live-builds count instead of the screens count.
+ */
 export const heroStats = [
-  { n: "5+", l: "Years experience" },
-  { n: "10+", l: "Projects completed" },
-  { n: "5+", l: "Happy clients" },
+  { n: "4+", l: "Years in ops & systems" },
+  { n: String(screens.length), l: "Real build screens" },
+  { n: String(testimonials.filter((t) => t.type === "video").length), l: "Client video reviews" },
 ];
 
 const heroSocials = [

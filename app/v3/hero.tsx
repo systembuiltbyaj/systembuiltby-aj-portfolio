@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { HERO, SCRIPT_CLASS, ToolsMarquee, buildOptions, heroStats } from "@/app/v2/v2-sections";
+import { HERO, SCRIPT_CLASS, ToolsMarquee, buildOptions } from "@/app/v2/v2-sections";
+import { HERO_STATS } from "./about-data";
 import { anchorClick } from "./home-nav";
 
 const FOCUS = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-(--home-accent)";
@@ -59,7 +60,7 @@ export function PrimaryActions({ className = "" }: { className?: string }) {
  * closes the foot. The accent is `--home-accent` (set on the home's root): the
  * same yellow in both themes, never violet.
  *
- * The words are the rail home's (`HERO`, `heroStats`), so the two heroes cannot
+ * The words are the rail home's (`HERO`; the stats are `HERO_STATS`, the verified set), so the two heroes cannot
  * say different things.
  */
 export function Hero() {
@@ -138,7 +139,7 @@ export function Hero() {
 
           {/* ---- stats: a column behind a rule on desktop, a row on small screens ---- */}
           <div className="flex flex-row justify-between gap-5 lg:flex-col lg:justify-center lg:gap-0 lg:border-l lg:border-black/15 lg:pl-10 dark:lg:border-white/20">
-            {heroStats.map((stat, i) => (
+            {HERO_STATS.map((stat, i) => (
               <div key={stat.l} data-hero-stat className={i > 0 ? "lg:mt-7 lg:border-t lg:border-black/15 lg:pt-7 dark:lg:border-white/20" : ""}>
                 <p className={`text-[clamp(2.2rem,4.5vw,4.1rem)] font-black leading-none tracking-[-0.02em] ${ACCENT_TEXT}`}>{stat.n}</p>
                 <p className="mt-2 max-w-[11ch] text-[clamp(0.7rem,1.15vw,1.05rem)] font-semibold uppercase leading-[1.25] tracking-[0.04em] text-black/65 dark:text-white">

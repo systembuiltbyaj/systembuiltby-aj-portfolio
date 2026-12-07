@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+
 /**
  * The accent word in a page title: gold on the dark theme. Gold text can't be
  * read on the light theme, so there it is ink on a gold underline block.
@@ -40,9 +42,11 @@ export function PageHeader({
         }`}
       >
         {lines.map((line, i) => (
-          <span key={i} className="block">
-            {accentSecondLine && i === 1 ? <Gold>{line}</Gold> : line}
-          </span>
+          <Fragment key={i}>
+            {/* a real space between the lines, so the title reads as words in the page text */}
+            {i > 0 && " "}
+            <span className="block">{accentSecondLine && i === 1 ? <Gold>{line}</Gold> : line}</span>
+          </Fragment>
         ))}
       </h1>
       {intro && <p className="mt-4 max-w-[54ch] text-[15.5px] leading-[1.6] text-black/70 dark:text-white/80 lg:text-[17px]">{intro}</p>}

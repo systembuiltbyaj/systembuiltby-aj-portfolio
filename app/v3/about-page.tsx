@@ -166,7 +166,8 @@ export function AboutPage() {
               {ABOUT.turn} {ABOUT.mindset} {ABOUT.motto}
             </p>
           </div>
-          <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {/* four across only from xl: at 1024–1279 the column is too narrow for "Certifications" */}
+          <div className="mt-7 grid grid-cols-2 gap-3 xl:grid-cols-4">
             {ABOUT_STATS.map((s) => (
               <div key={s.l} data-stat className="flex items-center gap-3 rounded-2xl border border-black/10 bg-white px-3.5 py-3.5 dark:border-white/12 dark:bg-white/[0.03]">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 text-[#14101f] dark:text-(--home-accent)">

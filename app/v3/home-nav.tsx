@@ -118,10 +118,12 @@ function PageLink({ href, label, onDone, current, featured = false, large = fals
 }
 
 /**
- * A top-bar link with a menu of sub-pages. Hovering the link opens it, with a
- * short close delay and a padded bridge so the pointer can travel down into it;
- * the chevron button opens it from the keyboard, and Escape closes it and
- * returns focus to the chevron.
+ * A top-bar link with a menu of sub-pages. A mouse hovering the link opens it,
+ * with a short close delay and a padded bridge so the pointer can travel down
+ * into it. The chevron button opens it by tap, click or keyboard, and a menu
+ * opened that way stays open until Escape, a pick, or focus leaving it; a click
+ * on the chevron of a hover-opened menu pins it open rather than closing it.
+ * Touch never opens it by hover, so the first tap on the chevron opens it.
  */
 function MenuLink({
   href, label, items, current, pathname, onDone,
@@ -129,16 +131,29 @@ function MenuLink({
   href: string; label: string; items: SubLink[]; current: boolean; pathname: string; onDone: () => void;
 }) {
   const [open, setOpen] = useState(false);
+  const openedBy = useRef<"hover" | "click">("hover");
   const closeTimer = useRef<number | undefined>(undefined);
   const chevron = useRef<HTMLButtonElement>(null);
 
-  const show = () => {
+  const show = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
     window.clearTimeout(closeTimer.current);
+    if (!open) openedBy.current = "hover";
     setOpen(true);
   };
-  const hide = () => {
+  const hide = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse" || openedBy.current !== "hover") return;
     window.clearTimeout(closeTimer.current);
     closeTimer.current = window.setTimeout(() => setOpen(false), 120);
+  };
+  const toggle = () => {
+    window.clearTimeout(closeTimer.current);
+    if (open && openedBy.current === "hover") {
+      openedBy.current = "click";
+      return;
+    }
+    openedBy.current = "click";
+    setOpen(!open);
   };
   const done = () => {
     setOpen(false);
@@ -161,8 +176,8 @@ function MenuLink({
   return (
     <div
       className="relative flex items-center"
-      onMouseEnter={show}
-      onMouseLeave={hide}
+      onPointerEnter={show}
+      onPointerLeave={hide}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
       }}
@@ -174,8 +189,8 @@ function MenuLink({
         aria-label="More About pages"
         aria-expanded={open}
         aria-controls="about-menu"
-        onClick={() => setOpen((o) => !o)}
-        className={`-ml-2.5 flex h-8 w-6 items-center justify-center rounded text-black/55 transition-colors hover:text-black dark:text-white/55 dark:hover:text-white xl:-ml-3 ${FOCUS}`}
+        onClick={toggle}
+        className={`relative z-10 -ml-2 flex h-10 w-7 items-center justify-center rounded text-black/55 transition-colors hover:text-black dark:text-white/55 dark:hover:text-white xl:-ml-2.5 ${FOCUS}`}
       >
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={`transition-transform ${open ? "rotate-180" : ""}`}>
           <path d="m6 9 6 6 6-6" />
