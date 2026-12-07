@@ -58,8 +58,9 @@ Setting it to `v2` and redeploying is the rollback; no code change needed.
 `app/v3/home-scroll.tsx` + `app/v3/home-nav.tsx`. One scrolling page: Hero → I think about
 (`#think`) → Projects (`#work`) → About me (`#about`) → Process (`#process`) → Book a call
 (`#book`) → Testimonials (`#testimonials`, no button) → footer (`app/v3/site-footer.tsx`, AJ's
-gold mockup, dark in both themes, newsletter form → `/api/subscribe` → GHL webhook in
-`GHL_SUBSCRIBE_WEBHOOK_URL`). What I build leads with Automations (lit card, filled button). The hero name is
+gold mockup trimmed to its top half: no copyright bar, sign-off or wave; dark in both themes,
+newsletter form → `/api/subscribe` → GHL webhook in `GHL_SUBSCRIBE_WEBHOOK_URL`). The footer is
+the home's alone; site pages have none. What I build leads with Automations (lit card, filled button). The hero name is
 the only `h1`; section titles are `h2`.
 - Stacked sheets (`app/v3/sheet.ts`): every section after the hero is a sheet with rounded top
   corners that rides 2rem (3rem from `lg`) up over the one before, alternating `base`
@@ -88,8 +89,10 @@ the only `h1`; section titles are `h2`.
 - About me is `app/v3/about-section.tsx`, from AJ's mockup: an ID badge on a yellow lanyard
   (photo `public/about/aj-id-coat.webp`, swaying via `.badge-sway` in globals.css), the story, four
   dark stat cards and the home's two buttons (`PrimaryActions`, shared with the hero). Its words
-  are `ABOUT`, `aboutStats` and `HERO.pitch` from `app/v2/v2-sections.tsx`, the same ones `/about`
-  renders; only the pull quote's second line is the home's own.
+  are `ABOUT` and `HERO.pitch` from `app/v2/v2-sections.tsx` and the stats `ABOUT_STATS`
+  (`app/v3/about-data.ts`), the same ones `/about` renders; only the pull quote's second line is
+  the home's own. Stats are verified figures only (AJ, 2026-12-07): 4+ years in ops & systems, the
+  live-builds count from `counts()`, 43 certifications, and the count of client video reviews.
 - Testimonials is `app/v3/testimonials-section.tsx`, from AJ's mockup: heading and pager on the
   left, the cards fanned out on the right with the front one lit (a plain stack below `lg`).
   It reads `visibleTestimonials` from `app/v2/v2-sections.tsx`, newest first, and shows the
@@ -127,8 +130,9 @@ the only `h1`; section titles are `h2`.
 Each is a real, server-rendered route: /live-system/[[...path]] /real-result /about /services
 /credentials /ai-stack /testimonials /contact. Each page.tsx renders `<SitePage section=… />`
 (`app/v3/site-page.tsx`): the home's top bar (`SiteNav` in `app/v3/home-nav.tsx`, solid, current
-page lit; About stays lit on its tabs /services /credentials /ai-stack), the section, then the gold
-footer. Pages scroll normally and moving between them is real navigation; the side rail, the
+page lit; About stays lit on /services /credentials /ai-stack, which open from a dropdown under
+About), then the section. No footer. A page built to a mockup passes a `GlowSwoosh` backdrop
+(`app/v3/glow-swoosh.tsx`) through `SiteFrame`. Pages scroll normally and moving between them is real navigation; the side rail, the
 fixed panel frame and arrow-key stepping are gone from them (`V2Shell`/`V2Content`/`SiteRail` now
 only serve /v2, which redirects to "/" while v3 is live).
 - One gold: the `gold` Tailwind token (`#f4b11a`, same as `--home-accent`) replaced every
@@ -142,7 +146,14 @@ only serve /v2, which redirects to "/" while v3 is live).
   from `app/v3/build-room-data.ts` (client data). Stack and category copy is in the plain module
   `app/v2/build-copy.ts` so server pages can read it. Old aliases (`funnels/motion`,
   `automations/mvp`) still resolve.
-- The other pages keep their v2 section content for now; each gets its own layout-options round.
+- Results (`/real-result`, `app/v3/results-page.tsx`), About (`/about`, `app/v3/about-page.tsx`) and
+  Testimonials (`/testimonials`, `app/v3/testimonials-page.tsx`) are built to AJ's mockups
+  (spec `docs/superpowers/specs/2026-12-07-results-about-testimonials-design.md`). Shared parts:
+  `PageHeader`/`Gold` (`page-header.tsx`), `CtaBand` (`cta-band.tsx`). Results card lines, search
+  and the verified stat pills live in `app/v3/results-data.ts`; the ₱917K is a client's revenue,
+  labelled as such.
+- Services, Credentials, AI Stack and Contact keep their v2 section content for now; each gets
+  its own round.
   The AI Stack cards (also used by /tools) live in `lib/ai-stack.ts`.
 Old `/#section` links are upgraded client-side.
 Other pages (v1 design): /packages /system-builds /projects /portfolio /mentors /real-apps
