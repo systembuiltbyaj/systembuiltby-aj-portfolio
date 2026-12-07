@@ -3,24 +3,37 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { isPlainClick } from "@/app/v2/v2-shell";
 
 /** The scrolling home's own sections, in page order. Each is an element id. */
 export const HOME_ANCHORS = ["work", "about", "testimonials", "book"] as const;
 export type HomeAnchor = (typeof HOME_ANCHORS)[number];
 
+type SubLink = { href: string; label: string };
+
 /**
  * The site's pages, as AJ listed them for the top bar. Home is this page, so it
  * scrolls back to the top; the rest open their own routes. The Build Room (the
- * Live System page) is the featured link and is always gold.
+ * Live System page) is the featured link and is always gold. About carries a
+ * small menu of its sub-pages, since its own page no longer has a tab bar.
  */
-const PAGE_LINKS: { href: string; label: string; featured?: boolean; also?: string[] }[] = [
+const PAGE_LINKS: { href: string; label: string; featured?: boolean; also?: string[]; children?: SubLink[] }[] = [
   { href: "/", label: "Home" },
   { href: "/live-system", label: "The Build Room", featured: true },
   { href: "/real-result", label: "Results" },
   // Services, Credentials and AI Stack are About's tabs, so About stays lit on them.
-  { href: "/about", label: "About", also: ["/services", "/credentials", "/ai-stack"] },
+  {
+    href: "/about",
+    label: "About",
+    also: ["/services", "/credentials", "/ai-stack"],
+    children: [
+      { href: "/about", label: "About Me" },
+      { href: "/services", label: "Services" },
+      { href: "/credentials", label: "Credentials" },
+      { href: "/ai-stack", label: "AI Stack" },
+    ],
+  },
   { href: "/testimonials", label: "Testimonials" },
   { href: "/contact", label: "Contact" },
 ];
@@ -105,6 +118,96 @@ function PageLink({ href, label, onDone, current, featured = false, large = fals
 }
 
 /**
+ * A top-bar link with a menu of sub-pages. Hovering the link opens it, with a
+ * short close delay and a padded bridge so the pointer can travel down into it;
+ * the chevron button opens it from the keyboard, and Escape closes it and
+ * returns focus to the chevron.
+ */
+function MenuLink({
+  href, label, items, current, pathname, onDone,
+}: {
+  href: string; label: string; items: SubLink[]; current: boolean; pathname: string; onDone: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const closeTimer = useRef<number | undefined>(undefined);
+  const chevron = useRef<HTMLButtonElement>(null);
+
+  const show = () => {
+    window.clearTimeout(closeTimer.current);
+    setOpen(true);
+  };
+  const hide = () => {
+    window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => setOpen(false), 120);
+  };
+  const done = () => {
+    setOpen(false);
+    onDone();
+  };
+
+  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      chevron.current?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  return (
+    <div
+      className="relative flex items-center"
+      onMouseEnter={show}
+      onMouseLeave={hide}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
+      }}
+    >
+      <PageLink href={href} label={label} current={current} onDone={done} />
+      <button
+        ref={chevron}
+        type="button"
+        aria-label="More About pages"
+        aria-expanded={open}
+        aria-controls="about-menu"
+        onClick={() => setOpen((o) => !o)}
+        className={`-ml-2.5 flex h-8 w-6 items-center justify-center rounded text-black/55 transition-colors hover:text-black dark:text-white/55 dark:hover:text-white xl:-ml-3 ${FOCUS}`}
+      >
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={`transition-transform ${open ? "rotate-180" : ""}`}>
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+      <div id="about-menu" hidden={!open} className="absolute left-1/2 top-full -translate-x-1/2 pt-2">
+        <ul className="min-w-[210px] rounded-2xl border border-black/10 bg-white p-2 shadow-[0_18px_40px_-16px_rgba(20,16,31,0.35)] dark:border-white/10 dark:bg-[#120e1c] dark:shadow-[0_18px_40px_-16px_rgba(0,0,0,0.8)]">
+          {items.map((item) => {
+            const here = pathname === item.href;
+            return (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  onClick={done}
+                  aria-current={here ? "page" : undefined}
+                  className={`flex items-center gap-2.5 rounded-xl px-4 py-2.5 text-[14.5px] transition-colors hover:bg-(--home-accent) hover:text-[#14101f] dark:hover:bg-(--home-accent)/15 dark:hover:text-(--home-accent) ${
+                    here ? "font-extrabold text-[#14101f] dark:text-white" : "font-semibold text-black/70 dark:text-white/75"
+                  } ${FOCUS}`}
+                >
+                  <span aria-hidden="true" className={`h-4 w-[3px] rounded-full ${here ? "bg-(--home-accent)" : "bg-transparent"}`} />
+                  {item.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+/**
  * The site's top bar, on the home and every page: logo on the left, the site's
  * pages in the middle (the current one lit), the theme toggle and booking button
  * on the right. On the home it is clear over the hero and solid once the page
@@ -166,9 +269,13 @@ export function SiteNav({ dark, onToggleTheme, solid: alwaysSolid = false }: { d
         </Link>
 
         <nav aria-label="Site" className="hidden flex-1 items-center justify-center lg:flex">
-          {PAGE_LINKS.map((l) => (
-            <PageLink key={l.href} {...l} current={isCurrent(pathname, l)} onDone={closeMenu} />
-          ))}
+          {PAGE_LINKS.map((l) =>
+            l.children ? (
+              <MenuLink key={l.href} href={l.href} label={l.label} items={l.children} current={isCurrent(pathname, l)} pathname={pathname} onDone={closeMenu} />
+            ) : (
+              <PageLink key={l.href} {...l} current={isCurrent(pathname, l)} onDone={closeMenu} />
+            ),
+          )}
         </nav>
 
         <div className="ml-auto flex items-center gap-1.5 sm:gap-2.5 lg:ml-0">
@@ -231,6 +338,17 @@ export function SiteNav({ dark, onToggleTheme, solid: alwaysSolid = false }: { d
             {PAGE_LINKS.map((l) => (
               <li key={l.href}>
                 <PageLink {...l} current={isCurrent(pathname, l)} onDone={closeMenu} large />
+                {l.children && (
+                  <ul className="mb-1 ml-2 border-l-2 border-(--home-accent)/60 pl-3">
+                    {l.children
+                      .filter((c) => c.href !== l.href)
+                      .map((c) => (
+                        <li key={c.href}>
+                          <PageLink href={c.href} label={c.label} current={pathname === c.href} onDone={closeMenu} />
+                        </li>
+                      ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>
