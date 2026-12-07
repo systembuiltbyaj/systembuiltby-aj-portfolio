@@ -985,7 +985,7 @@ export function WalkthroughCard({
 /*  Under the hood — real screens                                      */
 /* ------------------------------------------------------------------ */
 
-type ScreenItem = (typeof screens)[number];
+export type ScreenItem = (typeof screens)[number];
 
 export function ScreensSection() {
   const [open, setOpen] = useState<ScreenItem | null>(null);
@@ -1042,7 +1042,7 @@ export function ScreensSection() {
 }
 
 /** Full-size screenshot. Escape and the backdrop both close it. */
-function ScreenLightbox({ screen, onClose }: { screen: ScreenItem; onClose: () => void }) {
+export function ScreenLightbox({ screen, onClose }: { screen: ScreenItem; onClose: () => void }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       // capture-phase stop, so the shell's arrow-key section nav does not also fire
