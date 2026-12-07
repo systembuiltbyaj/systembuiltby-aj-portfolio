@@ -2,6 +2,7 @@
 
 import { useRef, useState, useSyncExternalStore } from "react";
 import { useMotionValueEvent, useScroll } from "framer-motion";
+import { SHEET_RADIUS, sheetClass } from "./sheet";
 
 const LINES = [
   "The system.",
@@ -54,8 +55,8 @@ export function ThinkSection() {
   const stateOf = (i: number): LineState => (i === activeLine ? "active" : i < activeLine || !pinned ? "lit" : "idle");
 
   return (
-    <section id="think" ref={sectionRef} aria-labelledby="think-label" className="relative md:motion-safe:h-[330vh]">
-      <div data-think-pin className="relative overflow-hidden md:motion-safe:sticky md:motion-safe:top-0 md:motion-safe:h-[100dvh]">
+    <section id="think" ref={sectionRef} aria-labelledby="think-label" data-sheet="lifted" className={`${sheetClass("lifted")} md:motion-safe:h-[330vh]`}>
+      <div data-think-pin className={`relative overflow-hidden ${SHEET_RADIUS} md:motion-safe:sticky md:motion-safe:top-0 md:motion-safe:h-[100dvh]`}>
         {/* Backdrop: tall panels with a wash of the home's yellow from the right, fainter on the dark theme where it would otherwise turn muddy. */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <div
@@ -65,8 +66,8 @@ export function ThinkSection() {
           />
           <div className="absolute inset-0 bg-[repeating-linear-gradient(90deg,transparent_0,transparent_71px,rgba(20,16,31,0.05)_71px,rgba(20,16,31,0.05)_72px)] dark:bg-[repeating-linear-gradient(90deg,transparent_0,transparent_71px,rgba(255,255,255,0.04)_71px,rgba(255,255,255,0.04)_72px)]" />
           {/* Soft edges, so the band grows out of the page instead of starting on a line. */}
-          <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#f2f2f0] to-transparent dark:from-[#08060e]" />
-          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#f2f2f0] to-transparent dark:from-[#08060e]" />
+          <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#e7e6e2] to-transparent dark:from-[#110d1d]" />
+          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#e7e6e2] to-transparent dark:from-[#110d1d]" />
         </div>
 
         <div className="relative mx-auto flex h-full max-w-[1500px] flex-col justify-center px-5 py-20 sm:px-8 md:pb-0 md:pt-[72px] lg:px-9">

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { socials } from "@/app/v2/v2-sections";
+import { sheetClass } from "./sheet";
 
 const FOCUS =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-(--home-accent)";
@@ -39,7 +40,7 @@ const LINK = `rounded text-[15px] text-black/65 transition-colors hover:text-bla
  */
 export function SiteFooter() {
   return (
-    <footer data-site-footer className="px-5 pb-10 pt-16 sm:px-8 lg:px-9 lg:pt-20">
+    <footer data-site-footer data-sheet="lifted" className={`${sheetClass("lifted")} px-5 pb-10 pt-16 sm:px-8 lg:px-9 lg:pt-20`}>
       <div className="mx-auto max-w-[1340px]">
         <div className="grid gap-12 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
           <div>

@@ -151,7 +151,8 @@ export function Hero() {
       </div>
 
       {/* ---- foot: what I build ---- */}
-      <nav data-hero-strip aria-label="What I build" className="relative z-10 mx-auto w-full max-w-[1500px] px-5 pb-10 sm:px-8 lg:px-9 xl:h-[104px] xl:pb-0">
+      {/* The bottom margin is the next section's overlap: its rounded sheet slides 2rem (3rem from lg) over the hero's foot. */}
+      <nav data-hero-strip aria-label="What I build" className="relative z-10 mx-auto mb-8 w-full max-w-[1500px] px-5 pb-10 sm:px-8 lg:mb-12 lg:px-9 xl:h-[104px] xl:pb-0">
         <div className="flex flex-col gap-5 xl:h-full xl:flex-row xl:items-center xl:gap-0">
           <p className="flex shrink-0 items-center gap-4 text-[12px] font-bold uppercase tracking-[0.24em] text-[#14101f] dark:text-white xl:w-[17%]">
             What I build

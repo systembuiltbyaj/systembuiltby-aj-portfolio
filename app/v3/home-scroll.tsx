@@ -9,6 +9,7 @@ import { BookSection } from "./book-section";
 import { Hero } from "./hero";
 import { HOME_ANCHORS, HomeNav, type HomeAnchor } from "./home-nav";
 import { ProcessSection } from "./process-section";
+import { sheetClass, type SheetTone } from "./sheet";
 import { SiteFooter } from "./site-footer";
 import { TestimonialsSection } from "./testimonials-section";
 import { ThinkSection } from "./think-section";
@@ -23,9 +24,9 @@ import { WorkSection } from "./work-section";
  * It takes focus when a nav link jumps to it (see `scrollToAnchor`) but is not a
  * tab stop itself, so it shows no focus ring.
  */
-function Band({ id, children, className = "" }: { id: HomeAnchor; children: React.ReactNode; className?: string }) {
+function Band({ id, tone, children, className = "" }: { id: HomeAnchor; tone: SheetTone; children: React.ReactNode; className?: string }) {
   return (
-    <section id={id} tabIndex={-1} className={`scroll-mt-16 px-5 py-20 outline-none sm:px-8 md:scroll-mt-[72px] lg:px-9 lg:py-28 ${className}`}>
+    <section id={id} tabIndex={-1} data-sheet={tone} className={`${sheetClass(tone)} scroll-mt-16 px-5 py-20 outline-none sm:px-8 md:scroll-mt-[72px] lg:px-9 lg:py-28 ${className}`}>
       <div className="mx-auto max-w-[1340px]">{children}</div>
     </section>
   );
@@ -79,12 +80,12 @@ export function HomeScroll() {
       <ThinkSection />
 
       {/* ------------------------------------------------ projects */}
-      <Band id="work">
+      <Band id="work" tone="base">
         <WorkSection />
       </Band>
 
       {/* ------------------------------------------------ about */}
-      <Band id="about" className="border-t border-black/[0.06] dark:border-white/[0.06]">
+      <Band id="about" tone="lifted">
         <AboutSection />
       </Band>
 
@@ -93,7 +94,7 @@ export function HomeScroll() {
 
       {/* ------------------------------------------------ testimonials */}
       {/* `relative` and clipped: the section anchors a wedge of colour to this band's corner. */}
-      <Band id="testimonials" className="relative overflow-clip border-t border-black/[0.06] dark:border-white/[0.06]">
+      <Band id="testimonials" tone="lifted" className="overflow-clip">
         <TestimonialsSection />
       </Band>
 

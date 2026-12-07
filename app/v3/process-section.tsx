@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useInView } from "framer-motion";
+import { sheetClass } from "./sheet";
 
 const EYEBROW = "My 6-step automation process";
 const HEADLINE = ["From manual operations to", "connected business systems."];
@@ -86,7 +87,8 @@ export function ProcessSection() {
       id="process"
       ref={sectionRef}
       aria-labelledby="process-title"
-      className="relative py-20 lg:flex lg:min-h-[100dvh] lg:flex-col lg:justify-center lg:py-24"
+      data-sheet="base"
+      className={`${sheetClass("base")} py-20 lg:flex lg:min-h-[100dvh] lg:flex-col lg:justify-center lg:py-24`}
     >
       <div
         data-process-head

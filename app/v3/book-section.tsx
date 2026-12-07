@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SCRIPT_CLASS } from "@/app/v2/v2-sections";
+import { sheetClass } from "./sheet";
 
 const FOCUS = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--home-accent)";
 
@@ -30,7 +31,8 @@ export function BookSection() {
     <section
       id="book"
       tabIndex={-1}
-      className="relative isolate flex scroll-mt-16 flex-col overflow-clip bg-[#050505] outline-none md:scroll-mt-[72px] lg:min-h-[100dvh] lg:flex-row lg:items-center"
+      data-sheet="photo"
+      className={`${sheetClass("photo")} isolate flex scroll-mt-16 flex-col overflow-clip bg-[#050505] outline-none md:scroll-mt-[72px] lg:min-h-[100dvh] lg:flex-row lg:items-center`}
     >
       <div className="relative w-full lg:absolute lg:inset-0 lg:-z-10">
         {/* Shown whole rather than cropped to cover: covering a wide screen blew AJ up past life size.
