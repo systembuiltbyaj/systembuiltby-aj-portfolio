@@ -17,6 +17,7 @@ const NOTE = "Answer a few quick questions first, then pick a time for the call.
  *
  * The photo is dark in both themes, so the copy here is always light.
  * Below `lg` there is no room beside him, so the photo sits above the copy.
+ * The photo is never cropped to fill the screen, so he stays at a natural size.
  */
 export function BookSection() {
   return (
@@ -25,8 +26,12 @@ export function BookSection() {
       tabIndex={-1}
       className="relative isolate flex scroll-mt-16 flex-col overflow-clip bg-[#050505] outline-none md:scroll-mt-[72px] lg:min-h-[100dvh] lg:flex-row lg:items-center"
     >
-      <div className="relative aspect-[16/11] w-full lg:absolute lg:inset-0 lg:-z-10 lg:aspect-auto">
-        <Image src="/book/corridor.webp" alt="" fill sizes="100vw" className="object-cover object-[18%_center] lg:object-left" />
+      <div className="relative w-full lg:absolute lg:inset-0 lg:-z-10">
+        {/* Shown whole rather than cropped to cover: covering a wide screen blew AJ up past life size.
+            On desktop it stands on the section's floor at a fixed share of its height, and its top edge fades into the dark. */}
+        <div className="relative aspect-[1671/941] w-full lg:absolute lg:bottom-0 lg:left-0 lg:h-[86%] lg:w-auto lg:[mask-image:linear-gradient(to_bottom,transparent,#000_16%)]">
+          <Image src="/book/corridor.webp" alt="" fill sizes="(min-width: 1024px) 85vw, 100vw" className="object-cover" />
+        </div>
         {/* Darkens the right side for the copy, and the foot of the photo on phones where the copy follows it. */}
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-[#050505]/60 lg:via-[52%] lg:to-[#050505]/95" />
         {/* A soft top edge, so the section grows out of the page above it. */}

@@ -2,15 +2,14 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import { SECTIONS, SiteRail, type SectionId } from "@/app/v2/v2-shell";
+import { useEffect } from "react";
 import { legacyHashUrl } from "@/app/v2/v2-content";
 import { FAINT } from "@/app/v2/v2-sections";
 import { useSiteTheme } from "@/lib/use-site-theme";
 import { AboutSection } from "./about-section";
 import { BookSection } from "./book-section";
 import { Hero } from "./hero";
-import { HOME_ANCHORS, HomeNav, scrollToAnchor, type HomeAnchor } from "./home-nav";
+import { HOME_ANCHORS, HomeNav, type HomeAnchor } from "./home-nav";
 import { ProcessSection } from "./process-section";
 import { TestimonialsSection } from "./testimonials-section";
 import { ThinkSection } from "./think-section";
@@ -38,8 +37,8 @@ function Band({ id, children, className = "" }: { id: HomeAnchor; children: Reac
 
 /**
  * The home's accent: the yellow AJ picked for it, a touch warmer than the
- * brand gold (`#f6cb1f`). Set once here as CSS variables so the hero, the top
- * bar and the rail's active icon all read the same value; the `-rgb` form is
+ * brand gold (`#f6cb1f`). Set once here as CSS variables so the hero and the
+ * top bar read the same value; the `-rgb` form is
  * for gradients and shadows that need their own alpha.
  */
 const HOME_ACCENT = { "--home-accent": "#f4b11a", "--home-accent-rgb": "244 177 26" } as React.CSSProperties;
@@ -65,13 +64,12 @@ const FOOTER_LINKS = [
  * and the process are the home's own; the others are short takes on a rail page that render that page's own
  * pieces, so their copy has one source. Every section links through to the
  * rail pages.
- * It keeps the same rail as those pages for moving between them; the top bar
- * only jumps within this page.
+ * The home has no rail: its top bar (`HomeNav`) carries the logo, the links to
+ * those pages, the theme toggle and the booking button.
  */
 export function HomeScroll() {
   const router = useRouter();
   const { dark, toggleTheme } = useSiteTheme();
-  const [active, setActive] = useState<HomeAnchor | null>(null);
 
   // Old links like /#live-system/funnels predate real URLs. The home's own
   // anchors win; any other hash that names a rail page is sent to that page.
@@ -82,41 +80,12 @@ export function HomeScroll() {
     if (upgraded) router.replace(upgraded);
   }, [router]);
 
-  // The rail's icons are other pages; Home is this one, so it just goes back to the top.
-  const goPage = (id: SectionId) => {
-    if (id === "home") {
-      scrollToAnchor("top");
-      return;
-    }
-    const href = SECTIONS.find((s) => s.id === id)?.href;
-    if (href) router.push(href);
-  };
-
-  // The nav marks whichever section is crossing the middle of the screen.
-  useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id as HomeAnchor);
-          else setActive((current) => (current === entry.target.id ? null : current));
-        }
-      },
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    for (const id of HOME_ANCHORS) {
-      const el = document.getElementById(id);
-      if (el) io.observe(el);
-    }
-    return () => io.disconnect();
-  }, []);
-
   return (
     <div
       style={HOME_ACCENT}
-      className="relative bg-[#f2f2f0] text-[#14101f] transition-colors duration-300 dark:bg-[#08060e] dark:text-[#ece9f4] md:pl-[74px] max-lg:md:pl-[68px]"
+      className="relative bg-[#f2f2f0] text-[#14101f] transition-colors duration-300 dark:bg-[#08060e] dark:text-[#ece9f4]"
     >
-      <SiteRail active="home" onNavigate={goPage} dark={dark} onToggleTheme={toggleTheme} fixed homeAccent />
-      <HomeNav active={active} />
+      <HomeNav dark={dark} onToggleTheme={toggleTheme} />
 
       {/* ------------------------------------------------ hero */}
       <Hero />

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { isPlainClick } from "@/app/v2/v2-shell";
@@ -8,11 +9,18 @@ import { isPlainClick } from "@/app/v2/v2-shell";
 export const HOME_ANCHORS = ["work", "about", "testimonials", "book"] as const;
 export type HomeAnchor = (typeof HOME_ANCHORS)[number];
 
-const NAV_LINKS: { id: HomeAnchor; label: string }[] = [
-  { id: "work", label: "Work" },
-  { id: "about", label: "About" },
-  { id: "testimonials", label: "Testimonials" },
-];
+/**
+ * The site's pages, as AJ listed them for the home's top bar. Home is this
+ * page, so it scrolls back to the top; the rest open their own routes.
+ */
+const PAGE_LINKS = [
+  { href: "/", label: "Home" },
+  { href: "/live-system", label: "Live System" },
+  { href: "/real-result", label: "Real Results" },
+  { href: "/about", label: "About Me" },
+  { href: "/testimonials", label: "Testimonials" },
+  { href: "/contact", label: "Contact" },
+] as const;
 
 /**
  * Scrolls to a home section and records it in the URL. Done in script rather
@@ -47,15 +55,47 @@ export function anchorClick(id: HomeAnchor | "top"): React.MouseEventHandler<HTM
 const FOCUS =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-(--home-accent)";
 
+const ICON_BUTTON = `flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-black/55 transition-colors hover:bg-black/[0.06] hover:text-black dark:text-white/55 dark:hover:bg-white/[0.07] dark:hover:text-white max-sm:h-10 max-sm:w-10 ${FOCUS}`;
+
+function PageLink({ href, label, onDone, large = false }: { href: string; label: string; onDone: () => void; large?: boolean }) {
+  const home = href === "/";
+  const size = large
+    ? "h-12 px-1 text-lg"
+    : "h-10 px-3 text-[14px] xl:px-4 xl:text-[15px]";
+  return (
+    <Link
+      href={href}
+      onClick={(e) => {
+        onDone();
+        if (home) anchorClick("top")(e);
+      }}
+      aria-current={home ? "page" : undefined}
+      className={`relative inline-flex items-center whitespace-nowrap font-bold transition-colors ${size} ${FOCUS} ${
+        home
+          ? "text-[#14101f] dark:text-white"
+          : "text-black/55 hover:text-black dark:text-white/55 dark:hover:text-white"
+      }`}
+    >
+      {label}
+      {home && (
+        <span
+          aria-hidden="true"
+          className={`absolute bottom-1 h-[2px] bg-(--home-accent) ${large ? "inset-x-1" : "inset-x-3 xl:inset-x-4"}`}
+        />
+      )}
+    </Link>
+  );
+}
+
 /**
- * Slim top bar for the scrolling home: jumps between the home's own sections,
- * plus the booking button. Moving between pages is the rail's job (`SiteRail`),
- * so this starts to the right of it. Clear over the hero, solid once the page
- * has moved. Below `md` the section links are dropped: the page is one thumb
- * scroll, and the bar's left corner belongs to the rail's menu button.
+ * The home's top bar. It replaces the side rail here: logo on the left, the
+ * site's pages in the middle, the theme toggle and booking button on the right.
+ * Clear over the hero, solid once the page has moved. Below `lg` the six links
+ * don't fit beside the logo and button, so they fold into a menu.
  */
-export function HomeNav({ active }: { active: HomeAnchor | null }) {
+export function HomeNav({ dark, onToggleTheme }: { dark: boolean; onToggleTheme: () => void }) {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -64,52 +104,118 @@ export function HomeNav({ active }: { active: HomeAnchor | null }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
+  const closeMenu = () => setMenuOpen(false);
+  const solid = scrolled || menuOpen;
+
   return (
     <header
-      className={`fixed left-0 right-0 top-0 z-30 border-b transition-colors duration-300 md:left-[74px] max-lg:md:left-[68px] ${
-        scrolled
+      className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300 ${
+        solid
           ? "border-black/[0.07] bg-white/85 backdrop-blur-xl dark:border-white/[0.07] dark:bg-[#0b0814]/85"
           : "border-transparent"
       }`}
     >
-      <div className="relative mx-auto flex h-16 max-w-[1500px] items-center justify-end gap-4 px-5 sm:px-8 md:h-[72px] lg:px-9">
-        {/* Centred on the bar, independent of the button's width. */}
-        <nav aria-label="On this page" className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-2 md:flex">
-          {NAV_LINKS.map((l) => {
-            const on = active === l.id;
-            return (
-              <a
-                key={l.id}
-                href={`#${l.id}`}
-                onClick={anchorClick(l.id)}
-                aria-current={on ? "true" : undefined}
-                className={`relative inline-flex h-10 items-center rounded-full px-5 text-[15px] font-bold transition-colors ${FOCUS} ${
-                  on
-                    ? "text-[#14101f] dark:text-white"
-                    : "text-black/55 hover:text-black dark:text-white/55 dark:hover:text-white"
-                }`}
-              >
-                {l.label}
-                <span
-                  aria-hidden="true"
-                  className={`absolute inset-x-5 bottom-1 h-[2px] origin-left bg-(--home-accent) transition-transform duration-300 ${on ? "scale-x-100" : "scale-x-0"}`}
-                />
-              </a>
-            );
-          })}
+      <div className="mx-auto flex h-16 max-w-[1500px] items-center gap-3 px-5 sm:px-8 md:h-[72px] lg:px-9">
+        <Link
+          href="/"
+          onClick={(e) => {
+            closeMenu();
+            anchorClick("top")(e);
+          }}
+          aria-label="System Built by AJ, back to the top"
+          className={`group shrink-0 rounded-full ${FOCUS}`}
+        >
+          <span className="relative block h-11 w-11 transition-transform group-hover:scale-110 md:h-12 md:w-12">
+            <Image
+              src="/aj-mark-dark.webp"
+              alt=""
+              fill
+              sizes="48px"
+              className="object-contain brightness-0 dark:brightness-100 dark:drop-shadow-[0_2px_8px_rgb(var(--home-accent-rgb)/0.45)]"
+            />
+          </span>
+        </Link>
+
+        <nav aria-label="Site" className="hidden flex-1 items-center justify-center lg:flex">
+          {PAGE_LINKS.map((l) => (
+            <PageLink key={l.href} {...l} onDone={closeMenu} />
+          ))}
         </nav>
 
-        {/* Outlined, so the hero's filled button stays the one loud call to action on screen. */}
-        <Link
-          href="/consult"
-          className={`inline-flex h-11 items-center gap-2.5 rounded-full border-2 border-(--home-accent) px-5 text-sm font-bold text-[#14101f] transition-colors hover:bg-(--home-accent) dark:text-(--home-accent) dark:hover:text-[#14101f] max-sm:h-10 max-sm:px-4 max-sm:text-[13px] ${FOCUS}`}
-        >
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M4 6h16v15H4zM4 10.5h16M8 3v5M16 3v5" />
-          </svg>
-          Book a call
-        </Link>
+        <div className="ml-auto flex items-center gap-1.5 sm:gap-2.5 lg:ml-0">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+            aria-pressed={dark}
+            className={ICON_BUTTON}
+          >
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              {dark ? (
+                <>
+                  <circle cx="12" cy="12" r="4.2" />
+                  <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+                </>
+              ) : (
+                <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z" />
+              )}
+            </svg>
+          </button>
+
+          {/* Outlined, so the hero's filled button stays the one loud call to action on screen. */}
+          <Link
+            href="/consult"
+            className={`inline-flex h-11 items-center gap-2.5 rounded-full border-2 border-(--home-accent) px-5 text-sm font-bold text-[#14101f] transition-colors hover:bg-(--home-accent) dark:text-(--home-accent) dark:hover:text-[#14101f] max-sm:h-10 max-sm:gap-2 max-sm:px-3.5 max-sm:text-[13px] ${FOCUS}`}
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M4 6h16v15H4zM4 10.5h16M8 3v5M16 3v5" />
+            </svg>
+            Book a call
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="home-menu"
+            className={`${ICON_BUTTON} lg:hidden`}
+          >
+            <svg width="20" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              {menuOpen ? (
+                <path d="M3 2l16 12M19 2 3 14" />
+              ) : (
+                <path d="M1 1h20M1 8h20M1 15h20" />
+              )}
+            </svg>
+          </button>
+        </div>
       </div>
+
+      {menuOpen && (
+        <nav
+          id="home-menu"
+          aria-label="Site"
+          className="border-t border-black/[0.07] px-5 pb-6 pt-3 sm:px-8 dark:border-white/[0.07] lg:hidden"
+        >
+          <ul className="mx-auto flex max-w-[1500px] flex-col">
+            {PAGE_LINKS.map((l) => (
+              <li key={l.href}>
+                <PageLink {...l} onDone={closeMenu} large />
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </header>
   );
 }
