@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { V2Content } from "@/app/v2/v2-content";
+import { SitePage } from "@/app/v3/site-page";
 
 export const metadata: Metadata = {
   title: "Real Result: Workflow and Pipeline Screens",
@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function RealResultPage() {
-  return <V2Content initial={{ section: "screens", path: [] }} />;
+  return <SitePage section="screens" />;
 }

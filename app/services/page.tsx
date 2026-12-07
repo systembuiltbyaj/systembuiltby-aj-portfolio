@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { V2Content } from "@/app/v2/v2-content";
+import { SitePage } from "@/app/v3/site-page";
 import { JsonLd } from "@/components/seo/json-ld";
 import { servicesGraph } from "@/lib/structured-data";
 import { services } from "./services-content";
@@ -15,7 +15,7 @@ export default function ServicesPage() {
   return (
     <>
       <JsonLd data={servicesGraph(services)} />
-      <V2Content initial={{ section: "services", path: [] }} />
+      <SitePage section="services" />
     </>
   );
 }

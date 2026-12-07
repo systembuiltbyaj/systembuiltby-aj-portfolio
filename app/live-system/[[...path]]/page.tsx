@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { V2Content } from "@/app/v2/v2-content";
+import { SitePage } from "@/app/v3/site-page";
 import { cleanSegments } from "@/app/v2/v2-route";
 
 type Props = { params: Promise<{ path?: string[] }> };
@@ -25,5 +25,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function LiveSystemPage({ params }: Props) {
   const path = await resolvePath(params);
-  return <V2Content initial={{ section: "builds", path }} />;
+  return <SitePage section="builds" path={path} />;
 }

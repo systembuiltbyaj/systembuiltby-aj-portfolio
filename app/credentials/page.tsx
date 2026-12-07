@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { V2Content } from "@/app/v2/v2-content";
+import { SitePage } from "@/app/v3/site-page";
 
 export const metadata: Metadata = {
   title: "Credentials: HighLevel Certified Admin and 43 Certifications",
@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function CredentialsPage() {
-  return <V2Content initial={{ section: "credentials", path: [] }} />;
+  return <SitePage section="credentials" />;
 }

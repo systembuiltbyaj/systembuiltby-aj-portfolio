@@ -99,12 +99,12 @@ function AboutTabs({ active, go }: { active: SectionId; go: (id: SectionId) => v
 }
 
 /**
- * Sections are one viewport tall, so a long list scrolls inside its own grid
- * rather than behind next/next arrows. Everything is reachable in one place.
+ * A grid of cards that rise in one after another. The pages scroll as a whole
+ * now, so the grid flows with the page (it used to scroll inside a one-screen panel).
  */
 function ScrollGrid({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className="-mx-1 mt-7 max-h-[calc(100dvh-19rem)] overflow-y-auto overscroll-contain px-1 pb-1">
+    <div className="-mx-1 mt-7 px-1 pb-1">
       <div className={className}>
         {/* Cards arrive in reading order. Cloning rather than wrapping keeps
             each card the grid item, so no layout changes. The delay is capped

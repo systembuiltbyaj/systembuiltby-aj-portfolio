@@ -391,6 +391,14 @@
   70%  { box-shadow: 0 0 0 15px rgba(246, 203, 31, 0); }
   100% { box-shadow: 0 0 0 0 rgba(246, 203, 31, 0); }
 }
+/* Pages in the gold rebrand (v3 SitePage, `.site-gold`) glow gold in dark mode too. */
+.dark .site-gold .cta-primary { box-shadow: 0 12px 34px -12px rgba(244, 177, 26, 0.75); }
+.dark .site-gold .cta-primary:hover,
+.dark .site-gold .cta-primary:focus-visible { box-shadow: 0 18px 42px -12px rgba(244, 177, 26, 0.85); }
+@media (prefers-reduced-motion: no-preference) {
+  .dark .site-gold .cta-primary::after { animation-name: cta-ring-out-gold; }
+}
+
 
 /* Secondary buttons take the lift only; one thing on screen pulses. */
 .cta-lift {

@@ -7,7 +7,8 @@ import { useSiteTheme } from "@/lib/use-site-theme";
 import { AboutSection } from "./about-section";
 import { BookSection } from "./book-section";
 import { Hero } from "./hero";
-import { HOME_ANCHORS, HomeNav, type HomeAnchor } from "./home-nav";
+import { HOME_ACCENT } from "./accent";
+import { HOME_ANCHORS, SiteNav, type HomeAnchor } from "./home-nav";
 import { ProcessSection } from "./process-section";
 import { sheetClass, type SheetTone } from "./sheet";
 import { SiteFooter } from "./site-footer";
@@ -32,13 +33,6 @@ function Band({ id, tone, children, className = "" }: { id: HomeAnchor; tone: Sh
   );
 }
 
-/**
- * The home's accent: the yellow AJ picked for it, a touch warmer than the
- * brand gold (`#f6cb1f`). Set once here as CSS variables so the hero and the
- * top bar read the same value; the `-rgb` form is
- * for gradients and shadows that need their own alpha.
- */
-const HOME_ACCENT = { "--home-accent": "#f4b11a", "--home-accent-rgb": "244 177 26" } as React.CSSProperties;
 
 /* ------------------------------------------------------------------ */
 /*  Page                                                               */
@@ -50,7 +44,7 @@ const HOME_ACCENT = { "--home-accent": "#f4b11a", "--home-accent-rgb": "244 177 
  * and the process are the home's own; the others are short takes on a rail page that render that page's own
  * pieces, so their copy has one source. Every section links through to the
  * rail pages.
- * The home has no rail: its top bar (`HomeNav`) carries the logo, the links to
+ * The home has no rail: its top bar (`SiteNav`) carries the logo, the links to
  * those pages, the theme toggle and the booking button.
  */
 export function HomeScroll() {
@@ -71,7 +65,7 @@ export function HomeScroll() {
       style={HOME_ACCENT}
       className="relative bg-[#f2f2f0] text-[#14101f] transition-colors duration-300 dark:bg-[#08060e] dark:text-[#ece9f4]"
     >
-      <HomeNav dark={dark} onToggleTheme={toggleTheme} />
+      <SiteNav dark={dark} onToggleTheme={toggleTheme} />
 
       {/* ------------------------------------------------ hero */}
       <Hero />

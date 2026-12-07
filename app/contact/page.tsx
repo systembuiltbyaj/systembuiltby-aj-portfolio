@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { V2Content } from "@/app/v2/v2-content";
+import { SitePage } from "@/app/v3/site-page";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  return <V2Content initial={{ section: "contact", path: [] }} />;
+  return <SitePage section="contact" />;
 }

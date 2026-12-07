@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { isPlainClick } from "@/app/v2/v2-shell";
 
@@ -14,14 +15,20 @@ export type HomeAnchor = (typeof HOME_ANCHORS)[number];
  * scrolls back to the top; the rest open their own routes. The Build Room (the
  * Live System page) is the featured link and is always gold.
  */
-const PAGE_LINKS: { href: string; label: string; featured?: boolean }[] = [
+const PAGE_LINKS: { href: string; label: string; featured?: boolean; also?: string[] }[] = [
   { href: "/", label: "Home" },
   { href: "/live-system", label: "The Build Room", featured: true },
   { href: "/real-result", label: "Results" },
-  { href: "/about", label: "About" },
+  // Services, Credentials and AI Stack are About's tabs, so About stays lit on them.
+  { href: "/about", label: "About", also: ["/services", "/credentials", "/ai-stack"] },
   { href: "/testimonials", label: "Testimonials" },
   { href: "/contact", label: "Contact" },
 ];
+
+function isCurrent(pathname: string, { href, also = [] }: { href: string; also?: string[] }) {
+  if (href === "/") return pathname === "/";
+  return [href, ...also].some((base) => pathname === base || pathname.startsWith(`${base}/`));
+}
 
 /**
  * Scrolls to a home section and records it in the URL. Done in script rather
@@ -44,10 +51,13 @@ export function scrollToAnchor(id: HomeAnchor | "top") {
   window.history.replaceState(null, "", `#${id}`);
 }
 
-/** Click handler for an in-page anchor link; modified clicks keep the browser's own behaviour. */
+/**
+ * Click handler for an in-page anchor link; modified clicks keep the browser's own
+ * behaviour. Only the home scrolls in place: on any other page the link navigates.
+ */
 export function anchorClick(id: HomeAnchor | "top"): React.MouseEventHandler<HTMLAnchorElement> {
   return (e) => {
-    if (!isPlainClick(e)) return;
+    if (!isPlainClick(e) || window.location.pathname !== "/") return;
     e.preventDefault();
     scrollToAnchor(id);
   };
@@ -61,7 +71,7 @@ const ICON_BUTTON = `flex h-11 w-11 shrink-0 items-center justify-center rounded
 // Gold text on the dark theme; on the light theme gold text is unreadable, so it becomes a gold pill with ink text.
 const FEATURED = "rounded-full text-[#14101f] bg-(--home-accent) hover:brightness-105 dark:bg-transparent dark:text-(--home-accent) dark:hover:text-[#ffd25a]";
 
-function PageLink({ href, label, onDone, featured = false, large = false }: { href: string; label: string; onDone: () => void; featured?: boolean; large?: boolean }) {
+function PageLink({ href, label, onDone, current, featured = false, large = false }: { href: string; label: string; onDone: () => void; current: boolean; featured?: boolean; large?: boolean }) {
   const home = href === "/";
   const size = large
     ? "h-12 px-1 text-lg"
@@ -73,17 +83,17 @@ function PageLink({ href, label, onDone, featured = false, large = false }: { hr
         onDone();
         if (home) anchorClick("top")(e);
       }}
-      aria-current={home ? "page" : undefined}
+      aria-current={current ? "page" : undefined}
       className={`relative inline-flex items-center whitespace-nowrap font-bold transition-colors ${size} ${FOCUS} ${
-        home
-          ? "text-[#14101f] dark:text-white"
-          : featured
-            ? FEATURED
+        featured
+          ? FEATURED
+          : current
+            ? "text-[#14101f] dark:text-white"
             : "text-black/55 hover:text-black dark:text-white/55 dark:hover:text-white"
       }`}
     >
       {label}
-      {home && (
+      {current && (
         <span
           aria-hidden="true"
           className={`absolute bottom-1 h-[2px] bg-(--home-accent) ${large ? "inset-x-1" : "inset-x-3 xl:inset-x-4"}`}
@@ -94,12 +104,15 @@ function PageLink({ href, label, onDone, featured = false, large = false }: { hr
 }
 
 /**
- * The home's top bar. It replaces the side rail here: logo on the left, the
- * site's pages in the middle, the theme toggle and booking button on the right.
- * Clear over the hero, solid once the page has moved. Below `lg` the six links
- * don't fit beside the logo and button, so they fold into a menu.
+ * The site's top bar, on the home and every page: logo on the left, the site's
+ * pages in the middle (the current one lit), the theme toggle and booking button
+ * on the right. On the home it is clear over the hero and solid once the page
+ * moves; pages without a hero pass `solid` so content never shows through it.
+ * Below `lg` the six links don't fit beside the logo and button, so they fold
+ * into a menu.
  */
-export function HomeNav({ dark, onToggleTheme }: { dark: boolean; onToggleTheme: () => void }) {
+export function SiteNav({ dark, onToggleTheme, solid: alwaysSolid = false }: { dark: boolean; onToggleTheme: () => void; solid?: boolean }) {
+  const pathname = usePathname() ?? "/";
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -120,7 +133,7 @@ export function HomeNav({ dark, onToggleTheme }: { dark: boolean; onToggleTheme:
   }, [menuOpen]);
 
   const closeMenu = () => setMenuOpen(false);
-  const solid = scrolled || menuOpen;
+  const solid = alwaysSolid || scrolled || menuOpen;
 
   return (
     <header
@@ -153,7 +166,7 @@ export function HomeNav({ dark, onToggleTheme }: { dark: boolean; onToggleTheme:
 
         <nav aria-label="Site" className="hidden flex-1 items-center justify-center lg:flex">
           {PAGE_LINKS.map((l) => (
-            <PageLink key={l.href} {...l} onDone={closeMenu} />
+            <PageLink key={l.href} {...l} current={isCurrent(pathname, l)} onDone={closeMenu} />
           ))}
         </nav>
 
@@ -216,7 +229,7 @@ export function HomeNav({ dark, onToggleTheme }: { dark: boolean; onToggleTheme:
           <ul className="mx-auto flex max-w-[1500px] flex-col">
             {PAGE_LINKS.map((l) => (
               <li key={l.href}>
-                <PageLink {...l} onDone={closeMenu} large />
+                <PageLink {...l} current={isCurrent(pathname, l)} onDone={closeMenu} large />
               </li>
             ))}
           </ul>
