@@ -12,7 +12,7 @@ export function Gold({ children }: { children: React.ReactNode }) {
 
 /**
  * A site page's header, as AJ's mockups draw it: the eyebrow with its short gold
- * rule, a two-line title whose second line is the accent, and one intro line.
+ * rule, a title of one or two lines (the last one the accent), and one intro line.
  * Pass `<Gold>` inside a line instead when only one word carries the accent.
  */
 export function PageHeader({
@@ -23,7 +23,7 @@ export function PageHeader({
   accentSecondLine = true,
 }: {
   eyebrow: string;
-  lines: [React.ReactNode, React.ReactNode];
+  lines: [React.ReactNode] | [React.ReactNode, React.ReactNode];
   intro?: React.ReactNode;
   upper?: boolean;
   accentSecondLine?: boolean;
@@ -39,8 +39,11 @@ export function PageHeader({
           upper ? "text-[clamp(2.2rem,4.4vw,3.9rem)] uppercase" : "text-[clamp(2.4rem,4.8vw,4.3rem)]"
         }`}
       >
-        <span className="block">{lines[0]}</span>
-        <span className="block">{accentSecondLine ? <Gold>{lines[1]}</Gold> : lines[1]}</span>
+        {lines.map((line, i) => (
+          <span key={i} className="block">
+            {accentSecondLine && i === 1 ? <Gold>{line}</Gold> : line}
+          </span>
+        ))}
       </h1>
       {intro && <p className="mt-4 max-w-[54ch] text-[15.5px] leading-[1.6] text-black/70 dark:text-white/80 lg:text-[17px]">{intro}</p>}
     </header>

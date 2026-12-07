@@ -20,7 +20,7 @@ function opening(quote: string) {
 }
 
 /** A face for the footer: the text testimonials have an avatar, the video ones use their own still. */
-function faceOf(t: Item) {
+export function faceOf(t: Item) {
   if (t.type === "text") return { src: t.avatar, external: false };
   return t.poster ? { src: t.poster, external: false } : { src: `https://i.ytimg.com/vi/${t.videoId}/hqdefault.jpg`, external: true };
 }
