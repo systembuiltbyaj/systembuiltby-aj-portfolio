@@ -1,16 +1,15 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { legacyHashUrl } from "@/app/v2/v2-content";
-import { FAINT } from "@/app/v2/v2-sections";
 import { useSiteTheme } from "@/lib/use-site-theme";
 import { AboutSection } from "./about-section";
 import { BookSection } from "./book-section";
 import { Hero } from "./hero";
 import { HOME_ANCHORS, HomeNav, type HomeAnchor } from "./home-nav";
 import { ProcessSection } from "./process-section";
+import { SiteFooter } from "./site-footer";
 import { TestimonialsSection } from "./testimonials-section";
 import { ThinkSection } from "./think-section";
 import { WorkSection } from "./work-section";
@@ -18,9 +17,6 @@ import { WorkSection } from "./work-section";
 /* ------------------------------------------------------------------ */
 /*  Shared bits                                                        */
 /* ------------------------------------------------------------------ */
-
-const FOCUS =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-(--home-accent)";
 
 /**
  * One band of the page. `scroll-mt` keeps anchor jumps clear of the fixed nav.
@@ -42,17 +38,6 @@ function Band({ id, children, className = "" }: { id: HomeAnchor; children: Reac
  * for gradients and shadows that need their own alpha.
  */
 const HOME_ACCENT = { "--home-accent": "#f4b11a", "--home-accent-rgb": "244 177 26" } as React.CSSProperties;
-
-const FOOTER_LINKS = [
-  { href: "/live-system", label: "Live System" },
-  { href: "/real-result", label: "Real Result" },
-  { href: "/about", label: "About" },
-  { href: "/services", label: "Services" },
-  { href: "/credentials", label: "Credentials" },
-  { href: "/ai-stack", label: "AI Stack" },
-  { href: "/testimonials", label: "Testimonials" },
-  { href: "/contact", label: "Contact" },
-];
 
 /* ------------------------------------------------------------------ */
 /*  Page                                                               */
@@ -116,23 +101,7 @@ export function HomeScroll() {
       <BookSection />
 
       {/* ------------------------------------------------ footer */}
-      <footer className="border-t border-black/[0.06] px-5 py-8 dark:border-white/[0.06] sm:px-8 lg:px-9">
-        <div className="mx-auto flex max-w-[1340px] flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          {/* The page is prerendered, so near New Year the built year and the visitor's can differ; that is not an error. */}
-          <p suppressHydrationWarning className={`text-[12.5px] ${FAINT}`}>© {new Date().getFullYear()} System Built by AJ</p>
-          <nav aria-label="Site" className="flex flex-wrap gap-x-5 gap-y-2">
-            {FOOTER_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`rounded text-[12.5px] font-semibold text-black/55 transition-colors hover:text-black dark:text-white/55 dark:hover:text-white ${FOCUS}`}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
-      </footer>
+      <SiteFooter />
 
     </div>
   );

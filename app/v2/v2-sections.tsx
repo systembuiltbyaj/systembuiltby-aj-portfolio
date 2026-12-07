@@ -1777,7 +1777,8 @@ export function AboutSection({ go }: { go: (id: SectionId) => void }) {
 /*  7 · Contact                                                        */
 /* ------------------------------------------------------------------ */
 
-const socials = [
+/** AJ's public profiles. Rendered on /contact and in the home's footer. */
+export const socials = [
   {
     name: "GitHub",
     href: "https://github.com/systembuiltbyaj",
