@@ -10,17 +10,18 @@ export const HOME_ANCHORS = ["work", "about", "testimonials", "book"] as const;
 export type HomeAnchor = (typeof HOME_ANCHORS)[number];
 
 /**
- * The site's pages, as AJ listed them for the home's top bar. Home is this
- * page, so it scrolls back to the top; the rest open their own routes.
+ * The site's pages, as AJ listed them for the top bar. Home is this page, so it
+ * scrolls back to the top; the rest open their own routes. The Build Room (the
+ * Live System page) is the featured link and is always gold.
  */
-const PAGE_LINKS = [
+const PAGE_LINKS: { href: string; label: string; featured?: boolean }[] = [
   { href: "/", label: "Home" },
-  { href: "/live-system", label: "Live System" },
-  { href: "/real-result", label: "Real Results" },
-  { href: "/about", label: "About Me" },
+  { href: "/live-system", label: "The Build Room", featured: true },
+  { href: "/real-result", label: "Results" },
+  { href: "/about", label: "About" },
   { href: "/testimonials", label: "Testimonials" },
   { href: "/contact", label: "Contact" },
-] as const;
+];
 
 /**
  * Scrolls to a home section and records it in the URL. Done in script rather
@@ -57,7 +58,10 @@ const FOCUS =
 
 const ICON_BUTTON = `flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-black/55 transition-colors hover:bg-black/[0.06] hover:text-black dark:text-white/55 dark:hover:bg-white/[0.07] dark:hover:text-white max-sm:h-10 max-sm:w-10 ${FOCUS}`;
 
-function PageLink({ href, label, onDone, large = false }: { href: string; label: string; onDone: () => void; large?: boolean }) {
+// Gold text on the dark theme; on the light theme gold text is unreadable, so it becomes a gold pill with ink text.
+const FEATURED = "rounded-full text-[#14101f] bg-(--home-accent) hover:brightness-105 dark:bg-transparent dark:text-(--home-accent) dark:hover:text-[#ffd25a]";
+
+function PageLink({ href, label, onDone, featured = false, large = false }: { href: string; label: string; onDone: () => void; featured?: boolean; large?: boolean }) {
   const home = href === "/";
   const size = large
     ? "h-12 px-1 text-lg"
@@ -73,7 +77,9 @@ function PageLink({ href, label, onDone, large = false }: { href: string; label:
       className={`relative inline-flex items-center whitespace-nowrap font-bold transition-colors ${size} ${FOCUS} ${
         home
           ? "text-[#14101f] dark:text-white"
-          : "text-black/55 hover:text-black dark:text-white/55 dark:hover:text-white"
+          : featured
+            ? FEATURED
+            : "text-black/55 hover:text-black dark:text-white/55 dark:hover:text-white"
       }`}
     >
       {label}
