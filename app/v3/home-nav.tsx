@@ -96,7 +96,8 @@ function PageLink({ href, label, onDone, current, featured = false, large = fals
       {current && (
         <span
           aria-hidden="true"
-          className={`absolute bottom-1 h-[2px] bg-(--home-accent) ${large ? "inset-x-1" : "inset-x-3 xl:inset-x-4"}`}
+          // On the light-mode gold pill a gold line would vanish, so the featured link's line is ink there.
+          className={`absolute bottom-1 h-[2px] ${featured ? "bg-[#14101f] dark:bg-(--home-accent)" : "bg-(--home-accent)"} ${large ? "inset-x-1" : "inset-x-3 xl:inset-x-4"}`}
         />
       )}
     </Link>

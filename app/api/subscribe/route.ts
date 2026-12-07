@@ -9,7 +9,7 @@ function json(body: Record<string, unknown>, status: number): Response {
 /**
  * POST /api/subscribe — the home footer's newsletter sign-up.
  *
- * Body: `{ email: string, website?: string }`. `website` is a honeypot: when a
+ * Body: `{ email: string, trap?: string }`. `trap` is a honeypot: when a
  * bot fills it the route answers as if it worked and forwards nothing.
  * A valid address is posted to the GoHighLevel inbound webhook in
  * `GHL_SUBSCRIBE_WEBHOOK_URL` as `{ email, source, tags }`; a GHL workflow
@@ -29,9 +29,13 @@ export async function POST(req: Request): Promise<Response> {
   } catch {
     return json({ error: "Enter a valid email address." }, 400);
   }
-  const { email: rawEmail, website } = (body && typeof body === "object" ? body : {}) as { email?: unknown; website?: unknown };
+  const { email: rawEmail, trap } = (body && typeof body === "object" ? body : {}) as { email?: unknown; trap?: unknown };
 
-  if (typeof website === "string" && website.trim() !== "") return json({ ok: true }, 200);
+  if (typeof trap === "string" && trap.trim() !== "") {
+    // Counted, never the address: enough to notice if a real visitor ever trips it.
+    console.info("subscribe: honeypot tripped");
+    return json({ ok: true }, 200);
+  }
 
   const email = normaliseEmail(rawEmail);
   if (!email) return json({ error: "Enter a valid email address." }, 400);

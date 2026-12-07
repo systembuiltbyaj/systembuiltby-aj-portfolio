@@ -320,6 +320,10 @@
   transform: translateX(-100%);
   background: linear-gradient(90deg, transparent, #5e17eb 38%, #f6cb1f 68%, transparent);
 }
+/* Gold pages (v3 SitePage): the signal line runs in the one gold, not violet. */
+.site-gold .v2-wired::after {
+  background: linear-gradient(90deg, transparent, #f4b11a 38%, #ffd36b 68%, transparent);
+}
 .v2-wired:hover::after,
 .v2-wired:focus-within::after {
   opacity: 1;

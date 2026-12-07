@@ -8,7 +8,8 @@ const FOCUS = "focus-visible:outline focus-visible:outline-2 focus-visible:outli
 
 /**
  * The footer's newsletter sign-up. Posts to /api/subscribe, which validates the
- * address and hands it to GoHighLevel. `website` is a honeypot: people never
+ * address and hands it to GoHighLevel. `hp_note` is a honeypot (a name no browser
+ * autofill targets, so a real visitor never fills it by accident): people never
  * see it, bots fill it, and the server quietly drops those.
  */
 export function SubscribeForm() {
@@ -24,7 +25,7 @@ export function SubscribeForm() {
       const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: form.get("email"), website: form.get("website") }),
+        body: JSON.stringify({ email: form.get("email"), trap: form.get("hp_note") }),
       });
       if (res.ok) {
         setStatus({ kind: "done" });
@@ -67,7 +68,7 @@ export function SubscribeForm() {
         />
       </div>
       {/* Honeypot: hidden from people and screen readers, tempting to bots. */}
-      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-px w-px opacity-0" />
+      <input type="text" name="hp_note" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-px w-px opacity-0" />
       <button
         type="submit"
         disabled={sending}

@@ -177,7 +177,10 @@ export function BuildRoom() {
   const tabTitle = `${metaFor(filter).title} | System Built by AJ`;
   useEffect(() => setTabTitle(tabTitle), [tabTitle]);
 
-  const choose = (next: Filter) => {
+  // Chips are real links (crawlable, open in a new tab); a plain click swaps the wall in place.
+  const choose = (next: Filter): React.MouseEventHandler<HTMLAnchorElement> => (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
     const url = pathFor(next);
     if (url !== window.location.pathname) window.history.pushState(null, "", url);
   };
@@ -208,10 +211,10 @@ export function BuildRoom() {
         {CHIPS.map((c) => {
           const on = filter.kind === c.kind;
           return (
-            <button key={c.kind} type="button" data-chip={c.kind} data-count={countOf(c.kind)} aria-pressed={on} onClick={() => choose({ kind: c.kind })} className={chipClass(on)}>
+            <a key={c.kind} href={pathFor({ kind: c.kind })} data-chip={c.kind} data-count={countOf(c.kind)} aria-current={on ? "page" : undefined} onClick={choose({ kind: c.kind })} className={chipClass(on)}>
               {c.label}
               <span className={on ? "text-[#14101f]/60" : "text-black/40 dark:text-white/40"}>{countOf(c.kind)}</span>
-            </button>
+            </a>
           );
         })}
       </nav>
@@ -221,17 +224,17 @@ export function BuildRoom() {
           {AUTOMATION_STACKS.filter((s) => total.byStack[s.id as StackId] > 0).map((s) => {
             const on = filter.stack === s.id;
             return (
-              <button
+              <a
                 key={s.id}
-                type="button"
+                href={pathFor(on ? { kind: "automation" } : { kind: "automation", stack: s.id })}
                 data-stack-chip={s.id}
-                aria-pressed={on}
-                onClick={() => choose(on ? { kind: "automation" } : { kind: "automation", stack: s.id })}
+                aria-current={on ? "page" : undefined}
+                onClick={choose(on ? { kind: "automation" } : { kind: "automation", stack: s.id })}
                 className={`${chipClass(on)} h-9 text-[13px]`}
               >
                 {s.label}
                 <span className={on ? "text-[#14101f]/60" : "text-black/40 dark:text-white/40"}>{total.byStack[s.id as StackId]}</span>
-              </button>
+              </a>
             );
           })}
         </nav>

@@ -674,7 +674,7 @@ const MVP_POINTS = [
 
 const PLAY_BADGE = (
   <span className="flex h-16 w-16 items-center justify-center rounded-full border border-white/30 bg-black/55 backdrop-blur-sm transition-colors group-hover:bg-gold dark:group-hover:bg-gold">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" className="ml-1 text-white group-hover:text-[#14101f] dark:group-hover:text-white"><path d="M8 5v14l11-7z" /></svg>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" className="ml-1 text-white group-hover:text-[#14101f]"><path d="M8 5v14l11-7z" /></svg>
   </span>
 );
 
@@ -925,7 +925,7 @@ export function WalkthroughCard({
                 className="group absolute inset-0 flex items-center justify-center bg-black/25 transition-colors hover:bg-black/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-gold"
               >
                 <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/30 bg-white/15 backdrop-blur-sm transition-colors group-hover:bg-gold dark:group-hover:bg-gold">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" className="ml-1 text-white group-hover:text-[#14101f] dark:group-hover:text-white"><path d="M8 5v14l11-7z" /></svg>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" className="ml-1 text-white group-hover:text-[#14101f]"><path d="M8 5v14l11-7z" /></svg>
                 </span>
               </button>
             )}
@@ -1206,7 +1206,7 @@ export function CredentialsSection({ go }: { go: (id: SectionId) => void }) {
         </div>
 
         <div className={`p-5 ${CARD}`}>
-          <div className="grid max-h-[46vh] grid-cols-2 gap-3 overflow-y-auto sm:grid-cols-3 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {tool.badges.map((b) => (
               <button
                 key={b.src}
@@ -1541,7 +1541,7 @@ export function IntroVideoCard() {
               className="group absolute inset-0 flex items-center justify-center bg-black/30 transition-colors hover:bg-black/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-gold"
             >
               <span className="flex h-16 w-16 items-center justify-center rounded-full border border-white/30 bg-black/55 backdrop-blur-sm transition-colors group-hover:bg-gold dark:group-hover:bg-gold">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" className="ml-1 text-white group-hover:text-[#14101f] dark:group-hover:text-white"><path d="M8 5v14l11-7z" /></svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" className="ml-1 text-white group-hover:text-[#14101f]"><path d="M8 5v14l11-7z" /></svg>
               </span>
             </button>
           </>
