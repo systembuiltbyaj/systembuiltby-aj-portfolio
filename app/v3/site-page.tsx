@@ -5,7 +5,6 @@ import { useCallback } from "react";
 import {
   AboutSection,
   AiStackSection,
-  BuildsSection,
   ContactSection,
   CredentialsSection,
   ScreensSection,
@@ -15,6 +14,7 @@ import {
 import { SECTIONS, type SectionId } from "@/app/v2/v2-shell";
 import { useSiteTheme } from "@/lib/use-site-theme";
 import { HOME_ACCENT } from "./accent";
+import { BuildRoom } from "./build-room";
 import { SiteNav } from "./home-nav";
 import { SiteFooter } from "./site-footer";
 
@@ -27,7 +27,7 @@ export type PageSection = Exclude<SectionId, "home">;
  * moving between pages is real navigation (`router.push`), so each URL is its
  * own server-rendered page.
  */
-export function SitePage({ section, path = [] }: { section: PageSection; path?: string[] }) {
+export function SitePage({ section }: { section: PageSection }) {
   const router = useRouter();
   const { dark, toggleTheme } = useSiteTheme();
 
@@ -38,10 +38,10 @@ export function SitePage({ section, path = [] }: { section: PageSection; path?: 
     },
     [router],
   );
-  const openBuildsPath = useCallback((next: string[]) => router.push(["/live-system", ...next].join("/")), [router]);
 
   const body: Record<PageSection, React.ReactNode> = {
-    builds: <BuildsSection path={path} onPath={openBuildsPath} />,
+    // The Build Room reads its filter from the URL itself.
+    builds: <BuildRoom />,
     screens: <ScreensSection />,
     services: <ServicesSection go={go} />,
     credentials: <CredentialsSection go={go} />,

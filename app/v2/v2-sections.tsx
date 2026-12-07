@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Children, Fragment, cloneElement, isValidElement, useEffect, useState } from "react";
 import { Dancing_Script } from "next/font/google";
 import { SECTIONS, isPlainClick, type SectionId } from "./v2-shell";
+import { AUTOMATION_STACKS, FUNNELS_BLURB, KIND_BLURBS, WEBSITES_BLURB, type StackId } from "./build-copy";
 import { coachingFunnels, premiumWebsites } from "@/app/projects/projects-content";
 import {
   clientProjects, ajTutorials, claudeProjects, zapierTutorials, n8nProjects, motionPresentations, mvpApps,
@@ -355,52 +356,11 @@ export function BuildsSection({ path, onPath }: { path: string[]; onPath: (path:
 /* The groups mirror the sections on the v1 /system-builds page, accent
    colours included, so both pages describe the work the same way. Client work
    and the motion case studies lead; AJ's own apps have their own top-level tab. */
+const STACK_BUILDS: Record<StackId, SystemBuild[]> = { client: clientProjects, motion: motionPresentations, n8n: n8nProjects, ghl: ajTutorials, zapier: zapierTutorials, claude: claudeProjects };
+
 export const AUTOMATION_GROUPS: {
   id: string; label: string; accent: string; builds: SystemBuild[]; blurb: string;
-}[] = [
-  {
-    id: "client",
-    label: "GHL Project",
-    accent: "#f4b11a",
-    builds: clientProjects,
-    blurb: "Real client builds — planning and funnel setup through CRM automation, testing and handover. Each one is designed around an actual business process, not a demo.",
-  },
-  {
-    id: "motion",
-    label: "Motion Presentations",
-    accent: "#f4b11a",
-    builds: motionPresentations,
-    blurb: "Short motion case studies of the custom websites. Each one walks through a build screen by screen, the way a visitor would see it.",
-  },
-  {
-    id: "n8n",
-    label: "N8N Project",
-    accent: "#EA4B71",
-    builds: n8nProjects,
-    blurb: "n8n experiments for heavier logic — API integrations, data transformation, AI workflows and scalable self-hosted orchestration.",
-  },
-  {
-    id: "ghl",
-    label: "GHL Test Project",
-    accent: "#5B9DF9",
-    builds: ajTutorials,
-    blurb: "GoHighLevel walkthroughs covering funnels, workflows, pipelines, calendars, subaccounts and reusable snapshots for service businesses and agencies.",
-  },
-  {
-    id: "zapier",
-    label: "Zapier Test Project",
-    accent: "#FF8A3D",
-    builds: zapierTutorials,
-    blurb: "Zapier automations connecting forms, email, Slack, Discord, Sheets and CRMs — multi-step workflows, webhooks, filters, paths and reliable data routing.",
-  },
-  {
-    id: "claude",
-    label: "Claude Test Project",
-    accent: "#D97757",
-    builds: claudeProjects,
-    blurb: "Claude-powered builds for research, content systems, documentation, knowledge management and AI-assisted workflows that support real operations.",
-  },
-];
+}[] = AUTOMATION_STACKS.map((stack) => ({ ...stack, builds: STACK_BUILDS[stack.id] }));
 
 /** The three ways into the work. Each is a real URL, so the scrolling home links to them directly. */
 export const buildOptions: {
@@ -410,7 +370,7 @@ export const buildOptions: {
     id: "funnels",
     href: "/live-system/funnels",
     title: "Funnels & Websites",
-    blurb: "What the customer clicks through. Opt-ins, webinars and booking funnels built in GoHighLevel, plus custom-coded sites.",
+    blurb: KIND_BLURBS.funnels,
     count: `${coachingFunnels.length + premiumWebsites.length} live builds`,
     art: coachingFunnels.find((f) => f.title === "Self Love Co")?.thumbnail ?? coachingFunnels[0]?.thumbnail ?? "",
     icon: <path d="M3 5h18l-7 8v6l-4 2v-8z" />,
@@ -419,7 +379,7 @@ export const buildOptions: {
     id: "automations",
     href: "/live-system/automations",
     title: "Automations & Systems",
-    blurb: "What runs underneath. GHL workflows, n8n, APIs and AI chasing leads at 2am, recorded end to end with nothing edited out.",
+    blurb: KIND_BLURBS.automations,
     // Recorded walkthroughs only, so apps still waiting on a video don't inflate it.
     count: `${AUTOMATION_GROUPS.flatMap((g) => g.builds).filter((b) => b.videoId || b.vimeoId).length} walkthroughs`,
     art: "/system-builds/ghl-proposal-walkthrough.webp",
@@ -429,7 +389,7 @@ export const buildOptions: {
     id: "apps",
     href: "/live-system/apps",
     title: "Apps & Products",
-    blurb: "What I ship under my own name. The AJ Automate apps: the Learning Hub is live and free, Creative Studio and Call Assist are coming soon.",
+    blurb: KIND_BLURBS.apps,
     count: `${mvpApps.length} apps`,
     art: "/real-apps/aj-automate-overview.webp",
     icon: <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />,
@@ -532,7 +492,7 @@ export const FUNNEL_TABS: {
     label: "GoHighLevel funnels",
     eyebrow: "Funnels",
     title: "Live client funnels.",
-    blurb: "Opt-ins, webinars, applications and core offers built in GoHighLevel for real clients. Every one opens live.",
+    blurb: FUNNELS_BLURB,
     footer: `All ${coachingFunnels.length} live client funnels`,
     cards: coachingFunnels.map((f) => ({
       key: `${f.title}-${f.subtitle}`,
@@ -551,7 +511,7 @@ export const FUNNEL_TABS: {
     label: "Custom websites",
     eyebrow: "Websites",
     title: "Custom-coded websites.",
-    blurb: "Concept builds, one per industry, coded from scratch for when a brand needs more than a page builder allows.",
+    blurb: WEBSITES_BLURB,
     footer: `All ${premiumWebsites.length} custom websites`,
     cards: premiumWebsites.map((w) => ({
       key: w.url,

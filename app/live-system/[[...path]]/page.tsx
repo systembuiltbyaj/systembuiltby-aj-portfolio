@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { filterFromPath, metaFor, pathFor } from "@/app/v3/build-room-filter";
 import { SitePage } from "@/app/v3/site-page";
 import { cleanSegments } from "@/app/v2/v2-route";
 
@@ -15,15 +16,11 @@ async function resolvePath(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const path = await resolvePath(params);
-  return {
-    title: "Live System: GoHighLevel, n8n and AI Automation Builds",
-    description:
-      "Working systems AJ Bactad has built: GoHighLevel funnels and websites, n8n and Zapier automations, AI agents and full-stack apps, each with a walkthrough video.",
-    alternates: { canonical: ["/live-system", ...path].join("/") },
-  };
+  const filter = filterFromPath(path);
+  return { ...metaFor(filter), alternates: { canonical: pathFor(filter) } };
 }
 
 export default async function LiveSystemPage({ params }: Props) {
-  const path = await resolvePath(params);
-  return <SitePage section="builds" path={path} />;
+  await resolvePath(params);
+  return <SitePage section="builds" />;
 }
