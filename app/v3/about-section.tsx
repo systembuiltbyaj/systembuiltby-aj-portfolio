@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { ABOUT, HERO, aboutStats } from "@/app/v2/v2-sections";
+import { ABOUT, HERO } from "@/app/v2/v2-sections";
+import { ABOUT_STATS } from "./about-data";
 
 // "Operator first." / "Builder second.", with the first word of the second sentence picked out in the accent.
 const [OPENING, CLOSING] = ABOUT.title.split(". ");
@@ -67,7 +68,7 @@ function Badge() {
 /**
  * About me on the scrolling home, laid out from AJ's mockup: the ID badge on its
  * lanyard, the story, and four stat cards behind a rule. The story's words are the rail page's (`ABOUT`,
- * `aboutStats`, `HERO.pitch`); only the pull quote's second line is the home's own.
+ * `ABOUT_STATS`, `HERO.pitch`); only the pull quote's second line is the home's own.
  *
  * It renders inside the home's `#about` band, whose top padding the strap is
  * sized to cross (see the negative margins on the badge column).
@@ -131,7 +132,7 @@ export function AboutSection() {
 
         {/* ---- stats: dark cards in both themes, so the yellow numbers always have something to sit on ---- */}
         <div data-about-stats className="grid grid-cols-2 gap-3.5 sm:grid-cols-4 xl:grid-cols-1 xl:gap-6 xl:border-l xl:border-black/30 xl:pl-6 dark:xl:border-white/25">
-          {aboutStats.map((stat) => (
+          {ABOUT_STATS.map((stat) => (
             <div
               key={stat.l}
               data-about-stat

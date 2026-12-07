@@ -1501,14 +1501,19 @@ export function TestimonialLightbox({ t, onClose }: { t: VideoTestimonial; onClo
 /*  6 · About                                                          */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Verified figures only (AJ approved them 2026-12-07 in place of "5+ years / 10+
+ * projects / 5+ clients", which the proof record doesn't support). The v3 pages
+ * read `ABOUT_STATS` in app/v3/about-data.ts, which swaps in the live-builds count.
+ */
 export const aboutStats = [
-  { n: "5+", l: "Years experience" },
-  { n: "10+", l: "Projects completed" },
+  { n: "4+", l: "Years in ops & systems" },
+  { n: String(screens.length), l: "Real build screens" },
   { n: "43", l: "Certifications" },
-  { n: "5+", l: "Happy clients" },
+  { n: String(testimonials.filter((t) => t.type === "video").length), l: "Client video reviews" },
 ];
 
-const INTRO_VIDEO_ID = "0QT3jCMCT74";
+export const INTRO_VIDEO_ID = "0QT3jCMCT74";
 
 /** Same 90-second intro the v1 About page runs. */
 export function IntroVideoCard() {
@@ -1556,7 +1561,7 @@ export function IntroVideoCard() {
 }
 
 /** `core` tools get the accent underline: the ones the day-to-day builds actually run on. */
-const aboutStack = [
+export const aboutStack = [
   { group: "Frontend", tools: ["Next.js", "React", "TypeScript", "JavaScript", "Tailwind CSS", "HTML/CSS"], core: ["Next.js", "React", "TypeScript", "Tailwind CSS"] },
   { group: "Backend & APIs", tools: ["Node.js", "Python", "REST APIs", "Webhooks", "Next.js API Routes"], core: ["Python", "REST APIs", "Webhooks"] },
   { group: "Database & Cloud", tools: ["Supabase", "PostgreSQL", "SQL", "Vercel", "Git", "GitHub"], core: ["Supabase", "PostgreSQL", "Vercel"] },
@@ -1677,9 +1682,9 @@ export function AboutPhotos({ className = "" }: { className?: string }) {
 export const ABOUT = {
   title: "Operator first. Builder second.",
   story:
-    "Before automation, I spent five years in eCommerce operations, eventually handling Team Lead and Purchasing Manager responsibilities for an online arbitrage business. I reviewed products, monitored performance, approved purchases, tracked KPIs, and helped keep daily operations organized.",
+    "Before automation, I spent three years in eCommerce operations, eventually handling Team Lead and Purchasing Manager responsibilities for an online arbitrage business. I reviewed products, monitored performance, approved purchases, tracked KPIs, and helped keep daily operations organized.",
   turn:
-    "In late 2025, I barely knew GoHighLevel, n8n, Zapier, Trigger.dev, or Claude. Ten months later, I’m using them to build real business systems that save time, reduce repetitive work, improve follow-ups, and keep operations moving without constant manual intervention.",
+    "In late 2025, I barely knew GoHighLevel, n8n, Zapier, Trigger.dev, or Claude. A year later, I’m using them to build real business systems that save time, reduce repetitive work, improve follow-ups, and keep operations moving without constant manual intervention.",
   mindset:
     "But the mindset stayed the same: understand the process, find the bottleneck, define who owns the next action, then build around it.",
   motto: "Process first. Tools second.",
