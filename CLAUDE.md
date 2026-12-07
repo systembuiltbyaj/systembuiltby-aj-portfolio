@@ -56,8 +56,15 @@ Setting it to `v2` and redeploying is the rollback; no code change needed.
 
 ## v3 home (the scrolling page at "/")
 `app/v3/home-scroll.tsx` + `app/v3/home-nav.tsx`. One scrolling page: Hero → I think about
-(`#think`) → Projects (`#work`) → About me (`#about`) → Testimonials (`#testimonials`) →
-Book a call (`#book`). The hero name is the only `h1`; section titles are `h2`.
+(`#think`) → Projects (`#work`) → About me (`#about`) → Process (`#process`) → Testimonials
+(`#testimonials`) → Book a call (`#book`) → footer (`app/v3/site-footer.tsx`). The hero name is
+the only `h1`; section titles are `h2`.
+- Stacked sheets (`app/v3/sheet.ts`): every section after the hero is a sheet with rounded top
+  corners that rides 2rem (3rem from `lg`) up over the one before, alternating `base`
+  (`#08060e` / light `#f2f2f0`) and `lifted` (`#110d1d` / light `#e7e6e2`). Book is a `photo`
+  sheet (shape only). A new section takes `sheetClass(tone)` and `data-sheet`, and the section
+  before it needs 2–3rem of bottom room, since the overlap covers its foot. Never give a sheet
+  or any ancestor of a sticky element `overflow: hidden/auto/scroll`.
 - The hero is `app/v3/hero.tsx`, laid out from AJ's mockup: his black-and-white portrait
   (`public/aj-portrait-bw.webp`, from `xl` up) on the left with a crescent of light behind it,
   the pitch in the middle, the three stats down the right behind a rule, and a "What I build"
@@ -66,7 +73,7 @@ Book a call (`#book`). The hero name is the only `h1`; section titles are `h2`.
   the two heroes cannot say different things.
 - The home's accent is `--home-accent` (`#f4b11a`, the yellow AJ picked; a touch warmer than
   the brand gold), set on the home's root in `home-scroll.tsx` with an `-rgb` twin for
-  gradients. The hero, the top bar and the rail's active icon (`SiteRail homeAccent`) use it in
+  gradients. The hero and the top bar use it in
   both themes, with no violet. In light mode accent *text* is ink, since yellow text on light
   is unreadable. "I think about" uses it too (ink text on a yellow highlight for the current
   line), and so do What I build, About me, Testimonials and Book a call: the home has no violet left.
@@ -86,29 +93,30 @@ Book a call (`#book`). The hero name is the only `h1`; section titles are `h2`.
   It reads `visibleTestimonials` from `app/v2/v2-sections.tsx`, newest first, and shows the
   first three sentences of each quote, unaltered. Cards are sized in `em` against container
   units, so the fan scales as one piece.
-- The six-step process (`#process`, after About me) is `app/v3/process-section.tsx`, from AJ's
-  reference video (Yanz "every step has a job") with AJ's own copy. At `lg`+ with motion allowed
-  it pins and scrolling slides the row of six steps sideways (a `--p` CSS variable written from
-  `useScroll`, no render per frame); words light up as the yellow progress line reaches them.
-  Below `lg` or with reduced motion it is a plain grid with every step lit.
+- The six-step process (`#process`, after About me) is `app/v3/process-section.tsx`, with AJ's
+  own copy. All six steps on one screen: at `lg`+ one row of six under a yellow line that draws
+  once (2.5s) when the section comes into view, lighting each step as it passes, never replaying.
+  Below `lg` a vertical timeline. Lit by default (server render, phones, reduced motion); only a
+  desktop that accepts motion arms the dimming (`useSyncExternalStore` on the media query).
 - Book a call (`#book`) is `app/v3/book-section.tsx`, from AJ's reference: his corridor photo
   (`public/book/corridor.webp`) fills the screen, with the headline, paragraph, one button
-  ("Let's Build Now" → /consult) and a note on the dark right side. Headline and paragraph are
-  `CONTACT` from `app/v2/v2-sections.tsx`, shared with /contact. The photo is dark in both
+  ("Let's Build Now" → /consult), a note and AJ's signature on the dark right side. The copy is
+  AJ's own for this section (/contact keeps `CONTACT`); the photo is shown whole, never cropped
+  to cover, so he stays at a natural size. The photo is dark in both
   themes, so this section's copy is always light. Below `lg` the photo sits above the copy.
 - "I think about" (`app/v3/think-section.tsx`) pins to the screen on desktop while its six
   lines light up one by one. It is the one section with copy of its own (the `LINES` and
   `OUTRO` constants). On phones and under reduced motion it is a plain block, all lines lit.
   Pinning relies on `overflow-x: clip` (not `hidden`) on `<body>`; `hidden` makes the body a
   scroll container and `position: sticky` stops working site-wide.
-- Two navs, two jobs. The left rail is `SiteRail` (app/v2/v2-shell.tsx), the same component
-  the rail pages use, with Home lit: it moves between pages. The slim top bar (`HomeNav`)
-  only jumps between this page's sections and holds the Book a call button. Below `md` the
-  section links are hidden and the menu button opens the rail.
+- The home has no side rail. Its top bar (`HomeNav`) carries the logo, the six pages (Home,
+  Live System, Real Results, About Me, Testimonials, Contact; Home scrolls to the top), the theme
+  toggle and Book a call. Below `lg` the pages fold into a menu. The rail pages keep `SiteRail`.
 - Apart from "I think about" and the three one-line captions in the hero's strip, it has no copy of its own. Every other section renders pieces exported from
   `app/v2/v2-sections.tsx` (`HomeSection`, `BuildOptionCard`, `AboutIntro`, `TestimonialCard`,
   `ContactBlock`, …), so editing copy there updates the home and the rail page together.
-- Each section links through to its full rail page; the footer links to all of them.
+- Each section links through to its full rail page. The footer (`SiteFooter`) has the AJ mark, a
+  one-line positioning, the socials (shared `socials` from v2-sections), Pages and More columns.
 - The theme toggle is shared with the rail pages (`lib/use-site-theme.ts`).
 - Only the home scrolls. The rail pages below are unchanged, and under v3 their Home
   icon navigates to "/" instead of swapping a panel.

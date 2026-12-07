@@ -422,3 +422,10 @@ photo (`app/v3/book-section.tsx`, button "Let's Build Now", copy from the shared
 New six-step process section after About (`app/v3/process-section.tsx`), pinned sideways row on
 desktop, plain grid elsewhere. Open copy note: step 06 ("make sure your system generates
 consistent leads, appointments, and revenue") reads as an outcome promise; AJ to confirm.
+
+Section pass 7 (2026-12-07): the home's side rail is gone; the top bar carries the logo, AJ's six
+pages, the theme toggle and Book a call. Booking takes AJ's new copy and his signature, and the
+photo shows whole instead of cropping to cover. Then, from mockups AJ picked (see
+`docs/superpowers/specs/2026-12-07-process-footer-sheets-design.md`): the process shows all six
+steps on one screen under a line that draws once; a brand footer replaces the link strip; every
+section after the hero is a rounded stacked sheet in alternating tones.
