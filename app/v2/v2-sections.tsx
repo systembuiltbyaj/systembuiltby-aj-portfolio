@@ -37,9 +37,9 @@ type HeadingLevel = "h1" | "h2";
 
 export function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <p className="v2-rise text-[11px] font-bold uppercase tracking-[0.2em] text-[#14101f] dark:text-persian-light">
+    <p className="v2-rise text-[11px] font-bold uppercase tracking-[0.2em] text-[#14101f] dark:text-gold">
       {/* light mode marks eyebrows with a gold block, the way the print collateral does */}
-      <span aria-hidden="true" className="mr-2 inline-block h-2 w-2 bg-yellow align-[1px] dark:hidden" />
+      <span aria-hidden="true" className="mr-2 inline-block h-2 w-2 bg-gold align-[1px] dark:hidden" />
       {children}
     </p>
   );
@@ -83,9 +83,9 @@ function AboutTabs({ active, go }: { active: SectionId; go: (id: SectionId) => v
                 go(t.id);
               }}
               aria-current={on ? "page" : undefined}
-              className={`inline-flex h-9 items-center whitespace-nowrap rounded-full px-3 text-[12.5px] font-bold transition-colors sm:px-4 sm:text-[13px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian ${
+              className={`inline-flex h-9 items-center whitespace-nowrap rounded-full px-3 text-[12.5px] font-bold transition-colors sm:px-4 sm:text-[13px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-gold ${
                 on
-                  ? "bg-yellow text-[#14101f] dark:bg-persian dark:text-white"
+                  ? "bg-gold text-[#14101f] dark:bg-gold dark:text-[#14101f]"
                   : "text-black/55 hover:text-black dark:text-white/55 dark:hover:text-white"
               }`}
             >
@@ -206,7 +206,7 @@ export function HomeSection({ seeWork, credentials }: { seeWork: HeroLink; crede
           hidden from assistive tech — it is texture, not content. */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-6 select-none text-[clamp(5rem,19vw,17rem)] font-black leading-none tracking-[-0.055em] text-black/[0.045] dark:text-persian/[0.22]"
+        className="pointer-events-none absolute left-0 top-6 select-none text-[clamp(5rem,19vw,17rem)] font-black leading-none tracking-[-0.055em] text-black/[0.045] dark:text-gold/[0.22]"
       >
         PORTFOLIO
       </span>
@@ -231,7 +231,7 @@ export function HomeSection({ seeWork, credentials }: { seeWork: HeroLink; crede
         {/* ---- left: the pitch ---- */}
         <div className="relative z-10 flex min-w-0 flex-col lg:h-full lg:justify-center lg:py-4">
           <span className="inline-flex w-fit shrink-0 items-center gap-2 self-start rounded-full border border-black/10 bg-black/[0.04] px-3.5 py-1.5 text-[12.5px] font-semibold text-black/70 backdrop-blur-sm dark:border-white/12 dark:bg-white/[0.06] dark:text-white/80">
-            <span className="h-1.5 w-1.5 rounded-full bg-yellow" />
+            <span className="h-1.5 w-1.5 rounded-full bg-gold" />
             {HERO.availability}
           </span>
 
@@ -241,8 +241,8 @@ export function HomeSection({ seeWork, credentials }: { seeWork: HeroLink; crede
           <h1 className="mt-1.5 text-[clamp(2.7rem,8vw,6.8rem)] font-black leading-[0.9] tracking-[-0.05em] text-[#14101f] dark:text-white">
             {HERO.firstName} {HERO.lastName}
           </h1>
-          <p className="mt-3.5 text-[clamp(0.9rem,1.75vw,1.35rem)] font-bold uppercase tracking-[0.12em] text-[#14101f] dark:text-yellow">
-            <span aria-hidden="true" className="mr-3 inline-block h-[0.7em] w-[0.7em] bg-yellow align-[0.02em] dark:hidden" />
+          <p className="mt-3.5 text-[clamp(0.9rem,1.75vw,1.35rem)] font-bold uppercase tracking-[0.12em] text-[#14101f] dark:text-gold">
+            <span aria-hidden="true" className="mr-3 inline-block h-[0.7em] w-[0.7em] bg-gold align-[0.02em] dark:hidden" />
             {HERO.role}
           </p>
 
@@ -253,14 +253,14 @@ export function HomeSection({ seeWork, credentials }: { seeWork: HeroLink; crede
           <div className="mt-7 flex flex-wrap gap-3.5">
             <Link
               href="/consult"
-              className="cta-primary inline-flex h-[3.4rem] items-center gap-2 rounded-full bg-yellow px-8 text-[15.5px] font-bold text-[#14101f] dark:bg-persian dark:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian"
+              className="cta-primary inline-flex h-[3.4rem] items-center gap-2 rounded-full bg-gold px-8 text-[15.5px] font-bold text-[#14101f] dark:bg-gold dark:text-[#14101f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-gold"
             >
               {HERO.book}
             </Link>
             <Link
               href={seeWork.href}
               onClick={seeWork.onClick}
-              className="cta-lift inline-flex h-[3.4rem] items-center rounded-full border border-black/12 bg-black/[0.03] px-8 text-[15.5px] font-bold text-[#14101f] hover:bg-black/[0.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian dark:border-white/15 dark:bg-white/[0.04] dark:text-white dark:hover:bg-white/[0.09]"
+              className="cta-lift inline-flex h-[3.4rem] items-center rounded-full border border-black/12 bg-black/[0.03] px-8 text-[15.5px] font-bold text-[#14101f] hover:bg-black/[0.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-gold dark:border-white/15 dark:bg-white/[0.04] dark:text-white dark:hover:bg-white/[0.09]"
             >
               {HERO.seeWork}
             </Link>
@@ -274,7 +274,7 @@ export function HomeSection({ seeWork, credentials }: { seeWork: HeroLink; crede
           <div className="flex flex-row justify-between gap-5 lg:flex-col lg:items-end lg:gap-8">
             {heroStats.map((st) => (
               <div key={st.l} className="lg:text-right">
-                <p className="text-[clamp(2.1rem,5.2vw,4.2rem)] font-black leading-none text-[#14101f] underline decoration-yellow decoration-[5px] underline-offset-[10px] dark:text-yellow dark:no-underline">
+                <p className="text-[clamp(2.1rem,5.2vw,4.2rem)] font-black leading-none text-[#14101f] underline decoration-gold decoration-[5px] underline-offset-[10px] dark:text-gold dark:no-underline">
                   {st.n}
                 </p>
                 <p className={`mt-1.5 text-[clamp(0.68rem,0.85vw,0.8rem)] font-medium uppercase tracking-wider ${FAINT}`}>{st.l}</p>
@@ -285,7 +285,7 @@ export function HomeSection({ seeWork, credentials }: { seeWork: HeroLink; crede
           <Link
             href={credentials.href}
             onClick={credentials.onClick}
-            className="cta-lift inline-flex h-[3.1rem] items-center gap-2 rounded-full bg-yellow px-6 text-[14.5px] font-bold text-[#14101f] dark:bg-persian dark:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian"
+            className="cta-lift inline-flex h-[3.1rem] items-center gap-2 rounded-full bg-gold px-6 text-[14.5px] font-bold text-[#14101f] dark:bg-gold dark:text-[#14101f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-gold"
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm-3 11.5 3 1.8 3-1.8V22l-3-1.8L9 22z" />
@@ -302,7 +302,7 @@ export function HomeSection({ seeWork, credentials }: { seeWork: HeroLink; crede
                 rel="noopener noreferrer"
                 aria-label={so.name}
                 title={so.name}
-                className="flex h-[3.1rem] w-[3.1rem] items-center justify-center rounded-xl border border-black/10 bg-white text-black/50 transition-colors hover:border-yellow dark:hover:border-persian/50 hover:text-[#14101f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian dark:border-white/[0.08] dark:bg-white/[0.05] dark:text-white/45 dark:hover:text-white"
+                className="flex h-[3.1rem] w-[3.1rem] items-center justify-center rounded-xl border border-black/10 bg-white text-black/50 transition-colors hover:border-gold dark:hover:border-gold/50 hover:text-[#14101f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-gold dark:border-white/[0.08] dark:bg-white/[0.05] dark:text-white/45 dark:hover:text-white"
               >
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{so.icon}</svg>
               </a>
@@ -361,14 +361,14 @@ export const AUTOMATION_GROUPS: {
   {
     id: "client",
     label: "GHL Project",
-    accent: "#f6cb1f",
+    accent: "#f4b11a",
     builds: clientProjects,
     blurb: "Real client builds — planning and funnel setup through CRM automation, testing and handover. Each one is designed around an actual business process, not a demo.",
   },
   {
     id: "motion",
     label: "Motion Presentations",
-    accent: "#8b5cf6",
+    accent: "#f4b11a",
     builds: motionPresentations,
     blurb: "Short motion case studies of the custom websites. Each one walks through a build screen by screen, the way a visitor would see it.",
   },
@@ -452,14 +452,14 @@ export function BuildOptionCard({
       href={o.href}
       onClick={onClick}
       style={style}
-      className={`group block overflow-hidden text-left transition-all duration-300 hover:-translate-y-[3px] hover:border-yellow dark:hover:border-persian/50 hover:shadow-[0_14px_38px_-16px_rgba(20,16,31,0.22)] dark:hover:shadow-[0_14px_38px_-16px_rgba(94,23,235,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian ${CARD} ${className}`}
+      className={`group block overflow-hidden text-left transition-all duration-300 hover:-translate-y-[3px] hover:border-gold dark:hover:border-gold/50 hover:shadow-[0_14px_38px_-16px_rgba(20,16,31,0.22)] dark:hover:shadow-[0_14px_38px_-16px_rgba(244,177,26,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-gold ${CARD} ${className}`}
     >
       <span className="relative block aspect-[16/8] overflow-hidden bg-black/5 dark:bg-black/40">
         {o.art && <Image src={o.art} alt="" fill sizes="(max-width: 1024px) 92vw, 440px" className="object-cover opacity-85 transition-opacity group-hover:opacity-100" />}
         {/* Heavy at the foot so the title stays readable over art with its own lettering. */}
         <span className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 via-35% to-transparent" />
         <span className="absolute bottom-4 left-4 flex items-center gap-2.5">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-yellow text-[#14101f] dark:bg-persian dark:text-white">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold text-[#14101f] dark:bg-gold dark:text-[#14101f]">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">{o.icon}</svg>
           </span>
           <span className="text-[20px] font-black tracking-[-0.02em] text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.95),0_1px_3px_rgba(0,0,0,0.9)]">{o.title}</span>
@@ -470,7 +470,7 @@ export function BuildOptionCard({
       </span>
       <span className="flex items-center justify-between gap-4 p-5">
         <span className={`text-[13.5px] leading-relaxed ${MUTED}`}>{o.blurb}</span>
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-black/12 text-black/50 transition-colors group-hover:bg-yellow group-hover:text-[#14101f] dark:group-hover:bg-persian dark:group-hover:text-white dark:border-white/15 dark:text-white/60">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-black/12 text-black/50 transition-colors group-hover:bg-gold group-hover:text-[#14101f] dark:group-hover:bg-gold dark:group-hover:text-[#14101f] dark:border-white/15 dark:text-white/60">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
         </span>
       </span>
@@ -510,7 +510,7 @@ function BackBar({ onBack, label }: { onBack: () => void; label: string }) {
     <button
       type="button"
       onClick={onBack}
-      className="mb-4 inline-flex h-11 items-center gap-2 self-start rounded-full border border-black/10 bg-black/[0.03] pl-3 pr-4 text-[13px] font-bold text-[#14101f] transition-colors hover:bg-black/[0.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian dark:border-white/12 dark:bg-white/[0.04] dark:text-white dark:hover:bg-white/[0.09]"
+      className="mb-4 inline-flex h-11 items-center gap-2 self-start rounded-full border border-black/10 bg-black/[0.03] pl-3 pr-4 text-[13px] font-bold text-[#14101f] transition-colors hover:bg-black/[0.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-gold dark:border-white/12 dark:bg-white/[0.04] dark:text-white dark:hover:bg-white/[0.09]"
     >
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M15 18l-6-6 6-6" /></svg>
       {label}
@@ -586,9 +586,9 @@ function FunnelsPanel({ view, onView, onBack }: { view: FunnelTab; onView: (v: F
               role="tab"
               aria-selected={on}
               onClick={() => onView(t.id)}
-              className={`inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[12.5px] font-bold transition-colors sm:gap-2 sm:px-4 sm:text-[13px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian ${
+              className={`inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[12.5px] font-bold transition-colors sm:gap-2 sm:px-4 sm:text-[13px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-gold ${
                 on
-                  ? "bg-yellow text-[#14101f] dark:bg-persian dark:text-white"
+                  ? "bg-gold text-[#14101f] dark:bg-gold dark:text-[#14101f]"
                   : "text-black/55 hover:text-black dark:text-white/55 dark:hover:text-white"
               }`}
             >
@@ -618,7 +618,7 @@ export function LiveLinkCard({ card: f, className = "", style }: { card: LiveCar
       target="_blank"
       rel="noopener noreferrer"
       style={style}
-      className={`group block overflow-hidden transition-all hover:-translate-y-[3px] hover:border-yellow dark:border-persian/40 dark:hover:border-persian/80 dark:hover:shadow-[0_0_40px_-14px_#5e17eb] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian ${CARD} ${className}`}
+      className={`group block overflow-hidden transition-all hover:-translate-y-[3px] hover:border-gold dark:border-gold/40 dark:hover:border-gold/80 dark:hover:shadow-[0_0_40px_-14px_#f4b11a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-gold ${CARD} ${className}`}
     >
       <span className="relative block aspect-[16/10] overflow-hidden bg-black/[0.06] dark:bg-black/50" style={f.background ? { background: f.background } : undefined}>
         {f.thumbnail && (
@@ -630,7 +630,7 @@ export function LiveLinkCard({ card: f, className = "", style }: { card: LiveCar
             className={f.cover ? "object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" : "object-contain"}
           />
         )}
-        <span className="absolute left-3 top-3 rounded-full bg-yellow px-3 py-1 text-[10.5px] font-bold uppercase tracking-wider text-[#14101f] dark:bg-persian dark:text-white shadow-lg">
+        <span className="absolute left-3 top-3 rounded-full bg-gold px-3 py-1 text-[10.5px] font-bold uppercase tracking-wider text-[#14101f] dark:bg-gold dark:text-[#14101f] shadow-lg">
           {f.badge}
         </span>
       </span>
@@ -639,7 +639,7 @@ export function LiveLinkCard({ card: f, className = "", style }: { card: LiveCar
           <span className="block truncate text-[14.5px] font-bold text-[#14101f] dark:text-white">{f.title}</span>
           <span className={`mt-0.5 block text-[12.5px] leading-snug ${MUTED}`}>{f.subtitle}</span>
         </span>
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/12 text-black/50 transition-colors group-hover:bg-yellow group-hover:text-[#14101f] dark:group-hover:bg-persian dark:group-hover:text-white dark:border-white/15 dark:text-white/60">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/12 text-black/50 transition-colors group-hover:bg-gold group-hover:text-[#14101f] dark:group-hover:bg-gold dark:group-hover:text-[#14101f] dark:border-white/15 dark:text-white/60">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"><path d="M7 17L17 7M17 7H8M17 7v9" /></svg>
         </span>
       </span>
@@ -666,7 +666,7 @@ function AutomationsChooser({ onBack, onPick }: { onBack: () => void; onPick: (i
             onClick={() => onPick(g.id)}
             disabled={g.builds.length === 0}
             style={{ "--accent": g.accent } as React.CSSProperties}
-            className={`group overflow-hidden text-left transition-all hover:-translate-y-[3px] hover:border-yellow dark:border-(--accent)/40 dark:hover:border-(--accent)/80 dark:hover:shadow-[0_0_40px_-14px_var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian disabled:cursor-not-allowed disabled:opacity-50 ${CARD}`}
+            className={`group overflow-hidden text-left transition-all hover:-translate-y-[3px] hover:border-gold dark:border-(--accent)/40 dark:hover:border-(--accent)/80 dark:hover:shadow-[0_0_40px_-14px_var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-50 ${CARD}`}
           >
             <span className="relative block aspect-[16/9] overflow-hidden bg-black/[0.06] dark:bg-black/50">
               {g.builds[0]?.image ? (
@@ -713,7 +713,7 @@ const MVP_POINTS = [
 ];
 
 const PLAY_BADGE = (
-  <span className="flex h-16 w-16 items-center justify-center rounded-full border border-white/30 bg-black/55 backdrop-blur-sm transition-colors group-hover:bg-yellow dark:group-hover:bg-persian">
+  <span className="flex h-16 w-16 items-center justify-center rounded-full border border-white/30 bg-black/55 backdrop-blur-sm transition-colors group-hover:bg-gold dark:group-hover:bg-gold">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" className="ml-1 text-white group-hover:text-[#14101f] dark:group-hover:text-white"><path d="M8 5v14l11-7z" /></svg>
   </span>
 );
@@ -724,7 +724,7 @@ const PLAY_BADGE = (
  */
 function MvpVideo() {
   const [playing, setPlaying] = useState(false);
-  const frame = "relative block aspect-video overflow-hidden rounded-2xl border border-black/10 bg-black shadow-[0_18px_50px_-20px_rgba(20,16,31,0.45)] dark:border-persian/60 dark:shadow-[0_0_44px_-10px_rgba(94,23,235,0.7)]";
+  const frame = "relative block aspect-video overflow-hidden rounded-2xl border border-black/10 bg-black shadow-[0_18px_50px_-20px_rgba(20,16,31,0.45)] dark:border-gold/60 dark:shadow-[0_0_44px_-10px_rgba(244,177,26,0.7)]";
 
   if (!mvpOverviewVideoId) {
     return (
@@ -733,7 +733,7 @@ function MvpVideo() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="AJ Automate overview video, coming soon. Open the sign-up page"
-        className={`v2-rise group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian ${frame}`}
+        className={`v2-rise group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-gold ${frame}`}
       >
         <Image src="/real-apps/aj-automate-overview.webp" alt="" fill priority sizes="(max-width: 1024px) 92vw, 720px" className="object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
         <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/75 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-sm">
@@ -759,7 +759,7 @@ function MvpVideo() {
           type="button"
           onClick={() => setPlaying(true)}
           aria-label="Play: meet the AJ Automate apps"
-          className="group absolute inset-0 flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian"
+          className="group absolute inset-0 flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-gold"
         >
           <Image src="/real-apps/aj-automate-overview.webp" alt="" fill priority sizes="(max-width: 1024px) 92vw, 720px" className="object-cover" />
           <span className="absolute inset-0 bg-black/20 transition-colors group-hover:bg-black/5" />
@@ -781,7 +781,7 @@ function EcosystemCard({ app, style }: { app: EcosystemApp; style?: React.CSSPro
       target="_blank"
       rel="noopener noreferrer"
       style={{ ...style, "--accent": app.accent } as React.CSSProperties}
-      className={`v2-rise group flex flex-col overflow-hidden transition-all hover:-translate-y-[3px] hover:border-yellow dark:border-(--accent)/40 dark:hover:border-(--accent)/80 dark:hover:shadow-[0_0_40px_-14px_var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian ${CARD}`}
+      className={`v2-rise group flex flex-col overflow-hidden transition-all hover:-translate-y-[3px] hover:border-gold dark:border-(--accent)/40 dark:hover:border-(--accent)/80 dark:hover:shadow-[0_0_40px_-14px_var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-gold ${CARD}`}
     >
       <span className="relative block aspect-video overflow-hidden bg-black">
         {app.image && (
@@ -796,7 +796,7 @@ function EcosystemCard({ app, style }: { app: EcosystemApp; style?: React.CSSPro
           <span
             className={`rounded-full px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-wider ${
               app.available
-                ? "bg-yellow text-[#14101f]"
+                ? "bg-gold text-[#14101f]"
                 : "border border-black/12 text-black/55 dark:border-white/15 dark:text-white/60"
             }`}
           >
@@ -806,7 +806,7 @@ function EcosystemCard({ app, style }: { app: EcosystemApp; style?: React.CSSPro
         <span className="mt-3 block text-[19px] font-black leading-tight text-[#14101f] dark:text-white">{app.brand}</span>
         <span className="mt-0.5 block text-[13px] font-bold text-black/60 dark:text-(--accent)">{app.title}</span>
         <span className={`mt-2 block flex-1 text-[13px] leading-relaxed ${MUTED}`}>{app.description}</span>
-        <span className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-black/15 px-4 py-2 text-[13px] font-bold text-[#14101f] transition-colors group-hover:border-yellow group-hover:bg-yellow dark:border-(--accent)/60 dark:text-white dark:group-hover:border-(--accent) dark:group-hover:bg-(--accent) dark:group-hover:text-[#08060e]">
+        <span className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-black/15 px-4 py-2 text-[13px] font-bold text-[#14101f] transition-colors group-hover:border-gold group-hover:bg-gold dark:border-(--accent)/60 dark:text-white dark:group-hover:border-(--accent) dark:group-hover:bg-(--accent) dark:group-hover:text-[#08060e]">
           {app.cta}
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
         </span>
@@ -831,7 +831,7 @@ function MvpPanel({ onBack }: { onBack: () => void }) {
           <Title>
             Three tools.
             <br />
-            <span className="underline decoration-yellow decoration-[5px] underline-offset-[8px] dark:text-yellow dark:no-underline">
+            <span className="underline decoration-gold decoration-[5px] underline-offset-[8px] dark:text-gold dark:no-underline">
               One ecosystem.
             </span>
           </Title>
@@ -843,7 +843,7 @@ function MvpPanel({ onBack }: { onBack: () => void }) {
           <ul className="v2-rise mt-6 grid gap-3 sm:grid-cols-3" style={{ animationDelay: "210ms" }}>
             {MVP_POINTS.map((p) => (
               <li key={p.label} className="flex items-center gap-2.5 text-[13px] font-bold leading-snug text-[#14101f] dark:text-white">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-yellow text-[#14101f] dark:bg-persian/20 dark:text-yellow">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gold text-[#14101f] dark:bg-gold/20 dark:text-gold">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     {p.icon}
                   </svg>
@@ -856,9 +856,9 @@ function MvpPanel({ onBack }: { onBack: () => void }) {
       </div>
 
       <div className="mt-10 flex items-center gap-4">
-        <span className="h-px flex-1 bg-black/10 dark:bg-gradient-to-r dark:from-transparent dark:to-persian/50" />
+        <span className="h-px flex-1 bg-black/10 dark:bg-gradient-to-r dark:from-transparent dark:to-gold/50" />
         <p className={`text-[11px] font-bold uppercase tracking-[0.24em] ${FAINT}`}>Explore the apps</p>
-        <span className="h-px flex-1 bg-black/10 dark:bg-gradient-to-l dark:from-transparent dark:to-persian/50" />
+        <span className="h-px flex-1 bg-black/10 dark:bg-gradient-to-l dark:from-transparent dark:to-gold/50" />
       </div>
 
       {/* The page scrolls as a whole here, so the cards skip ScrollGrid's inner scroll. */}
@@ -870,17 +870,17 @@ function MvpPanel({ onBack }: { onBack: () => void }) {
 
       {/* Connectors from the outer cards' centres and the middle card down into the pill. */}
       <div aria-hidden="true" className="relative mx-auto hidden h-10 w-[calc(200%/3)] lg:block">
-        <span className="absolute left-0 top-0 h-full w-[calc(50%-9.5rem)] rounded-bl-2xl border-b-2 border-l-2 border-black/15 dark:border-persian/70" />
-        <span className="absolute right-0 top-0 h-full w-[calc(50%-9.5rem)] rounded-br-2xl border-b-2 border-r-2 border-black/15 dark:border-persian/70" />
-        <span className="absolute left-1/2 top-0 h-5 w-0.5 -translate-x-1/2 bg-black/15 dark:bg-persian/70" />
+        <span className="absolute left-0 top-0 h-full w-[calc(50%-9.5rem)] rounded-bl-2xl border-b-2 border-l-2 border-black/15 dark:border-gold/70" />
+        <span className="absolute right-0 top-0 h-full w-[calc(50%-9.5rem)] rounded-br-2xl border-b-2 border-r-2 border-black/15 dark:border-gold/70" />
+        <span className="absolute left-1/2 top-0 h-5 w-0.5 -translate-x-1/2 bg-black/15 dark:bg-gold/70" />
       </div>
       <a
         href={AJ_AUTOMATE_SIGNUP_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="mx-auto mt-5 inline-flex items-center gap-2.5 rounded-full border border-black/12 bg-white px-5 py-2.5 text-[13px] font-bold text-[#14101f] transition-colors hover:border-yellow hover:bg-yellow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:border-white/12 dark:bg-[#140f26] dark:text-white dark:hover:border-persian dark:hover:bg-persian dark:focus-visible:outline-persian lg:-mt-5"
+        className="mx-auto mt-5 inline-flex items-center gap-2.5 rounded-full border border-black/12 bg-white px-5 py-2.5 text-[13px] font-bold text-[#14101f] transition-colors hover:border-gold hover:bg-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:border-white/12 dark:bg-[#140f26] dark:text-white dark:hover:border-gold dark:hover:bg-gold dark:hover:text-[#14101f] dark:focus-visible:outline-gold lg:-mt-5"
       >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[#14101f] dark:text-yellow" aria-hidden="true"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z" /></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[#14101f] dark:text-gold" aria-hidden="true"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z" /></svg>
         Click any app to go to the sign-up page
       </a>
     </div>
@@ -953,7 +953,7 @@ export function WalkthroughCard({
               </span>
             )}
             {b.url && (
-              <span className="absolute left-3 top-3 rounded-full bg-yellow px-3 py-1 text-[10.5px] font-bold uppercase tracking-wider text-[#14101f] dark:bg-persian dark:text-white shadow-lg">
+              <span className="absolute left-3 top-3 rounded-full bg-gold px-3 py-1 text-[10.5px] font-bold uppercase tracking-wider text-[#14101f] dark:bg-gold dark:text-[#14101f] shadow-lg">
                 Live app
               </span>
             )}
@@ -962,9 +962,9 @@ export function WalkthroughCard({
                 type="button"
                 onClick={onPlay}
                 aria-label={`Play ${b.title}`}
-                className="group absolute inset-0 flex items-center justify-center bg-black/25 transition-colors hover:bg-black/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian"
+                className="group absolute inset-0 flex items-center justify-center bg-black/25 transition-colors hover:bg-black/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-gold"
               >
-                <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/30 bg-white/15 backdrop-blur-sm transition-colors group-hover:bg-yellow dark:group-hover:bg-persian">
+                <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/30 bg-white/15 backdrop-blur-sm transition-colors group-hover:bg-gold dark:group-hover:bg-gold">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" className="ml-1 text-white group-hover:text-[#14101f] dark:group-hover:text-white"><path d="M8 5v14l11-7z" /></svg>
                 </span>
               </button>
@@ -992,7 +992,7 @@ export function WalkthroughCard({
           <p className={`mt-1.5 line-clamp-2 text-[12.5px] leading-relaxed ${MUTED}`}>{b.description}</p>
         </span>
         {b.url && (
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/12 text-black/50 transition-colors group-hover:bg-yellow group-hover:text-[#14101f] dark:group-hover:bg-persian dark:group-hover:text-white dark:border-white/15 dark:text-white/60">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/12 text-black/50 transition-colors group-hover:bg-gold group-hover:text-[#14101f] dark:group-hover:bg-gold dark:group-hover:text-[#14101f] dark:border-white/15 dark:text-white/60">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"><path d="M7 17L17 7M17 7H8M17 7v9" /></svg>
           </span>
         )}
@@ -1007,7 +1007,7 @@ export function WalkthroughCard({
         target="_blank"
         rel="noopener noreferrer"
         style={rootStyle}
-        className={`group overflow-hidden hover:-translate-y-[3px] hover:border-yellow ${glow} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian ${CARD} ${className}`}
+        className={`group overflow-hidden hover:-translate-y-[3px] hover:border-gold ${glow} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-gold ${CARD} ${className}`}
       >
         {card}
       </a>
@@ -1015,7 +1015,7 @@ export function WalkthroughCard({
   }
 
   return (
-    <div style={rootStyle} className={`overflow-hidden hover:border-yellow ${glow} ${CARD} ${className}`}>
+    <div style={rootStyle} className={`overflow-hidden hover:border-gold ${glow} ${CARD} ${className}`}>
       {card}
     </div>
   );
@@ -1041,12 +1041,12 @@ export function ScreensSection() {
 
       <ScrollGrid className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {screens.map((sc) => (
-          <figure key={sc.label} className={`group overflow-hidden transition-all duration-300 hover:-translate-y-[3px] hover:border-yellow dark:hover:border-persian/50 hover:shadow-[0_14px_34px_-16px_rgba(20,16,31,0.22)] dark:hover:shadow-[0_14px_34px_-16px_rgba(94,23,235,0.45)] ${CARD}`}>
+          <figure key={sc.label} className={`group overflow-hidden transition-all duration-300 hover:-translate-y-[3px] hover:border-gold dark:hover:border-gold/50 hover:shadow-[0_14px_34px_-16px_rgba(20,16,31,0.22)] dark:hover:shadow-[0_14px_34px_-16px_rgba(244,177,26,0.45)] ${CARD}`}>
             <button
               type="button"
               onClick={() => setOpen(sc)}
               aria-label={`View ${sc.label} full size`}
-              className="relative block aspect-[16/10] w-full overflow-hidden bg-black/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#14101f] dark:focus-visible:outline-persian dark:bg-black/40"
+              className="relative block aspect-[16/10] w-full overflow-hidden bg-black/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#14101f] dark:focus-visible:outline-gold dark:bg-black/40"
             >
               {sc.image && (
                 <Image
@@ -1059,7 +1059,7 @@ export function ScreensSection() {
               )}
               {/* These screenshots are dense; the cue says the full view exists. */}
               <span className="absolute inset-0 flex items-center justify-center bg-[#08060e]/0 opacity-0 transition-all duration-300 group-hover:bg-[#08060e]/45 group-hover:opacity-100">
-                <span className="inline-flex items-center gap-2 rounded-full bg-yellow px-4 py-2 text-[12.5px] font-bold text-[#14101f] dark:bg-persian dark:text-white shadow-lg">
+                <span className="inline-flex items-center gap-2 rounded-full bg-gold px-4 py-2 text-[12.5px] font-bold text-[#14101f] dark:bg-gold dark:text-[#14101f] shadow-lg">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                     <circle cx="11" cy="11" r="7" /><path d="M20 20l-4.3-4.3M11 8v6M8 11h6" />
                   </svg>
@@ -1106,7 +1106,7 @@ function ScreenLightbox({ screen, onClose }: { screen: ScreenItem; onClose: () =
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute -top-12 right-0 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow dark:focus-visible:outline-persian"
+          className="absolute -top-12 right-0 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold dark:focus-visible:outline-gold"
         >
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M5 5l14 14M19 5L5 19" /></svg>
         </button>
@@ -1132,7 +1132,7 @@ function ScreenLightbox({ screen, onClose }: { screen: ScreenItem; onClose: () =
               href={screen.image}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 inline-block text-[12.5px] font-semibold text-yellow underline-offset-4 dark:text-persian-light hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow dark:focus-visible:outline-persian"
+              className="mt-2 inline-block text-[12.5px] font-semibold text-gold underline-offset-4 dark:text-gold hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold dark:focus-visible:outline-gold"
             >
               Open full resolution
             </a>
@@ -1162,7 +1162,7 @@ export function ServicesSection({ go }: { go: (id: SectionId) => void }) {
         {services.map((s) => (
           <div
             key={s.title}
-            className={`v2-wired group relative overflow-hidden p-5 transition-all duration-300 hover:-translate-y-[3px] hover:border-yellow dark:hover:border-persian/50 hover:shadow-[0_10px_30px_-12px_rgba(20,16,31,0.22)] dark:hover:shadow-[0_10px_30px_-12px_rgba(94,23,235,0.35)] ${CARD}`}
+            className={`v2-wired group relative overflow-hidden p-5 transition-all duration-300 hover:-translate-y-[3px] hover:border-gold dark:hover:border-gold/50 hover:shadow-[0_10px_30px_-12px_rgba(20,16,31,0.22)] dark:hover:shadow-[0_10px_30px_-12px_rgba(244,177,26,0.35)] ${CARD}`}
           >
             <div className="flex items-start gap-3">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-black/[0.08] bg-black/[0.03] text-xl transition-transform duration-300 group-hover:scale-110 dark:border-white/10 dark:bg-white/[0.06]">
@@ -1177,7 +1177,7 @@ export function ServicesSection({ go }: { go: (id: SectionId) => void }) {
               {s.items.slice(0, 3).map((it: string, i: number) => (
                 <li key={it} className={`flex gap-2.5 text-[12.5px] leading-relaxed ${MUTED}`}>
                   <span
-                    className="v2-step mt-[7px] h-1 w-1 shrink-0 rounded-full bg-yellow"
+                    className="v2-step mt-[7px] h-1 w-1 shrink-0 rounded-full bg-gold"
                     style={{ animationDelay: `${i * 110}ms` }}
                   />
                   {it}
@@ -1223,9 +1223,9 @@ export function CredentialsSection({ go }: { go: (id: SectionId) => void }) {
                 key={t.id}
                 type="button"
                 onClick={() => setTool(t)}
-                className={`flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian ${
+                className={`flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-gold ${
                   on
-                    ? "border-yellow bg-yellow/15 dark:border-persian/60 dark:bg-persian/15"
+                    ? "border-gold bg-gold/15 dark:border-gold/60 dark:bg-gold/15"
                     : "border-black/[0.08] bg-white hover:bg-black/[0.03] dark:border-white/[0.08] dark:bg-white/[0.035] dark:hover:bg-white/[0.07]"
                 }`}
               >
@@ -1236,12 +1236,12 @@ export function CredentialsSection({ go }: { go: (id: SectionId) => void }) {
                   <span className="block text-[14px] font-bold text-[#14101f] dark:text-white">{t.name}</span>
                   <span className={`block text-[12px] ${MUTED}`}>{t.badges.length} credentials</span>
                 </span>
-                {on && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-yellow" />}
+                {on && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />}
               </button>
             );
           })}
           <p className={`pt-1 text-center text-[12.5px] ${FAINT}`}>
-            <span className="font-bold text-[#14101f] dark:text-yellow">{total}</span> verified in total
+            <span className="font-bold text-[#14101f] dark:text-gold">{total}</span> verified in total
           </p>
         </div>
 
@@ -1253,7 +1253,7 @@ export function CredentialsSection({ go }: { go: (id: SectionId) => void }) {
                 type="button"
                 onClick={() => setZoom(b)}
                 aria-label={`View ${b.label} full size`}
-                className="group rounded-xl border border-black/[0.06] bg-black/[0.02] p-2.5 text-left transition-all hover:-translate-y-[2px] hover:border-yellow dark:hover:border-persian/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian dark:border-white/[0.07] dark:bg-white/[0.03]"
+                className="group rounded-xl border border-black/[0.06] bg-black/[0.02] p-2.5 text-left transition-all hover:-translate-y-[2px] hover:border-gold dark:hover:border-gold/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-gold dark:border-white/[0.07] dark:bg-white/[0.03]"
               >
                 <span className="relative block aspect-square">
                   <Image src={b.src} alt="" fill sizes="150px" className="object-contain transition-transform group-hover:scale-105" />
@@ -1295,7 +1295,7 @@ function BadgeLightbox({ badge, onClose }: { badge: BadgeItem; onClose: () => vo
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute -top-12 right-0 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow dark:focus-visible:outline-persian"
+          className="absolute -top-12 right-0 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold dark:focus-visible:outline-gold"
         >
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M5 5l14 14M19 5L5 19" /></svg>
         </button>
@@ -1335,13 +1335,13 @@ export function AiStackSection({ go }: { go: (id: SectionId) => void }) {
             href={s.href}
             target="_blank"
             rel="noopener noreferrer"
-            className={`group flex flex-col p-5 transition-all duration-300 hover:-translate-y-[3px] hover:border-yellow hover:shadow-[0_14px_34px_-16px_rgba(20,16,31,0.22)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:hover:border-persian/50 dark:hover:shadow-[0_14px_34px_-16px_rgba(94,23,235,0.45)] dark:focus-visible:outline-persian ${CARD}`}
+            className={`group flex flex-col p-5 transition-all duration-300 hover:-translate-y-[3px] hover:border-gold hover:shadow-[0_14px_34px_-16px_rgba(20,16,31,0.22)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:hover:border-gold/50 dark:hover:shadow-[0_14px_34px_-16px_rgba(244,177,26,0.45)] dark:focus-visible:outline-gold ${CARD}`}
           >
             <div className="flex items-center gap-3">
               <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-black/10 bg-black/[0.03] text-lg dark:border-white/10 dark:bg-white/[0.06]">
                 {s.icon}
               </span>
-              <span className="truncate rounded-full border border-yellow/80 bg-yellow/25 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#14101f] dark:border-persian/35 dark:bg-persian/15 dark:text-persian-light">
+              <span className="truncate rounded-full border border-gold/80 bg-gold/25 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#14101f] dark:border-gold/35 dark:bg-gold/15 dark:text-gold">
                 {s.tag}
               </span>
               <span className={`ml-auto inline-flex shrink-0 items-center gap-1 text-[12px] font-bold ${FAINT}`} title={`${s.stars} GitHub stars`}>
@@ -1354,7 +1354,7 @@ export function AiStackSection({ go }: { go: (id: SectionId) => void }) {
             <h3 className="mt-4 text-[17px] font-extrabold leading-tight text-[#14101f] dark:text-white">{s.name}</h3>
             <p className={`mt-0.5 text-[12px] ${FAINT}`}>by {s.author}</p>
             <p className={`mt-2.5 flex-1 text-[13.5px] leading-relaxed ${MUTED}`}>{s.description}</p>
-            <span className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#14101f] underline decoration-yellow decoration-2 underline-offset-4 dark:text-yellow dark:no-underline">
+            <span className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#14101f] underline decoration-gold decoration-2 underline-offset-4 dark:text-gold dark:no-underline">
               View on GitHub
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
                 <path d="M5 12h14M12 5l7 7-7 7" />
@@ -1393,11 +1393,11 @@ export function TestimonialCard({
           type="button"
           onClick={() => onPlay(t)}
           aria-label={`Play ${t.name}'s testimonial`}
-          className="group relative aspect-video w-full overflow-hidden rounded-xl bg-black/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian dark:bg-black/40"
+          className="group relative aspect-video w-full overflow-hidden rounded-xl bg-black/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-gold dark:bg-black/40"
         >
           <TestimonialThumb t={t} />
           <span className="absolute inset-0 flex items-center justify-center bg-black/15 transition-colors group-hover:bg-black/0">
-            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-yellow text-[#14101f] shadow-[0_10px_30px_-6px_rgba(20,16,31,0.45)] dark:bg-persian dark:text-white dark:shadow-[0_10px_30px_-6px_rgba(94,23,235,0.7)] ring-4 ring-white/15 transition-transform duration-300 group-hover:scale-110">
+            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-gold text-[#14101f] shadow-[0_10px_30px_-6px_rgba(20,16,31,0.45)] dark:bg-gold dark:text-[#14101f] dark:shadow-[0_10px_30px_-6px_rgba(244,177,26,0.7)] ring-4 ring-white/15 transition-transform duration-300 group-hover:scale-110">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="ml-1"><path d="M8 5v14l11-7z" /></svg>
             </span>
           </span>
@@ -1405,7 +1405,7 @@ export function TestimonialCard({
       )}
 
       <div className="flex flex-1 flex-col px-1 pt-5">
-        <p className="flex gap-1 text-yellow" aria-label="5 out of 5 stars">
+        <p className="flex gap-1 text-gold" aria-label="5 out of 5 stars">
           {[0, 1, 2, 3, 4].map((i) => (
             <svg key={i} width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17.1l-5.9 3.2 1.3-6.5-4.9-4.5 6.6-.8z" />
@@ -1419,12 +1419,12 @@ export function TestimonialCard({
           </h3>
         )}
         {t.tag && (
-          <span className="mt-3 w-fit rounded-full border border-yellow/80 bg-yellow/25 px-3 py-1 text-[12px] font-semibold text-[#14101f] dark:border-persian-light/35 dark:bg-persian/15 dark:text-persian-light">
+          <span className="mt-3 w-fit rounded-full border border-gold/80 bg-gold/25 px-3 py-1 text-[12px] font-semibold text-[#14101f] dark:border-gold/35 dark:bg-gold/15 dark:text-gold">
             {t.tag}
           </span>
         )}
         {t.quote && (
-          <blockquote className="mt-5 border-l-2 border-yellow pl-4 text-[14.5px] italic leading-relaxed text-black/70 dark:border-persian-light/60 dark:text-white/75">
+          <blockquote className="mt-5 border-l-2 border-gold pl-4 text-[14.5px] italic leading-relaxed text-black/70 dark:border-gold/60 dark:text-white/75">
             &ldquo;{t.quote}&rdquo;
           </blockquote>
         )}
@@ -1521,7 +1521,7 @@ export function TestimonialLightbox({ t, onClose }: { t: VideoTestimonial; onClo
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute -top-12 right-0 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow dark:focus-visible:outline-persian"
+          className="absolute -top-12 right-0 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold dark:focus-visible:outline-gold"
         >
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M5 5l14 14M19 5L5 19" /></svg>
         </button>
@@ -1578,9 +1578,9 @@ export function IntroVideoCard() {
               type="button"
               onClick={() => setPlaying(true)}
               aria-label="Play AJ's introduction"
-              className="group absolute inset-0 flex items-center justify-center bg-black/30 transition-colors hover:bg-black/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian"
+              className="group absolute inset-0 flex items-center justify-center bg-black/30 transition-colors hover:bg-black/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-gold"
             >
-              <span className="flex h-16 w-16 items-center justify-center rounded-full border border-white/30 bg-black/55 backdrop-blur-sm transition-colors group-hover:bg-yellow dark:group-hover:bg-persian">
+              <span className="flex h-16 w-16 items-center justify-center rounded-full border border-white/30 bg-black/55 backdrop-blur-sm transition-colors group-hover:bg-gold dark:group-hover:bg-gold">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" className="ml-1 text-white group-hover:text-[#14101f] dark:group-hover:text-white"><path d="M8 5v14l11-7z" /></svg>
               </span>
             </button>
@@ -1625,11 +1625,11 @@ function TechStackCard() {
         <h3 id="tech-stack-title" className="text-[clamp(1.35rem,2.2vw,1.85rem)] font-black uppercase leading-none tracking-[-0.01em] text-[#14101f] dark:text-white">
           Technical Stack
         </h3>
-        <span aria-hidden="true" className="absolute -bottom-px left-0 h-[2px] w-40 bg-yellow" />
+        <span aria-hidden="true" className="absolute -bottom-px left-0 h-[2px] w-40 bg-gold" />
         <button
           type="button"
           onClick={copyStack}
-          className="inline-flex items-center gap-1.5 rounded-full border border-black/10 px-3.5 py-1.5 text-[12.5px] font-semibold text-black/70 transition-colors hover:border-yellow dark:hover:border-persian/50 hover:text-[#14101f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian dark:border-white/12 dark:text-white/75 dark:hover:text-persian-light"
+          className="inline-flex items-center gap-1.5 rounded-full border border-black/10 px-3.5 py-1.5 text-[12.5px] font-semibold text-black/70 transition-colors hover:border-gold dark:hover:border-gold/50 hover:text-[#14101f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-gold dark:border-white/12 dark:text-white/75 dark:hover:text-gold"
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             {copied ? <path d="M20 6 9 17l-5-5" /> : <><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></>}
@@ -1652,7 +1652,7 @@ function TechStackCard() {
                     <span
                       className={
                         s.core.includes(tool)
-                          ? "underline decoration-yellow decoration-[2.5px] underline-offset-[7px]"
+                          ? "underline decoration-gold decoration-[2.5px] underline-offset-[7px]"
                           : undefined
                       }
                     >
@@ -1740,7 +1740,7 @@ export function AboutIntro({ as = "h1" }: { as?: HeadingLevel }) {
       <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {aboutStats.map((s) => (
           <div key={s.l} className="rounded-xl border border-black/[0.08] bg-white px-4 py-3 dark:border-white/[0.08] dark:bg-white/[0.035]">
-            <p className="text-2xl font-black leading-none text-[#14101f] underline decoration-yellow decoration-[3px] underline-offset-[6px] dark:text-yellow dark:no-underline">{s.n}</p>
+            <p className="text-2xl font-black leading-none text-[#14101f] underline decoration-gold decoration-[3px] underline-offset-[6px] dark:text-gold dark:no-underline">{s.n}</p>
             <p className={`mt-1.5 text-[11.5px] leading-snug ${MUTED}`}>{s.l}</p>
           </div>
         ))}
@@ -1817,14 +1817,14 @@ export function ContactBlock({ as: Heading = "h1" }: { as?: HeadingLevel }) {
       <Heading className="mt-3 text-[clamp(1.9rem,4.4vw,3.2rem)] font-black uppercase leading-[1.02] tracking-[-0.015em] text-[#14101f] dark:text-white">
         {CONTACT.title}
         <br />
-        <span className="text-[#14101f] underline decoration-yellow decoration-[6px] underline-offset-[10px] dark:text-yellow dark:no-underline">{CONTACT.titleAccent}</span>
+        <span className="text-[#14101f] underline decoration-gold decoration-[6px] underline-offset-[10px] dark:text-gold dark:no-underline">{CONTACT.titleAccent}</span>
       </Heading>
       <p className={`mt-5 max-w-[52ch] text-[15px] leading-relaxed ${MUTED}`}>{CONTACT.pitch}</p>
 
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link
           href="/consult"
-          className="cta-primary inline-flex h-12 items-center rounded-full bg-yellow px-7 text-[14.5px] font-bold text-[#14101f] dark:text-[#08060e]"
+          className="cta-primary inline-flex h-12 items-center rounded-full bg-gold px-7 text-[14.5px] font-bold text-[#14101f] dark:text-[#08060e]"
         >
           Book a free consult
         </Link>
@@ -1847,7 +1847,7 @@ export function ContactBlock({ as: Heading = "h1" }: { as?: HeadingLevel }) {
             rel="noopener noreferrer"
             aria-label={s.name}
             title={s.name}
-            className="flex h-12 w-12 items-center justify-center rounded-xl border border-black/10 bg-white text-black/55 transition-colors hover:border-yellow dark:hover:border-persian/50 hover:text-[#14101f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian dark:border-white/12 dark:bg-white/[0.05] dark:text-white/60 dark:hover:text-white"
+            className="flex h-12 w-12 items-center justify-center rounded-xl border border-black/10 bg-white text-black/55 transition-colors hover:border-gold dark:hover:border-gold/50 hover:text-[#14101f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-gold dark:border-white/12 dark:bg-white/[0.05] dark:text-white/60 dark:hover:text-[#14101f]"
           >
             <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{s.icon}</svg>
           </a>

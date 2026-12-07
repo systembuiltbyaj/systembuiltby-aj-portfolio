@@ -140,11 +140,11 @@ export function SiteRail({
   homeAccent?: boolean;
 }) {
   const [railOpen, setRailOpen] = useState(false);
-  const activeIcon = homeAccent ? "bg-(--home-accent) text-[#14101f]" : "bg-yellow text-[#14101f] dark:bg-persian dark:text-white";
-  const halo = homeAccent ? "bg-(--home-accent)/45" : "bg-yellow/45 dark:bg-persian/45";
+  const activeIcon = homeAccent ? "bg-(--home-accent) text-[#14101f]" : "bg-gold text-[#14101f] dark:bg-gold dark:text-[#14101f]";
+  const halo = homeAccent ? "bg-(--home-accent)/45" : "bg-gold/45 dark:bg-gold/45";
   const markShadow = homeAccent
     ? "dark:drop-shadow-[0_2px_8px_rgb(var(--home-accent-rgb)/0.45)]"
-    : "dark:drop-shadow-[0_2px_8px_rgba(94,23,235,0.45)]";
+    : "dark:drop-shadow-[0_2px_8px_rgba(244,177,26,0.45)]";
 
   return (
     <>
@@ -193,7 +193,7 @@ export function SiteRail({
               }}
               aria-label={s.label}
               aria-current={on ? "page" : undefined}
-              className={`group relative flex h-11 w-11 items-center justify-center rounded-xl transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian ${
+              className={`group relative flex h-11 w-11 items-center justify-center rounded-xl transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-gold ${
                 on
                   ? activeIcon
                   : "text-black/40 hover:bg-black/[0.06] hover:text-black dark:text-white/40 dark:hover:bg-white/[0.07] dark:hover:text-white"
@@ -216,7 +216,7 @@ export function SiteRail({
         onClick={onToggleTheme}
         aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
         aria-pressed={dark}
-        className="mt-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-black/45 transition-colors hover:bg-black/[0.06] hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian dark:text-white/45 dark:hover:bg-white/[0.07] dark:hover:text-white"
+        className="mt-3 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-black/45 transition-colors hover:bg-black/[0.06] hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-gold dark:text-white/45 dark:hover:bg-white/[0.07] dark:hover:text-white"
       >
         {dark ? (
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
@@ -232,10 +232,10 @@ export function SiteRail({
 
       <div className="mt-2 flex shrink-0 flex-col items-center gap-1.5">
         <span className="relative flex h-2 w-2" title="Available for work">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-yellow opacity-70 motion-reduce:animate-none" />
-          <span className="relative inline-flex h-2 w-2 rounded-full bg-yellow" />
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-70 motion-reduce:animate-none" />
+          <span className="relative inline-flex h-2 w-2 rounded-full bg-gold" />
         </span>
-        <p className="text-center text-[9px] font-bold uppercase leading-[1.4] tracking-[0.08em] text-[#14101f] dark:text-yellow">
+        <p className="text-center text-[9px] font-bold uppercase leading-[1.4] tracking-[0.08em] text-[#14101f] dark:text-gold">
           Open
           <br />
           for work
@@ -305,7 +305,7 @@ export function V2Shell({
         {/* ------------------------------------------------ floating CTA */}
         <Link
           href="/consult"
-          className="cta-lift absolute right-5 top-5 z-40 inline-flex h-11 items-center gap-2 rounded-full bg-yellow px-5 text-sm font-bold text-[#14101f] shadow-[0_10px_34px_-8px_rgba(20,16,31,0.35)] dark:bg-persian dark:text-white dark:shadow-[0_10px_34px_-8px_rgba(94,23,235,0.55)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-persian max-sm:right-4 max-sm:h-10 max-sm:px-4 max-sm:text-[13px]"
+          className="cta-lift absolute right-5 top-5 z-40 inline-flex h-11 items-center gap-2 rounded-full bg-gold px-5 text-sm font-bold text-[#14101f] shadow-[0_10px_34px_-8px_rgba(20,16,31,0.35)] dark:bg-gold dark:text-[#14101f] dark:shadow-[0_10px_34px_-8px_rgba(244,177,26,0.55)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-gold max-sm:right-4 max-sm:h-10 max-sm:px-4 max-sm:text-[13px]"
         >
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M2 21l21-9L2 3v7l15 2-15 2z" />
@@ -334,7 +334,7 @@ export function V2Shell({
             <span
               key={s.id}
               className={`h-1 rounded-full transition-all ${
-                s.id === railActive ?"w-6 bg-[#14101f] dark:bg-yellow" : "w-1.5 bg-black/15 dark:bg-white/20"
+                s.id === railActive ?"w-6 bg-[#14101f] dark:bg-gold" : "w-1.5 bg-black/15 dark:bg-white/20"
               }`}
             />
           ))}

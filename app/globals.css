@@ -19,6 +19,8 @@
   --color-persian-light: #7c3aed;
   --color-yellow: #f6cb1f;
   --color-yellow-dark: #d4a800;
+  /* The one gold of the yellow rebrand (same value as the v3 home's --home-accent). */
+  --color-gold: #f4b11a;
   --color-text-primary: #ffffff;
   --color-text-muted: rgba(255, 255, 255, 0.65);
   --color-text-faint: rgba(255, 255, 255, 0.35);
