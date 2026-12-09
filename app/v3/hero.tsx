@@ -5,6 +5,7 @@ import Link from "next/link";
 import { HERO, SCRIPT_CLASS, ToolsMarquee, buildOptions } from "@/app/v2/v2-sections";
 import { HERO_STATS } from "./about-data";
 import { anchorClick } from "./home-nav";
+import { HeroFan } from "./hero-fan";
 
 const FOCUS = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14101f] dark:focus-visible:outline-(--home-accent)";
 
@@ -133,6 +134,9 @@ export function Hero() {
             </p>
 
             <PrimaryActions className="mt-7" />
+
+            {/* Below xl the portrait has no room, so phones and tablets get the photo fan instead. */}
+            <HeroFan className="mt-12 xl:hidden" />
 
             <ToolsMarquee className="mt-8" />
           </div>

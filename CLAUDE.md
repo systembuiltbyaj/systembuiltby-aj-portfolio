@@ -19,7 +19,8 @@ DESIGN/LAYOUT from.
   ink for text accents (gold text is unreadable on light), gold blocks/underlines. Violet
   stays as the `dark:` variant.
 - Font: **Inter** for headings + body, loaded via next/font in app/layout.tsx. One approved
-  exception: Dancing Script for the "Hello, I'm" accent (`hero.tsx`, v2 `HomeSection`). No others.
+  exception: Dancing Script for the "Hello, I'm" accent (`hero.tsx`, v2 `HomeSection`) and the
+  "Hi, I'm AJ!" tag on the hero's photo fan (`hero-fan.tsx`, AJ's pick 2026-12-09). No others.
 - Signature effects: `.glow-border` (violet→gold), `.cta-glow`. Radius base 0.625rem.
 - Tokens live in `tailwind.config.ts` + `app/globals.css` (`@theme inline` + `:root`/`.dark`).
 
@@ -74,6 +75,12 @@ the only `h1`; section titles are `h2`.
   strip at the foot linking the three Live System categories. Its words come from `HERO` and
   `heroStats` in `app/v2/v2-sections.tsx`, which the rail home's `HomeSection` also reads, so
   the two heroes cannot say different things.
+- Below `xl` (no room for the portrait) the hero shows a photo fan under the buttons
+  (`app/v3/hero-fan.tsx`, AJ's pick from the 2026-12-09 mockups): three photos in
+  `public/hero-fan/`, each paired with a title (Certified GoHighLevel Admin, AI Automation
+  Engineer, Full-Stack Developer) shown in the badge on the front card. Swipe or tap a dot to
+  change it; it also advances every 3.5s, pausing 8s after a touch, never under reduced motion
+  or while hidden. Check: `.superpowers/checks/hero-fan-check.mjs`.
 - The home's accent is `--home-accent` (`#f4b11a`, the yellow AJ picked; a touch warmer than
   the brand gold), set on the home's root in `home-scroll.tsx` with an `-rgb` twin for
   gradients. The hero and the top bar use it in
