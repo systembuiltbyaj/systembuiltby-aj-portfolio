@@ -48,3 +48,6 @@ next-env.d.ts
 
 # brainstorm companion scratch
 .superpowers/
+
+# Claude/Codex handoff notes (they quote the chat)
+.handoff/
