@@ -16,6 +16,9 @@ toggle, so style v2 and v3 work for both themes.
   has AJ's standing OK (2026-09-26) to commit and push finished, verified changes to `master`;
   Codex asks first.
 - Project status and next step: `../../MyOS/projects/main-portfolio.md`.
+- Claude's saved notes for this project are listed in
+  `C:\Users\AMD\.claude\projects\C--Users-AMD-Desktop-Claude-Code-A--System-BuiltBy-AJ-Portfolio---Showcase--A--Main-Portfolio\memory\MEMORY.md`.
+  Codex: read that list when you start. AJ's preferences in it apply to you too.
 - One tool at a time in this folder. Uncommitted files you did not change belong to the other
   session: never revert or overwrite them.
 
