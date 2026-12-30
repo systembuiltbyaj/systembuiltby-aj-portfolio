@@ -49,7 +49,7 @@ export function siteGraph() {
         alternateName: ["AJ Bactad", "AJ"],
         jobTitle: "AI Automation & Business Systems Engineer",
         description:
-          "Certified GoHighLevel Admin who builds CRM, automation and AI systems with GoHighLevel, n8n, Zapier, Trigger.dev, Next.js and Supabase. Previously handled Team Lead and Purchasing Manager responsibilities in eCommerce operations.",
+          "Certified GoHighLevel Admin who builds CRM, automation and AI systems with GoHighLevel, n8n, Zapier, Trigger.dev, Next.js and Supabase. Previously rose to Head of Operations in eCommerce.",
         url: SITE_URL,
         image: `${SITE_URL}/aj-bactad-photo.webp`,
         sameAs: SAME_AS,

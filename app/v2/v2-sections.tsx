@@ -1687,7 +1687,7 @@ export function AboutPhotos({ className = "" }: { className?: string }) {
 export const ABOUT = {
   title: "Operator first. Builder second.",
   story:
-    "Before automation, I spent three years in eCommerce operations, eventually handling Team Lead and Purchasing Manager responsibilities for an online arbitrage business. I reviewed products, monitored performance, approved purchases, tracked KPIs, and helped keep daily operations organized.",
+    "Before automation, I spent three years in eCommerce operations, working my way up to Head of Operations for an online arbitrage business. I reviewed products, monitored performance, approved purchases, tracked KPIs, and helped keep daily operations organized.",
   turn:
     "In late 2025, I barely knew GoHighLevel, n8n, Zapier, Trigger.dev, or Claude. A year later, I’m using them to build real business systems that save time, reduce repetitive work, improve follow-ups, and keep operations moving without constant manual intervention.",
   mindset:
